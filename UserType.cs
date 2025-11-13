@@ -39,17 +39,13 @@ namespace NDS_Watcher
 			if (name.EndsWith("]"))
 			{
 				int index = name.IndexOf('[');
-				if (index == -1) return null;
+				if (index == -1) throw new Exception($"Invalid type name {name}");
 				string lengthStr = name.Substring(index + 1, name.IndexOf(']') - index - 1);
-				if (int.TryParse(lengthStr, out int length))
-				{
-					FieldType? baseType = GetType(name.Substring(0, index));
-					return baseType != null ? ArrayType.Get(baseType, length) : null;
-				}
-				else
-				{
-					return null;
-				}
+				int length = 0;
+				if (lengthStr.Length != 0) length = int.Parse(lengthStr);
+
+				FieldType? baseType = GetType(name.Substring(0, index));
+				return baseType != null ? ArrayType.Get(baseType, length) : null;
 			}
 
 			if (knownTypes.ContainsKey(name))
@@ -80,6 +76,24 @@ namespace NDS_Watcher
 			_fields = new();
 		}
 
+		/// <summary>
+		/// Refers to a type that hasn't begun to be parsed yet. Will not be added to knownTypes.
+		/// </summary>
+		private class ForwardUserType : FieldType
+		{
+			public string Name { get; init; }
+
+			public int Size => throw new NotImplementedException();
+			public int Align => -1;
+			public Dictionary<string, Field> Fields => throw new NotImplementedException();
+			public Func<IMemoryApi, int, string> Read => throw new NotImplementedException();
+
+			public ForwardUserType(string name) { Name = name; }
+		}
+
+		/// <summary>
+		/// Used during type library parsing.
+		/// </summary>
 		private class PlaceholderUserType : FieldType
 		{
 			public required string Name { get; init; }
@@ -92,10 +106,20 @@ namespace NDS_Watcher
 			public int Align => -1;
 
 			public List<List<Field>> FieldsByLine = new();
+			public List<string> ReadFields = new();
 
 			public Dictionary<string, Field> Fields => throw new NotImplementedException();
 
 			public Func<IMemoryApi, int, string> Read => throw new NotImplementedException();
+		}
+
+		private void AddField(Field f)
+		{
+			if (f.name == "_") return;
+
+			if (_fields.ContainsKey(f.name))
+				throw new Exception($"Duplicate field name {f.name} in type {Name}");
+			_fields.Add(f.name, f);
 		}
 
 		private enum ParsingStatus
@@ -105,7 +129,7 @@ namespace NDS_Watcher
 			FIELDS
 		}
 
-		private static List<Field> GetFieldsOnLine(string line, string fileName)
+		private static List<Field> GetFieldsFromLine(string line, string fileName)
 		{
 			List<Field> fields = new();
 			string[] unionFields = line.Split(',');
@@ -136,209 +160,13 @@ namespace NDS_Watcher
 						typeName = $"{fileName}:{typeName}";
 					FieldType? type = GetType(typeName);
 					if (type != null)
-					{
 						fields.Add(new Field() { name = fieldName, offset = 0, type = type });
-					}
 					else
-						throw new Exception($"Unknown type {typeName} in {fileName}");
+						fields.Add(new Field() { name = fieldName, offset = 0, type = new ForwardUserType(typeName) });
 				}
 			}
 
 			return fields;
-		}
-
-		private static void _LoadFromFile(string path, bool collectOnly)
-		{
-			string[] fileContents = File.ReadAllLines(path);
-			string fileName = Path.GetFileName(path);
-
-			int offset = 0;
-			int bitsOffset = -1; // -1: last field was not bitfield
-
-			ParsingStatus status = ParsingStatus.NO_TYPE;
-			bool parsingEnum = false;
-			string valueOrField = "";
-			int fieldLinesToRead = -1;
-			UserType current = null!;
-			foreach (string line in fileContents)
-			{
-				string trimmed = line.Trim();
-				if (status == ParsingStatus.NO_TYPE)
-				{
-					if (trimmed.Length != 0)
-					{
-						string[] parts = trimmed.Split(' ');
-						string name;
-						int size;
-						if (parts.Length != 2)
-						{
-							if (parts.Length == 3 && parts[0] == "enum")
-							{
-								parsingEnum = true;
-								name = parts[1];
-								size = Convert.ToInt32(parts[2].Substring(2), 16);
-							}
-							else throw new Exception($"Invalid type definition in {path}. Type definition must begin with [enum] `name` `size`.");
-						}
-						else
-						{
-							parsingEnum = false;
-							name = parts[0];
-							size = Convert.ToInt32(parts[1].Substring(2), 16);
-						}
-						if (name.StartsWith("anonymousType"))
-							name = $"{fileName}:{name}";
-
-						// TODO: How should enums be handled?
-						if (collectOnly)
-						{
-							knownTypes.Add(name, new PlaceholderUserType() { Name = name, Size = size });
-						}
-						else
-						{
-							current = new(name, size);
-							knownTypes[current.Name] = current;
-						}
-						offset = 0;
-						bitsOffset = 0;
-						status = ParsingStatus.READS;
-						valueOrField = parsingEnum ? "values " : "fields ";
-					}
-				}
-				else if (status == ParsingStatus.READS)
-				{
-					if (trimmed.StartsWith(valueOrField))
-					{
-						status = ParsingStatus.FIELDS;
-						string[] parts = trimmed.Split(' ');
-						if (parts.Length != 2) throw new Exception($"Invalid type definition in {path}. Must specify number of fields.");
-						fieldLinesToRead = int.Parse(parts[1]);
-						continue;
-					}
-					if (trimmed == "reads" || collectOnly)
-						continue;
-
-					int index = trimmed.IndexOf(':');
-					string readName;
-					string readFormat;
-					if (index == -1)
-					{
-						readName = "default";
-						readFormat = trimmed;
-					}
-					else
-					{
-						readName = trimmed.Substring(0, index);
-						readFormat = trimmed.Substring(index + 1);
-					}
-
-					if (current._fields.ContainsKey(readName)) throw new Exception($"Duplicate field name in {path}: {readName}");
-					Field f = new() {
-						name = readName,
-						offset = 0,
-						type = new UserTypeReadField(current) { format = readFormat, Name = readName }
-					};
-					if (readName == "default")
-						current.defaultReadField = f;
-					else
-						current._fields.Add(readName, f);
-
-				}
-				else if (status == ParsingStatus.FIELDS)
-				{
-					if (fieldLinesToRead == 0)
-					{
-						// Expect a blank line.
-						if (trimmed.Length != 0) throw new Exception($"Expected blank line after fields in {path}.");
-						status = ParsingStatus.NO_TYPE;
-						continue;
-					}
-
-					if (parsingEnum || collectOnly)
-					{
-						// For now, skip reading the values for enums.
-					}
-					else
-					{
-						List<Field> fields;
-						fields = GetFieldsOnLine(trimmed, fileName);
-						
-						// alignment
-						bool allBits = false;
-						if (!fields.All(f => f.type is Primitive_Bits))
-						{
-							if (bitsOffset != 0)
-								offset++;
-							bitsOffset = 0;
-							int maxSizeBytes = maxSizeBits / 8;
-
-							int alignTo = Math.Min(4, maxSizeBytes);
-							if (alignTo == 3) alignTo = 4;
-							if (alignTo < 1) alignTo = 1;
-							int alignMask = alignTo - 1;
-							while ((offset & alignMask) != 0) offset++;
-						}
-						else
-						{
-							allBits = true;
-						}
-
-						foreach (Field f in fields)
-						{
-							Field fieldToAdd;
-							if (f.type is Primitive_Bits pbField)
-							{
-								// For now, lets assume tight packing.
-								fieldToAdd = new() {
-									name = f.name,
-									offset = offset,
-									type = Primitive_Bits.Get(pbField.SizeBits, bitsOffset, pbField.Size)
-								};
-							}
-							else
-								fieldToAdd = new() { name = f.name, offset = offset, type = f.type };
-
-							if (current._fields.ContainsKey(fieldToAdd.name))
-								throw new Exception($"Duplicate field name {fieldToAdd.name} in type {current.Name}");
-							current._fields.Add(fieldToAdd.name, fieldToAdd);
-						}
-
-						if (allBits)
-						{
-							bitsOffset += maxSizeBits;
-							while (bitsOffset >= 8)
-							{
-								bitsOffset -= 8;
-								offset++;
-							}
-						}
-						else
-						{
-							offset += maxSizeBits / 8;
-						}
-					}
-
-					fieldLinesToRead--;
-					if (fieldLinesToRead == 0)
-					{
-						if (bitsOffset != 0) offset++;
-						if (!collectOnly && !parsingEnum)
-						{
-							// struct sizes are wierd, I do not understand
-							int alignTo = 4;
-							if (alignTo == 3) alignTo = 4;
-							if (alignTo < 1) alignTo = 1;
-							int alignMask = alignTo - 1;
-							int maxPossibleSize = offset;
-							while ((maxPossibleSize & alignMask) != 0) maxPossibleSize++;
-
-							if (maxPossibleSize < current.Size || offset > current.Size) throw new Exception($"Incorrect size for {current.Name} in {path}. Declared size is {current.Size}, computed size is {offset}");
-						}
-					}
-				}
-			}
-
-			if (fieldLinesToRead != 0) throw new Exception($"Expected {fieldLinesToRead} more fields in {path}.");
 		}
 
 		private static void LoadTypedefs(string path)
@@ -354,43 +182,6 @@ namespace NDS_Watcher
 			}
 		}
 
-		private static void FinalizeType(FieldType type)
-		{
-			List<string> toRemove = new();
-			List<Field> toAdd = new();
-			foreach (var kvp in type.Fields)
-			{
-				string fname = kvp.Key;
-				Field f = kvp.Value;
-				if (f.type is PlaceholderUserType)
-					f.type = GetType(fname)!;
-				if (f.type is PlaceholderUserType || f.type == null)
-					throw new Exception($"Missing type {fname}");
-
-				if (fname.StartsWith("[]"))
-				{
-					toRemove.Add(fname);
-					FinalizeType(f.type);
-
-					foreach (var kvp2 in f.type.Fields)
-					{
-						Field childField = kvp2.Value;
-						toAdd.Add(new()
-						{
-							name = childField.name,
-							offset = f.offset + childField.offset,
-							type = childField.type,
-						});
-					}
-				}
-			}
-
-			foreach (string name in toRemove)
-				type.Fields.Remove(name);
-			foreach (Field f in toAdd)
-				type.Fields.Add(f.name, f);
-		}
-
 		public static void LoadTypeLibrary(string directoryPath)
 		{
 			foreach (string path in Directory.GetFiles(directoryPath, "*", SearchOption.AllDirectories))
@@ -398,17 +189,295 @@ namespace NDS_Watcher
 				if (path.EndsWith("typedefs.txt"))
 					LoadTypedefs(path);
 				else
-					_LoadFromFile(path, true);
+					LoadPlaceholderTypes(path);
 			}
-			foreach (string path in Directory.GetFiles(directoryPath, "*", SearchOption.AllDirectories))
+			List<string> knownNames = knownTypes.Keys.ToList();
+			foreach (string name in knownNames)
 			{
-				if (!path.EndsWith("typedefs.txt"))
-					_LoadFromFile(path, false);
+				if (GetType(name)!.Align < 0)
+					DefineType(name);
 			}
 
 			foreach (var kvp in knownTypes)
 			{
-				FinalizeType(kvp.Value);
+				UserType? utype = kvp.Value as UserType;
+				if (utype != null) FinalizeType(utype);
+			}
+		}
+
+		private static void LoadPlaceholderTypes(string path)
+		{
+			string[] fileContents = File.ReadAllLines(path);
+			string fileName = Path.GetFileName(path);
+
+			ParsingStatus status = ParsingStatus.NO_TYPE;
+			bool parsingEnum = false;
+			string valueOrField = "";
+			int fieldLinesToRead = -1;
+			PlaceholderUserType current = null!;
+			foreach (string line in fileContents)
+			{
+				string trimmed = line.Trim();
+				if (status == ParsingStatus.NO_TYPE)
+				{
+					if (trimmed.Length == 0) continue;
+
+					string[] parts = trimmed.Split(' ');
+					string name;
+					int size;
+					if (parts.Length != 2)
+					{
+						if (parts.Length == 3 && parts[0] == "enum")
+						{
+							parsingEnum = true;
+							name = parts[1];
+							size = Convert.ToInt32(parts[2].Substring(2), 16);
+						}
+						else throw new Exception($"Invalid type definition in {path}. Type definition must begin with [enum] `name` `size`.");
+					}
+					else
+					{
+						parsingEnum = false;
+						name = parts[0];
+						size = Convert.ToInt32(parts[1].Substring(2), 16);
+					}
+					if (name.StartsWith("anonymousType"))
+						name = $"{fileName}:{name}";
+
+					// TODO: How should enums be handled?
+					if (parsingEnum)
+						knownTypes.Add(name, new EnumType(name));
+					else
+					{
+						current = new PlaceholderUserType() { Name = name, Size = size };
+						knownTypes.Add(name, current);
+					}
+
+					status = ParsingStatus.READS;
+					valueOrField = parsingEnum ? "values " : "fields ";
+				}
+				else if (status == ParsingStatus.READS)
+				{
+					if (trimmed.StartsWith(valueOrField))
+					{
+						status = ParsingStatus.FIELDS;
+						string[] parts = trimmed.Split(' ');
+						if (parts.Length != 2) throw new Exception($"Invalid type definition in {path}. Must specify number of fields.");
+						fieldLinesToRead = int.Parse(parts[1]);
+						continue;
+					}
+					if (trimmed == "reads" || parsingEnum)
+						continue;
+
+					current.ReadFields.Add(trimmed);
+				}
+				else if (status == ParsingStatus.FIELDS)
+				{
+					if (fieldLinesToRead == 0)
+					{
+						// Expect a blank line.
+						if (trimmed.Length != 0) throw new Exception($"Expected blank line after fields in {path}.");
+						status = ParsingStatus.NO_TYPE;
+						continue;
+					}
+
+					if (parsingEnum)
+					{
+						// For now, skip reading the values for enums.
+					}
+					else
+					{
+						current.FieldsByLine.Add(GetFieldsFromLine(trimmed, fileName));
+					}
+
+					fieldLinesToRead--;
+				}
+			}
+
+			if (fieldLinesToRead != 0) throw new Exception($"Expected {fieldLinesToRead} more fields in {path}.");
+		}
+
+		private static int GetAlignment(List<Field> lineFields)
+		{
+			int maxAlign = -1;
+			foreach (Field f in lineFields)
+			{
+				FieldType type = f.type;
+				if (type is ForwardUserType) type = GetType(type.Name) ?? throw new Exception($"Forward type {type.Name} was not found.");
+				if (type.Align < 0)
+				{
+					DefineType(type.Name);
+					type = GetType(type.Name) ?? throw new Exception("Unreachable");
+				}
+				f.type = type;
+				if (f.type.Align < 0) throw new Exception($"Failed to define type {f.type.Name}");
+				
+				maxAlign = Math.Max(type.Align, maxAlign);
+			}
+
+			return maxAlign;
+		}
+
+		private static List<Field> Lift(FieldType type, int baseOffset)
+		{
+			List<Field> ret = new();
+			foreach (var kvp in type.Fields)
+			{
+				Field f = kvp.Value;
+				if (f.name == "[]")
+				{
+					ret.AddRange(Lift(f.type, baseOffset + f.offset));
+				}
+				else
+				{
+					ret.Add(new Field()
+					{
+						name = f.name,
+						offset = f.offset + baseOffset,
+						type = f.type
+					});
+				}
+			}
+
+			return ret;
+		}
+
+		private static void DefineType(string name)
+		{
+			// ensure name refers to a base type
+			while (name.EndsWith("]") || name.EndsWith("*"))
+			{
+				if (name.EndsWith("*")) name = name[..^1];
+				if (name.EndsWith("]")) name = name.Substring(0, name.IndexOf('['));
+			}
+
+			FieldType type = GetType(name) ?? throw new Exception($"Type {name} cannot be defined because it wasn't parsed.");
+			if (type is PlaceholderUserType phtype)
+			{
+				UserType definedType = new(type.Name, type.Size);
+
+				int offset = 0;
+				int bitsOffset = -1; // -1: last field was not bitfield
+				foreach (List<Field> lineFields in phtype.FieldsByLine)
+				{
+					// alignment (recursively defines types as needed)
+					bool isBitfield = lineFields.Count == 1 && lineFields[0].type is Primitive_Bits;
+					if (bitsOffset == -1 || !isBitfield)
+					{
+						int alignTo = GetAlignment(lineFields);
+						int alignMask = alignTo - 1;
+						while ((offset & alignMask) != 0) offset++;
+					}
+					if (isBitfield && bitsOffset == -1)
+						bitsOffset = 0;
+
+					// type resolution and field lifting
+					foreach (Field f in lineFields)
+					{
+						Field fieldToAdd;
+						if (f.type is Primitive_Bits pbField)
+						{
+							// For now, lets assume tight packing.
+							fieldToAdd = new() {
+								name = f.name,
+								offset = offset,
+								type = Primitive_Bits.Get(pbField.SizeBits, bitsOffset, pbField.Size)
+							};
+						}
+						else
+							fieldToAdd = new() { name = f.name, offset = offset, type = f.type };
+
+						if (fieldToAdd.name == "[]")
+						{
+							List<Field> lifted = Lift(fieldToAdd.type, fieldToAdd.offset);
+							foreach (Field lf in lifted)
+								definedType.AddField(lf);
+						}
+						else
+						{
+							definedType.AddField(fieldToAdd);
+						}
+					}
+
+					// size of field(s)
+					if (isBitfield)
+					{
+						bitsOffset += ((Primitive_Bits)lineFields[0].type).SizeBits;
+						while (bitsOffset >= 8)
+						{
+							bitsOffset -= 8;
+							offset++;
+						}
+					}
+					else
+					{
+						offset += lineFields.Select(f => f.type.Size).Max();
+					}
+				}
+
+				definedType.Align = definedType.Fields.Select(t => t.Value.type.Align).Max();
+
+				// read fields
+				foreach (string read in phtype.ReadFields)
+				{
+					int index = read.IndexOf(':');
+					string readName;
+					string readFormat;
+					if (index == -1)
+					{
+						readName = "default";
+						readFormat = read;
+					}
+					else
+					{
+						readName = read.Substring(0, index);
+						readFormat = read.Substring(index + 1);
+					}
+
+					if (definedType._fields.ContainsKey(readName)) throw new Exception($"Duplicate field name in {name}: {readName}");
+					Field f = new() {
+						name = readName,
+						offset = 0,
+						type = new UserTypeReadField(definedType) { format = readFormat, Name = readName }
+					};
+					if (readName == "default")
+						definedType.defaultReadField = f;
+					else
+						definedType._fields.Add(readName, f);
+				}
+
+				knownTypes[type.Name] = definedType;
+			}
+			else if (type is UserType utype)
+				return;
+			else
+				throw new Exception("Unreachable.");
+		}
+
+		private static FieldType FinalizeTypeReferencingType(FieldType type)
+		{
+			if (type is Pointer ptype)
+			{
+				return Pointer.Get(FinalizeTypeReferencingType(ptype.Pointee));
+			}
+			else if (type is ArrayType atype)
+			{
+				return ArrayType.Get(FinalizeTypeReferencingType(atype.BaseType), atype.Size);
+			}
+			else
+			{
+				return type;
+			}
+		}
+		/// <summary>
+		/// Ensure that all pointer types point to defined types (if they should).
+		/// </summary>
+		private static void FinalizeType(UserType type)
+		{
+			foreach (var kvp in type.Fields)
+			{
+				Field f = kvp.Value;
+				f.type = FinalizeTypeReferencingType(f.type);
 			}
 		}
 	}

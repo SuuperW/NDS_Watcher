@@ -116,7 +116,7 @@ namespace NDS_Watcher
 
 		public static Primitive_u32 Instance = new();
 
-		class Hex : FieldType
+		internal class Hex : FieldType
 		{
 			public string Name => "hex";
 

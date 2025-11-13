@@ -46,8 +46,8 @@ namespace NDS_Watcher
 			ResumeLayout(performLayout: false);
 			PerformLayout();
 
-			UserType.LoadTypeLibrary("C:\\Users\\W\\Documents\\dev\\HaroohiePalsDecomp\\out");
-			test = new(0x02342D70, UserType.GetType("racerData")!);
+			UserType.LoadTypeLibrary("C:\\Users\\W\\Documents\\dev\\bizhawk\\NDS_Watcher\\mkds_v1");
+			test = new(0x0217ACF8, UserType.GetType("racerData*")!);
 
 			this.Shown += NDS_WatcherForm_Shown;
 

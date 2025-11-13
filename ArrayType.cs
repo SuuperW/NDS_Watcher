@@ -12,7 +12,7 @@ namespace NDS_Watcher
 		public FieldType BaseType;
 		public int ArrayLength;
 
-		public string Name => ArrayLength == -1 ? $"{BaseType}[]" : $"{BaseType}[{ArrayLength}]";
+		public string Name => ArrayLength == -1 ? $"{BaseType.Name}[]" : $"{BaseType.Name}[{ArrayLength}]";
 
 		public int Size => ArrayLength == -1 ? 0 : BaseType.Size * ArrayLength;
 		public int Align => BaseType.Align;
