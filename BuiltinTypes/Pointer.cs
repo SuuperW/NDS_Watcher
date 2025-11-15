@@ -19,7 +19,7 @@ namespace NDS_Watcher
 		private Dictionary<string, Field> _fields = [ ];
 		public Dictionary<string, Field> Fields => _fields;
 
-		private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadU8(a, ARM9.Bus).ToString("X8");
+		private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadU32(a, ARM9.Bus).ToString("X8");
 		public Func<IMemoryApi, int, string> Read => read;
 
 		private Pointer(FieldType pointee)
@@ -41,6 +41,11 @@ namespace NDS_Watcher
 			return instances[pointee] = new(pointee);
 		}
 
+		static Pointer()
+		{
+			instances.Add(Primitive_Void.Instance, new(Primitive_u32.Instance));
+		}
+
 		public static FieldType Void => VoidPointer.Instance;
 
 		private class VoidPointer : FieldType
@@ -53,7 +58,7 @@ namespace NDS_Watcher
 			private Dictionary<string, Field> _fields = [ ];
 			public Dictionary<string, Field> Fields => _fields;
 
-			private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadU8(a, ARM9.Bus).ToString("X8");
+			private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadU32(a, ARM9.Bus).ToString("X8");
 			public Func<IMemoryApi, int, string> Read => read;
 
 			private VoidPointer() { }

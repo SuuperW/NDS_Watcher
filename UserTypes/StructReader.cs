@@ -29,40 +29,33 @@ namespace NDS_Watcher
 				return type.Read(memory, address);
 			}
 
-			if (type is Pointer ptype)
-			{
-				StructReader reader = new(ptype.ReadPointedAddress(memory, address), ptype.Pointee);
-				if (path == "*")
-					return reader.Read("");
-				else
-					return reader.Read(path);
-			}
-
-			int index = path.IndexOf('.');
 			string fieldName;
 			string remainingPath;
-			if (index == -1)
-			{
-				fieldName = path;
-				remainingPath = "";
-			}
-			else
-			{
-				fieldName = path.Substring(0, index);
-				remainingPath = path.Substring(index + 1);
-			}
+			(fieldName, remainingPath) = GetFirstPathPartAndRemaining(path);
 
 			if (type is ArrayType atype)
 			{
 				if (int.TryParse(fieldName, out int arrIndex))
 				{
-					if (atype.ArrayLength != -1 && arrIndex >= atype.ArrayLength)
+					if (atype.ArrayLength > 0 && arrIndex >= atype.ArrayLength)
 						return $"INVALID ARRAY INDEX {fieldName}, greater than array size {atype.ArrayLength}";
-					StructReader reader = new(atype.ReadPointedAddress(memory, address + atype.BaseType.Size * arrIndex), atype.BaseType);
+					StructReader reader = new(address + atype.BaseType.Size * arrIndex, atype.BaseType);
 					return reader.Read(remainingPath);
 				}
 				else
 					return "INVALID ARRAY INDEX " + fieldName;
+			}
+			else if (type is Pointer ptype)
+			{
+				int arrIndex = 0;
+				bool isIndexing = int.TryParse(fieldName, out arrIndex);
+				int pointedAddress = ptype.ReadPointedAddress(memory, address);
+				if (pointedAddress == 0) return "NULL POINTER";
+				StructReader reader = new(pointedAddress + ptype.Pointee.Size * arrIndex, ptype.Pointee);
+				if (isIndexing)
+					return reader.Read(remainingPath);
+				else
+					return reader.Read(path);
 			}
 
 			if (type.Fields.TryGetValue(fieldName, out Field firstField))
@@ -74,6 +67,25 @@ namespace NDS_Watcher
 			{
 				return "INVALID FIELD NAME " + fieldName;
 			}
+		}
+
+		public static (string, string) GetFirstPathPartAndRemaining(string path)
+		{
+			int index = path.IndexOf('.');
+			string firstPart;
+			string remainingPath;
+			if (index == -1)
+			{
+				firstPart = path;
+				remainingPath = "";
+			}
+			else
+			{
+				firstPart = path.Substring(0, index);
+				remainingPath = path.Substring(index + 1);
+			}
+
+			return (firstPart, remainingPath);
 		}
 
 		internal StructReader(int address, FieldType type)

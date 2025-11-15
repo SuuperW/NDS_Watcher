@@ -267,12 +267,32 @@ namespace NDS_Watcher
 		public static Primitive_fx32 Instance = new();
 	}
 
+	internal class Primitive_fx16 : FieldType
+	{
+		public string Name => "fx16";
+
+		public int Size => 2;
+		public int Align => Size;
+
+		private Dictionary<string, Field> _fields = new() {
+			{ "int", new Field() { name = "int", offset = 0, type = Primitive_s16.Instance } },
+		};
+		public Dictionary<string, Field> Fields => _fields;
+
+		private static Func<IMemoryApi, int, string> read = (m, a) => (m.ReadS16(a, ARM9.Bus) / 4096d).ToString();
+		public Func<IMemoryApi, int, string> Read => read;
+
+		private Primitive_fx16() { }
+
+		public static Primitive_fx16 Instance = new();
+	}
+
 	internal class Primitive_Bits : FieldType
 	{
 		public string Name => "bits_" + SizeBits;
 
-		private int _bitOffset;
-		private int _size;
+		private readonly int _bitOffset;
+		private readonly int _size;
 		public int SizeBits;
 		public int Size => _size;
 		public int Align => _size;
@@ -294,7 +314,7 @@ namespace NDS_Watcher
 
 		private Primitive_Bits(int bitCount, int bitOffset, int baseTypeByteSize)
 		{
-			if (bitOffset + bitCount > 64 || bitCount < 1)
+			if (bitOffset + bitCount > 64 || bitCount < 1 || bitOffset < 0 || baseTypeByteSize < 1)
 				throw new Exception("Invalid bits field.");
 
 			_size = baseTypeByteSize;
@@ -305,11 +325,28 @@ namespace NDS_Watcher
 		private static Dictionary<int, Primitive_Bits> _instances = new();
 		public static Primitive_Bits Get(int bitCount, int bitOffset, int baseTypeByteSize)
 		{
-			if (_instances.TryGetValue(bitCount | (bitOffset << 8) | (baseTypeByteSize << 8), out Primitive_Bits ret))
+			if (_instances.TryGetValue(bitCount | (bitOffset << 8) | (baseTypeByteSize << 16), out Primitive_Bits ret))
 			{
 				return ret;
 			}
 			return _instances[bitCount | (bitOffset << 8)] = new(bitCount, bitOffset, baseTypeByteSize);
 		}
+	}
+
+	internal class Primitive_Void : FieldType
+	{
+		public string Name => "void";
+
+		public int Size => throw new Exception("attempted to access void");
+
+		public int Align => throw new Exception("attempted to access void");
+
+		public Dictionary<string, Field> Fields => throw new Exception("attempted to access void");
+
+		public Func<IMemoryApi, int, string> Read => throw new Exception("attempted to access void");
+
+		private Primitive_Void() { }
+
+		public static Primitive_Void Instance = new();
 	}
 }

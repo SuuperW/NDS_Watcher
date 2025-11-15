@@ -8,25 +8,54 @@ using BizHawk.Client.Common;
 
 namespace NDS_Watcher
 {
-	internal class UserType : FieldType
+	public interface ITypeLibrary
 	{
-		private static Dictionary<string, FieldType> knownTypes;
-		private static Dictionary<string, string> typedefs = new();
-		static UserType()
+		public FieldType? GetType(string name);
+	}
+
+	internal class TypeLibrary : ITypeLibrary
+	{
+		private Dictionary<string, FieldType> knownTypes;
+		private Dictionary<string, string> typedefs = new();
+
+		public TypeLibrary(string directoryPath)
 		{
 			FieldType[] types = [
 				Primitive_s64.Instance, Primitive_u64.Instance,
 				Primitive_s32.Instance, Primitive_u32.Instance,
 				Primitive_s16.Instance, Primitive_u16.Instance,
 				Primitive_s8.Instance, Primitive_u8.Instance,
-				Primitive_fx32.Instance,
+				Primitive_fx32.Instance, Primitive_fx16.Instance,
+				Primitive_Void.Instance,
 			];
 			knownTypes = new();
 			foreach (FieldType t in types)
 				knownTypes.Add(t.Name, t);
+
+			string tdpath = Path.Combine(directoryPath, "typedefs.txt");
+			if (File.Exists(tdpath))
+				LoadTypedefs(tdpath);
+
+			foreach (string path in Directory.GetFiles(directoryPath, "*", SearchOption.AllDirectories))
+			{
+				if (!path.EndsWith("typedefs.txt"))
+					LoadPlaceholderTypes(path);
+			}
+			List<string> knownNames = knownTypes.Keys.ToList();
+			foreach (string name in knownNames)
+			{
+				if (name != "void" && GetType(name)!.Align < 0)
+					DefineType(name);
+			}
+
+			foreach (var kvp in knownTypes)
+			{
+				UserType? utype = kvp.Value as UserType;
+				if (utype != null) FinalizeType(utype);
+			}
 		}
 
-		public static FieldType? GetType(string name)
+		public FieldType? GetType(string name)
 		{
 			if (name == "void*" || name == "code*")
 				return Pointer.Void;
@@ -38,9 +67,9 @@ namespace NDS_Watcher
 			}
 			if (name.EndsWith("]"))
 			{
-				int index = name.IndexOf('[');
+				int index = name.LastIndexOf('[');
 				if (index == -1) throw new Exception($"Invalid type name {name}");
-				string lengthStr = name.Substring(index + 1, name.IndexOf(']') - index - 1);
+				string lengthStr = name.Substring(index + 1, name.IndexOf(']', index) - index - 1);
 				int length = 0;
 				if (lengthStr.Length != 0) length = int.Parse(lengthStr);
 
@@ -56,72 +85,6 @@ namespace NDS_Watcher
 				return null;
 		}
 
-		public string Name { get; private set; }
-
-		public int Size { get; private set; }
-
-		public int Align { get; private set; } = -1; // Set me during parse.
-
-		private Dictionary<string, Field> _fields;
-		public Dictionary<string, Field> Fields => _fields;
-
-		private Field? defaultReadField;
-		public Func<IMemoryApi, int, string> Read => (m, a) => defaultReadField?.type.Read(m, a) ?? $"{Name} at {a:X8}";
-
-		private UserType(string name, int size)
-		{
-			Name = name;
-			Size = size;
-
-			_fields = new();
-		}
-
-		/// <summary>
-		/// Refers to a type that hasn't begun to be parsed yet. Will not be added to knownTypes.
-		/// </summary>
-		private class ForwardUserType : FieldType
-		{
-			public string Name { get; init; }
-
-			public int Size => throw new NotImplementedException();
-			public int Align => -1;
-			public Dictionary<string, Field> Fields => throw new NotImplementedException();
-			public Func<IMemoryApi, int, string> Read => throw new NotImplementedException();
-
-			public ForwardUserType(string name) { Name = name; }
-		}
-
-		/// <summary>
-		/// Used during type library parsing.
-		/// </summary>
-		private class PlaceholderUserType : FieldType
-		{
-			public required string Name { get; init; }
-
-			/// <summary>
-			/// Expected size.
-			/// </summary>
-			public required int Size { get; init; }
-
-			public int Align => -1;
-
-			public List<List<Field>> FieldsByLine = new();
-			public List<string> ReadFields = new();
-
-			public Dictionary<string, Field> Fields => throw new NotImplementedException();
-
-			public Func<IMemoryApi, int, string> Read => throw new NotImplementedException();
-		}
-
-		private void AddField(Field f)
-		{
-			if (f.name == "_") return;
-
-			if (_fields.ContainsKey(f.name))
-				throw new Exception($"Duplicate field name {f.name} in type {Name}");
-			_fields.Add(f.name, f);
-		}
-
 		private enum ParsingStatus
 		{
 			NO_TYPE,
@@ -129,7 +92,7 @@ namespace NDS_Watcher
 			FIELDS
 		}
 
-		private static List<Field> GetFieldsFromLine(string line, string fileName)
+		private List<Field> GetFieldsFromLine(string line, string fileName)
 		{
 			List<Field> fields = new();
 			string[] unionFields = line.Split(',');
@@ -169,7 +132,7 @@ namespace NDS_Watcher
 			return fields;
 		}
 
-		private static void LoadTypedefs(string path)
+		private void LoadTypedefs(string path)
 		{
 			string[] fileContents = File.ReadAllLines(path);
 			foreach (string line in fileContents)
@@ -182,30 +145,7 @@ namespace NDS_Watcher
 			}
 		}
 
-		public static void LoadTypeLibrary(string directoryPath)
-		{
-			foreach (string path in Directory.GetFiles(directoryPath, "*", SearchOption.AllDirectories))
-			{
-				if (path.EndsWith("typedefs.txt"))
-					LoadTypedefs(path);
-				else
-					LoadPlaceholderTypes(path);
-			}
-			List<string> knownNames = knownTypes.Keys.ToList();
-			foreach (string name in knownNames)
-			{
-				if (GetType(name)!.Align < 0)
-					DefineType(name);
-			}
-
-			foreach (var kvp in knownTypes)
-			{
-				UserType? utype = kvp.Value as UserType;
-				if (utype != null) FinalizeType(utype);
-			}
-		}
-
-		private static void LoadPlaceholderTypes(string path)
+		private void LoadPlaceholderTypes(string path)
 		{
 			string[] fileContents = File.ReadAllLines(path);
 			string fileName = Path.GetFileName(path);
@@ -297,7 +237,7 @@ namespace NDS_Watcher
 			if (fieldLinesToRead != 0) throw new Exception($"Expected {fieldLinesToRead} more fields in {path}.");
 		}
 
-		private static int GetAlignment(List<Field> lineFields)
+		private int GetAlignment(List<Field> lineFields)
 		{
 			int maxAlign = -1;
 			foreach (Field f in lineFields)
@@ -318,7 +258,7 @@ namespace NDS_Watcher
 			return maxAlign;
 		}
 
-		private static List<Field> Lift(FieldType type, int baseOffset)
+		private List<Field> Lift(FieldType type, int baseOffset)
 		{
 			List<Field> ret = new();
 			foreach (var kvp in type.Fields)
@@ -342,7 +282,7 @@ namespace NDS_Watcher
 			return ret;
 		}
 
-		private static void DefineType(string name)
+		private void DefineType(string name)
 		{
 			// ensure name refers to a base type
 			while (name.EndsWith("]") || name.EndsWith("*"))
@@ -357,19 +297,24 @@ namespace NDS_Watcher
 				UserType definedType = new(type.Name, type.Size);
 
 				int offset = 0;
-				int bitsOffset = -1; // -1: last field was not bitfield
+				int bitsOffset = 0;
+				bool lastWasBits = false;
 				foreach (List<Field> lineFields in phtype.FieldsByLine)
 				{
 					// alignment (recursively defines types as needed)
 					bool isBitfield = lineFields.Count == 1 && lineFields[0].type is Primitive_Bits;
-					if (bitsOffset == -1 || !isBitfield)
+					if (!lastWasBits || !isBitfield)
 					{
+						if (bitsOffset > 0) offset++;
+						bitsOffset = 0;
+
 						int alignTo = GetAlignment(lineFields);
 						int alignMask = alignTo - 1;
 						while ((offset & alignMask) != 0) offset++;
 					}
-					if (isBitfield && bitsOffset == -1)
+					if (isBitfield && !lastWasBits)
 						bitsOffset = 0;
+					lastWasBits = isBitfield;
 
 					// type resolution and field lifting
 					foreach (Field f in lineFields)
@@ -391,11 +336,11 @@ namespace NDS_Watcher
 						{
 							List<Field> lifted = Lift(fieldToAdd.type, fieldToAdd.offset);
 							foreach (Field lf in lifted)
-								definedType.AddField(lf);
+								definedType._AddField(lf);
 						}
 						else
 						{
-							definedType.AddField(fieldToAdd);
+							definedType._AddField(fieldToAdd);
 						}
 					}
 
@@ -446,6 +391,12 @@ namespace NDS_Watcher
 						definedType._fields.Add(readName, f);
 				}
 
+				{
+					int alignMask = definedType.Align - 1;
+					while ((offset & alignMask) != 0) offset++;
+				}
+				if (offset != definedType.Size) throw new Exception($"Incorrect size for {definedType.Name}. Expected {definedType.Size}, got {offset}.");
+
 				knownTypes[type.Name] = definedType;
 			}
 			else if (type is UserType utype)
@@ -454,7 +405,7 @@ namespace NDS_Watcher
 				throw new Exception("Unreachable.");
 		}
 
-		private static FieldType FinalizeTypeReferencingType(FieldType type)
+		private FieldType FinalizeTypeReferencingType(FieldType type)
 		{
 			if (type is Pointer ptype)
 			{
@@ -469,16 +420,54 @@ namespace NDS_Watcher
 				return type;
 			}
 		}
+
 		/// <summary>
 		/// Ensure that all pointer types point to defined types (if they should).
 		/// </summary>
-		private static void FinalizeType(UserType type)
+		private void FinalizeType(UserType type)
 		{
 			foreach (var kvp in type.Fields)
 			{
 				Field f = kvp.Value;
 				f.type = FinalizeTypeReferencingType(f.type);
 			}
+		}
+
+		/// <summary>
+		/// Refers to a type that hasn't begun to be parsed yet. Will not be added to knownTypes.
+		/// </summary>
+		private class ForwardUserType : FieldType
+		{
+			public string Name { get; init; }
+
+			public int Size => throw new NotImplementedException();
+			public int Align => -1;
+			public Dictionary<string, Field> Fields => throw new NotImplementedException();
+			public Func<IMemoryApi, int, string> Read => throw new NotImplementedException();
+
+			public ForwardUserType(string name) { Name = name; }
+		}
+
+		/// <summary>
+		/// Used during type library parsing.
+		/// </summary>
+		private class PlaceholderUserType : FieldType
+		{
+			public required string Name { get; init; }
+
+			/// <summary>
+			/// Expected size.
+			/// </summary>
+			public required int Size { get; init; }
+
+			public int Align => -1;
+
+			public List<List<Field>> FieldsByLine = new();
+			public List<string> ReadFields = new();
+
+			public Dictionary<string, Field> Fields => throw new NotImplementedException();
+
+			public Func<IMemoryApi, int, string> Read => throw new NotImplementedException();
 		}
 	}
 }
