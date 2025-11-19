@@ -1,0 +1,6 @@
+nsk2_t 0xac
+fields 4
+mobj_inst_t mobj
+s32 counter
+NsKiller2State state
+sfx_emitter_ex_params_t* sfxEmitterExParams

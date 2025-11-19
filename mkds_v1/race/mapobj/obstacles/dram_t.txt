@@ -1,0 +1,12 @@
+dram_t 0xc0
+fields 10
+mobj_inst_t mobj
+u16 startStopFrameCount
+u16 spinFrameCount
+u16 waitFrameCount
+u16 angle
+s16 angularSpeed
+fx32 currentSpeed
+fx32 startStopSpeed
+s16[3] speeds
+s32 alignRemainder

@@ -1,0 +1,6 @@
+enum ShineBalloonState 0x4
+values 4
+SBLLN_STATE_0 0
+SBLLN_STATE_1 1
+SBLLN_STATE_2 2
+SBLLN_STATE_3 3

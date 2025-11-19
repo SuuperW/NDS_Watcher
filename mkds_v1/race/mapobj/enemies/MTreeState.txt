@@ -1,0 +1,4 @@
+enum MTreeState 0x4
+values 2
+MTREE_STATE_WAIT 0
+MTREE_STATE_WALK 1

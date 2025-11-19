@@ -1,0 +1,11 @@
+spa_res_header_t 0x20
+fields 9
+u32 signature
+u32 version
+u16 emitterCount
+u16 textureCount
+u32 fieldC
+u32 emitterBlockLength
+u32 textureBlockLength
+u32 textureBlockOffset
+u32 field1C

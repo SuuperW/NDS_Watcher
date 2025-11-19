@@ -1,0 +1,4 @@
+nkm_t 0x54
+fields 2
+nkm_header_t header
+nkm_obji_t obji

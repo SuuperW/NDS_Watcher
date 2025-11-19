@@ -1,0 +1,5 @@
+jnui_bnll_res_header_t 0x8
+fields 3
+u32 magic
+u16 unknown
+u16 nrElements

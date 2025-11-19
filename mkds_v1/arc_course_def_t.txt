@@ -1,0 +1,4 @@
+arc_course_def_t 0x8
+fields 2
+s8* name
+u8 hasDVariant

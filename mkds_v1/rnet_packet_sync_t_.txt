@@ -1,0 +1,10 @@
+rnet_packet_sync_t_ 0x30
+fields 8
+u16 srcAid
+u8[2] gap2
+OSTick field4
+OSTick fieldC
+OSTick field14
+u32 field1C
+u32 field20
+u32 field24

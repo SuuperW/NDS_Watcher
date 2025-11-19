@@ -1,0 +1,10 @@
+sfx_sound_t 0x1c
+fields 8
+sp_handle_t poolHandle
+list_link_t listLink
+s16 pitch
+u16 sfxId
+u8 seqArcId
+u8 field19
+u8 volume
+u8 field1B

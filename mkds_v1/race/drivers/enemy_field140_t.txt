@@ -1,0 +1,7 @@
+enemy_field140_t 0x14
+fields 5
+s32 field0
+s32 driverFieldCC
+s32 field8
+s32 fieldC
+s32 field10

@@ -1,0 +1,6 @@
+enemy_item_params_t 0xc
+fields 4
+void* updateFunc
+s32 field4
+u16 minTimeout
+u16 timeoutRandomMax

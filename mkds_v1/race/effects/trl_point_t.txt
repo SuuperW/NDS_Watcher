@@ -1,0 +1,6 @@
+trl_point_t 0x1c
+fields 4
+NNSFndLink link
+fx32 size
+u16 age
+VecFx32 position

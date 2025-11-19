@@ -1,0 +1,12 @@
+mdat_itempoint_t 0x28
+fields 10
+mdat_itempoint_t*[3] next
+mdat_itempoint_t*[3] previous
+VecFx32* position
+fx32 radius
+u8 recalcIdx
+s8 dirX
+s8 dirY
+s8 dirZ
+u16 nextCount
+u16 previousCount

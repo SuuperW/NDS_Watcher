@@ -1,0 +1,13 @@
+bsfx_t 0xcc
+fields 11
+mobj_inst_t mobj
+s32 sfxAMaxVolume
+s32 volume
+s32 fieldA8
+VecFx32 position
+s32 fieldB8
+u16 sfxIdA
+u16 sfxIdB
+s32 stateUpdateCounter
+s32 state
+s32 sfxACounter

@@ -1,0 +1,6 @@
+mpicn_def_t 0x10
+fields 4
+mpicn_create_func_t createFunc
+mpicn_destroy_func_t destroyFunc
+mpicn_update_func_t updateFunc
+mpicn_render_func_t renderFunc

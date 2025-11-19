@@ -1,0 +1,9 @@
+rnet_dgram_t_ 0x6c
+fields 7
+u8:2 src
+u8:2 dst
+u8:4 op
+u8 field1
+u8 field2
+u8 field3
+u8[104] data

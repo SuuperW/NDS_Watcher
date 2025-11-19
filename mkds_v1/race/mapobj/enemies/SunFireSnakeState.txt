@@ -1,0 +1,6 @@
+enum SunFireSnakeState 0x4
+values 4
+SFSN_STATE_0 0
+SFSN_STATE_1 1
+SFSN_STATE_2 2
+SFSN_STATE_3 3

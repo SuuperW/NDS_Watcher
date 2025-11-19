@@ -1,0 +1,5 @@
+rankpoint_t 0x10
+fields 3
+u32 signature
+u32 fileSize
+rankpoint_entry_t[1] entries

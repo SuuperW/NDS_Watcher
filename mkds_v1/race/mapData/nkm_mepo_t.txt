@@ -1,0 +1,4 @@
+nkm_mepo_t 0x8
+fields 2
+nkm_section_header_t header
+nkm_mepo_entry_t[] entries

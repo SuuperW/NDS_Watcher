@@ -1,0 +1,4 @@
+nkm_ipoi_entry_beta_t 0x10
+fields 2
+VecFx32 position
+fx32 radius

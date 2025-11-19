@@ -1,0 +1,6 @@
+NNSG2dFontWidth 0x8
+fields 4
+u16 indexBegin
+u16 indexEnd
+NNSG2dFontWidth* pNext
+NNSG2dCharWidths[] widthTable

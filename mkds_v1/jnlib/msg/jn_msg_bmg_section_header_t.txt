@@ -1,0 +1,4 @@
+jn_msg_bmg_section_header_t 0x8
+fields 2
+u32 magic
+u32 size

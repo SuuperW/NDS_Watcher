@@ -1,0 +1,12 @@
+struc_217B4F8 0x58
+fields 10
+fx32 field0
+fx32 field4
+VecFx32 camPos
+VecFx32 camForward
+VecFx32 frustumLeftVec
+VecFx32 frustumRightVec
+VecFx32 frustumTopVec
+VecFx32 frustumBottomVec
+bool32 field50
+bool32 isObjFadeDisabled

@@ -1,0 +1,3 @@
+mrbarrier_t 0x144
+fields 1
+dynamicCollisionObject dcolMObj

@@ -1,0 +1,8 @@
+gmenu_context_t 0x814
+fields 6
+bool32 unknownLoaded
+bool32 selectChoisesLoaded
+bool32 selectReturnLoaded
+u32 fieldC
+GXScrFmtText[1024] screenTmpBuf
+u32 charVramLeft

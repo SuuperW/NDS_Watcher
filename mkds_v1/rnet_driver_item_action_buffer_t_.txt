@@ -1,0 +1,4 @@
+rnet_driver_item_action_buffer_t_ 0x40
+fields 2
+u8[16] itemActions
+u8[48] itemEventData

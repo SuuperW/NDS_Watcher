@@ -1,0 +1,4 @@
+NNSFndLink 0x8
+fields 2
+void* prevObject
+void* nextObject

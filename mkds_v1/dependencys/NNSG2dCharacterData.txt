@@ -1,0 +1,9 @@
+NNSG2dCharacterData 0x18
+fields 7
+u16 H
+u16 W
+GXTexFmt pixelFmt
+GXOBJVRamModeChar mapingType
+u32 characterFmt
+u32 szByte
+void* pRawData

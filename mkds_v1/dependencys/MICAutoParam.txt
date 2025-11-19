@@ -1,0 +1,9 @@
+MICAutoParam 0x1c
+fields 7
+MICSamplingType type
+void* buffer
+u32 size
+u32 rate
+BOOL loop_enable
+MICCallback full_callback
+void* full_arg

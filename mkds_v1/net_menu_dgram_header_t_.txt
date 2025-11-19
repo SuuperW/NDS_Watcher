@@ -1,0 +1,8 @@
+net_menu_dgram_header_t_ 0xc
+fields 6
+u32 opcode
+u32 size
+u8 aidSrc
+u8 aidDest
+u8 connectedAids
+u8 fieldB

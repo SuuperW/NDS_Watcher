@@ -1,0 +1,5 @@
+DWCstAccGsProfileId 0xc
+fields 3
+u32 id_data
+s32 id
+u32 reserved

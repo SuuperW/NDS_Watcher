@@ -1,0 +1,5 @@
+spa_list_t 0xc
+fields 3
+spa_list_link_t* head
+u32 count
+spa_list_link_t* tail

@@ -1,0 +1,12 @@
+rotcyl_t 0x160
+fields 10
+dynamicCollisionObject dcol
+u16 startStopDuration
+u16 rotateDuration
+u16 idleDuration
+s16 rotYVelocity
+fx32 velocityProgress
+fx32 startStopSpeed
+u32 field154
+RotatingCylinderType type
+u32 sfxId

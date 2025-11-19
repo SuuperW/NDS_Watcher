@@ -1,0 +1,6 @@
+Quaternion 0x10
+fields 4
+fx32 k
+fx32 j
+fx32 i
+fx32 r

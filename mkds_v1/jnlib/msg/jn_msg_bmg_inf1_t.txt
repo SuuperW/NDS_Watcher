@@ -1,0 +1,7 @@
+jn_msg_bmg_inf1_t 0x10
+fields 5
+jn_msg_bmg_section_header_t sectionHeader
+u16 nrEntries
+u16 fieldA
+u32 fieldC
+u32[] offsets

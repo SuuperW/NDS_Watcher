@@ -1,0 +1,13 @@
+spa_res_emitter_coloranim_t 0xc
+fields 11
+GXRgb initialColor
+GXRgb endingColor
+u8 inCompletedTiming
+u8 peakTiming
+u8 outStartTiming
+u8 field7
+u16:1 isRandom
+u16:1 loop
+u16:1 interpolate
+u16:13 _
+u16 padding

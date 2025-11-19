@@ -1,0 +1,4 @@
+struc_393 0x8
+fields 2
+u32 elementCount
+struc_394* elements

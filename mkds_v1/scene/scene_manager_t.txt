@@ -1,0 +1,5 @@
+scene_manager_t 0x6
+fields 3
+s16 previousScene
+s16 currentScene
+s16 nextScene

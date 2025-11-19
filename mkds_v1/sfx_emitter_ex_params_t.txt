@@ -1,0 +1,7 @@
+sfx_emitter_ex_params_t 0x1c
+fields 5
+s32 field0
+s32 field4
+u32 pitchOffset
+u32 fieldC
+u8[12] unk10

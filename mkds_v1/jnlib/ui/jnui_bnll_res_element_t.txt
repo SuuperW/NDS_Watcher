@@ -1,0 +1,10 @@
+jnui_bnll_res_element_t 0xc
+fields 8
+jnui_coord_t x
+jnui_coord_t y
+s8 hSpace
+s8 vSpace
+u16:8 color
+u16:4 palette
+u16:4 font
+u32 stringPtr

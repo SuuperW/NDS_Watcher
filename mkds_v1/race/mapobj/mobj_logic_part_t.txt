@@ -1,0 +1,12 @@
+mobj_logic_part_t 0x28
+fields 10
+mobj_inst_t** mobjInstanceList
+u16 mobjInstanceCount
+mobj_logic_part_global_init_func_t globalInitFunc
+mobj_logic_part_global_pre_update_func_t globalPreUpdateFunc
+mobj_logic_part_instance_update_func_t instanceUpdateFunc
+mobj_logic_part_global_post_update_func_t globalPostUpdateFunc
+u32 type
+mobj_logic_part_thunder_func_t thunderFunc
+u32 thunderObjResp
+mobj_logic_part_t** thisPointer

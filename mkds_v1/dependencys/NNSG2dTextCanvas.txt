@@ -1,0 +1,6 @@
+NNSG2dTextCanvas 0x10
+fields 4
+NNSG2dCharCanvas* pCanvas
+NNSG2dFont* pFont
+s32 hSpace
+s32 vSpace

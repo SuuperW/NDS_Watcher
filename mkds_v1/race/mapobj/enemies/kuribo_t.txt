@@ -1,0 +1,16 @@
+kuribo_t 0x108
+fields 14
+mobj_inst_t mobj
+fx32 fieldA0
+quaternion_t direction
+quaternion_t targetDir
+fx32 squashRatio
+fx32 squashVelocity
+pw_pathwalker_t pathWalker
+u16 frame
+bool32 fieldF4
+u16 dirInterpRatio
+bool32 reappearAfterHit
+u16 alpha
+s16 field102
+u32 field104

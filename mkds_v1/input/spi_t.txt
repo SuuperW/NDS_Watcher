@@ -1,0 +1,10 @@
+spi_t 0x40
+fields 8
+TPData[5] tpSampleBuf
+TPData curTp
+bool32:1 tpAutoSamplingEnabled
+bool32:1 micAutoSamplingEnabled
+bool32:1 micAutoSamplingPaused
+bool32:1 micInputDetected
+u8[8] gap34
+mic_t* micData

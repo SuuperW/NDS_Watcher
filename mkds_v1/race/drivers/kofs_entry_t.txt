@@ -1,0 +1,6 @@
+kofs_entry_t 0xe0
+fields 4
+s8[16] tireName
+fx32 frontTireScale
+VecFx32[4] tirePositions
+VecFx32[13] characterPositions

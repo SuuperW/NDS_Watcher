@@ -1,0 +1,4 @@
+NNSG2dCellDataWithBR 0x10
+fields 2
+NNSG2dCellData cellData
+NNSG2dCellBoundingRectS16 boundingRect

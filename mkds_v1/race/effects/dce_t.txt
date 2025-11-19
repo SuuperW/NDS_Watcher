@@ -1,0 +1,7 @@
+dce_t 0x10
+fields 5
+DceMode mode
+GXOamAttr* oamBuf
+u16 flags
+u8 blurAmount
+fx32 blurProgress

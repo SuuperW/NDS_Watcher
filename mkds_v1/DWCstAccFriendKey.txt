@@ -1,0 +1,5 @@
+DWCstAccFriendKey 0xc
+fields 3
+u32 id_data
+u32 friendkey_lo32
+u32 friendkey_hi32

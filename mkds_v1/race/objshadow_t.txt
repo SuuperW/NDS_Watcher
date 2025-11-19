@@ -1,0 +1,4 @@
+objshadow_t 0x34
+fields 2
+Orientation4D mtx
+u16 alpha

@@ -1,0 +1,12 @@
+pendulum_t 0x110
+fields 10
+mobj_inst_t mobj
+quaternion_t rotation
+VecFx32 prevPosition
+VecFx32 renderPos
+Orientation4D shadowMtx
+fx32 offsetY
+u16 swingRange
+u16 swingVelocity
+u16 angle
+VecFx32 size

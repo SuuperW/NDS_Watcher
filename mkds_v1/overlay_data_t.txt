@@ -1,0 +1,11 @@
+overlay_data_t 0xac
+fields 9
+u32 curOverlay
+u32 state
+overlay_data_overlayinfo_t[3] overlays
+FSOverlayInfo overlayInfo
+FSFile overlayFile
+NNSFndHeapHandle overlayFrmHeap
+NNSFndHeapHandle overlayExpHeap
+u32 overlayRegionStart
+u32 overlayRegionEnd

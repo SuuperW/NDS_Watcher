@@ -1,0 +1,10 @@
+sfsn_t 0xc4
+fields 8
+mobj_inst_t mobj
+u16 state1Counter
+s32 state0Counter
+VecFx32 spawnPos
+u16 angle
+SunFireSnakeState state
+spa_emitter_t* ptclEmitterA
+spa_emitter_t* ptclEmitterB

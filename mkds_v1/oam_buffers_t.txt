@@ -1,0 +1,4 @@
+oam_buffers_t 0x808
+fields 2
+oam_buf_t mainOamBuf
+oam_buf_t subOamBuf

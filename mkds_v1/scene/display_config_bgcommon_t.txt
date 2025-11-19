@@ -1,0 +1,8 @@
+display_config_bgcommon_t 0xc
+fields 6
+u16 priority
+u16 mosaic
+u16 screenSize
+u16 colorMode
+u16 screenBase
+u16 characterBase

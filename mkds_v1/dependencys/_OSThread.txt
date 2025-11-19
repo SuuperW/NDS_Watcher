@@ -1,0 +1,16 @@
+_OSThread 0x98
+fields 14
+OSContext context
+OSThreadState state
+OSThread* next
+u32 id
+u32 priority
+void* profiler
+void* mutex
+void* mutexQueueHead
+void* mutexQueueTail
+u32 stackTop
+u32 stackBottom
+u32 stackWarningOffset
+OSThreadQueue joinQueue
+u16 padding

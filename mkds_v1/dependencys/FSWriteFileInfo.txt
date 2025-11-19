@@ -1,0 +1,5 @@
+FSWriteFileInfo 0xc
+fields 3
+void* src
+u32 len_org
+u32 len

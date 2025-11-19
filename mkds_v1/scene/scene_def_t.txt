@@ -1,0 +1,11 @@
+scene_def_t 0x20
+fields 9
+scene_init_func_t initFunc
+scene_update_func_t updateFunc
+scene_finalize_func_t finalizeFunc
+scene_vblank_func_t vblankFunc
+scene_pre_sleep_func_t preSleepFunc
+scene_post_sleep_func_t postSleepFunc
+s16 fadeInLength
+s16 fadeOutLength
+u32 field1C

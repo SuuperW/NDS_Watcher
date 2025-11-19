@@ -1,0 +1,5 @@
+Orientation 0x24
+fields 3
+VecFx32 left
+VecFx32 up
+VecFx32 forward

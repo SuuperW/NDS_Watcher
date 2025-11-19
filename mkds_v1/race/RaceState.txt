@@ -1,0 +1,4 @@
+enum RaceState 0x4
+values 2
+RACE_STATE_PRE_START 0
+RACE_STATE_STARTED 1

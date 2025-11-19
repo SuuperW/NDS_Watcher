@@ -1,0 +1,6 @@
+jnui_bnbl_res_element_t 0x6
+fields 4
+jnui_coord_t x
+jnui_coord_t y
+u8 width
+u8 height

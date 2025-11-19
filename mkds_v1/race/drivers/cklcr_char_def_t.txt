@@ -1,0 +1,5 @@
+cklcr_char_def_t 0xc
+fields 3
+s8* playerModelName
+s8* enemyModelName
+s8* emblemName

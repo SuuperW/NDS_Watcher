@@ -1,0 +1,16 @@
+mobj_config_t 0x40
+fields 14
+mobj_config_driver_collide_func_t driverCollideFunc
+mobj_config_item_collide_func_t itemCollideFunc
+MObjCollisionType colType
+VecFx32 size
+mobj_config_sphere_collide_func_t sphereCollideFunc
+bool32 providesPushback
+u32 logicType
+s32 driverHitSfxId
+u32 itemHitSfxId
+fx32 nearClip
+fx32 farClip
+bool32 has3DModel
+fx32 sfxAudibleMaxCamYDiff
+fx32 sfxAudibleMinCamYDiff

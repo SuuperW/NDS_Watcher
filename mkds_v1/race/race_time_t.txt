@@ -1,0 +1,5 @@
+race_time_t 0x4
+fields 3
+u16 milliseconds
+u8 minutes
+u8 seconds

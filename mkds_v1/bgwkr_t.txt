@@ -1,0 +1,7 @@
+bgwkr_t 0xd8
+fields 5
+bgwkr_queue_t taskQueue
+OSThread thread
+u32[2] unk
+u32* threadStack
+bool32 requestAvailable

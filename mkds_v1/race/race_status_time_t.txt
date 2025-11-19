@@ -1,0 +1,5 @@
+race_status_time_t 0xc
+fields 3
+u32 frameCounter
+bool32 timeRunning
+race_time_t lapTime

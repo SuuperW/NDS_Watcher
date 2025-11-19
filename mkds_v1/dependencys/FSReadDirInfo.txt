@@ -1,0 +1,4 @@
+FSReadDirInfo 0x8
+fields 2
+FSDirEntry* p_entry
+BOOL skip_string

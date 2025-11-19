@@ -1,0 +1,13 @@
+anim_manager_t 0x38
+fields 11
+anim_animator_t animator
+model_t* model
+u16 animCount
+u16 curAnimIdx
+NNSG3dAnmObj** anmObjs
+bool32* loopFlags
+u32 field24
+AnimKind animKind
+bool32 isBlending
+fx32 blendSpeed
+NNSG3dAnmObj* blendAnmObj

@@ -1,0 +1,5 @@
+fwdst_t 0xa4
+fields 3
+mobj_inst_t mobj
+u16 index
+u16 ccDependentSetting

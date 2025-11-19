@@ -1,0 +1,10 @@
+jn_msg_bmg_header_t 0x20
+fields 8
+u32 magic1
+u32 magic2
+u32 fileSize
+u32 nrSections
+u32 field10
+u32 field14
+u32 field18
+u32 field1C

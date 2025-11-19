@@ -1,0 +1,4 @@
+nkm_stag_t 0x2c
+fields 2
+u32 magic
+nkm_stag_data_t data

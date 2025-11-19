@@ -1,0 +1,5 @@
+col_segment_right_endpoint_t 0x4
+fields 3
+u8 leftEndpoint
+u8 minLeftEndpoint
+s16 xPos

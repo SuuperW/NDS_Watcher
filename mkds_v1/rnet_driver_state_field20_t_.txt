@@ -1,0 +1,6 @@
+rnet_driver_state_field20_t_ 0x2
+fields 4
+u16:7 field1
+u16:5 field2
+u16:2 field3
+u16:2 field4

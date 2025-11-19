@@ -1,0 +1,6 @@
+nkm_header_t 0x4c
+fields 4
+u32 magic
+u16 version
+u16 headerLength
+u32[17] offsets

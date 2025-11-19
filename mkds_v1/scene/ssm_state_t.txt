@@ -1,0 +1,4 @@
+ssm_state_t 0x8
+fields 2
+ssm_vblank_func_t vblankFunc
+ssm_render_func_t renderFunc

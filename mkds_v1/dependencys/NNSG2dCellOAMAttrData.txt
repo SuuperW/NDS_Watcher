@@ -1,0 +1,5 @@
+NNSG2dCellOAMAttrData 0x6
+fields 3
+u16 attr0
+u16 attr1
+u16 attr2

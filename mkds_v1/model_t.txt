@@ -1,0 +1,6 @@
+model_t 0x6c
+fields 4
+NNSG3dRenderObj renderObj
+u32 cullReversed
+bool32 render1Mat1Shp
+model_res_t res

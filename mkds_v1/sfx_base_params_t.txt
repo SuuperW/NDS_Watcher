@@ -1,0 +1,7 @@
+sfx_base_params_t 0x14
+fields 5
+u32 maxDistance
+u32 fadePart1EndDistance
+u32 fadePart1EndVolume
+u32 fadeStartDistance
+u32 maxVolume

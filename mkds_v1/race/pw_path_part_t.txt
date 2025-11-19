@@ -1,0 +1,13 @@
+pw_path_part_t 0x54
+fields 11
+VecFx32 p0
+VecFx32 p1
+VecFx32 p2
+VecFx32 p3
+fx32 length
+pw_progress_t oneDivLength
+fx32 hermLength
+pw_progress_t oneDivHermLength
+fx32 linLength
+pw_progress_t oneDivLinLength
+VecFx32 field48

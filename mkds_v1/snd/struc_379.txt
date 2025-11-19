@@ -1,0 +1,9 @@
+struc_379 0x1c
+fields 7
+u32 field0
+u32 state
+u32 stateBackup
+bool32 sfxEnabled1
+bool32 sfxEnabled2
+u32 field14
+NNSSndHandle* field18

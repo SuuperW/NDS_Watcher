@@ -1,0 +1,17 @@
+expl_inst_t 0xb8
+fields 15
+NNSFndLink link
+model_t model
+VecFx32 position
+expl_inst_init_func_t initFunc
+expl_inst_update_func_t updateFunc
+ExplState state
+ExplType type
+anim_manager_t* nsbcaAnim
+anim_manager_t* nsbmaAnim
+anim_manager_t* nsbtaAnim
+VecFx32 scale
+u32 frameCounter
+u32 lifeTime
+u16 polygonId
+bool32 visible

@@ -1,0 +1,3 @@
+NNSG3dResNodeInfo_ 0xc
+fields 1
+NNSG3dResDict dict

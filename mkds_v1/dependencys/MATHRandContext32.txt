@@ -1,0 +1,5 @@
+MATHRandContext32 0x18
+fields 3
+u64 x
+u64 mul
+u64 add

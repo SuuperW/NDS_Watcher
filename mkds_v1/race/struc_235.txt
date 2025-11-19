@@ -1,0 +1,5 @@
+struc_235 0xc
+fields 3
+s8* nsbmdName
+s8* nsbcaName
+s8* nsbmaName

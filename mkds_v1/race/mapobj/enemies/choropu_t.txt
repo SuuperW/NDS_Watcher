@@ -1,0 +1,11 @@
+choropu_t 0xf0
+fields 9
+mobj_inst_t mobj
+u32 setting1
+u32 setting0
+u32 fieldA8
+s32 fieldAC
+s32 fieldB0
+bool32 fieldB4
+u16 rotZ
+objshadow_t shadow

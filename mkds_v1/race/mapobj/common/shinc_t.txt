@@ -1,0 +1,6 @@
+shinc_t 0xac
+fields 4
+mobj_inst_t mobj
+bool32 hasSpawned
+u32 fieldA4
+s32 counter

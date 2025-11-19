@@ -1,0 +1,11 @@
+NNSG3dAnmObj_ 0x1c
+fields 9
+fx32 frame
+fx32 ratio
+void* resAnm
+void* funcAnm
+NNSG3dAnmObj_* next
+NNSG3dResTex* resTex
+u8 priority
+u8 numMapData
+u16[1] mapData

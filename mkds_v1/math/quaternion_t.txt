@@ -1,0 +1,6 @@
+quaternion_t 0x10
+fields 4
+fx32 x
+fx32 y
+fx32 z
+fx32 w

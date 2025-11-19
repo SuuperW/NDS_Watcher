@@ -1,0 +1,4 @@
+sfx_emitter_ex_t 0x60
+fields 2
+sfx_emitter_t emitter
+sfx_emitter_ex_params_t exParams

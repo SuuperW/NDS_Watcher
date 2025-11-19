@@ -1,0 +1,6 @@
+NNSG2dPaletteData 0x10
+fields 4
+GXTexFmt fmt
+BOOL bExtendedPlt
+u32 szByte
+void* pRawData

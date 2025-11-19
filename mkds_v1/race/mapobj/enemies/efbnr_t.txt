@@ -1,0 +1,9 @@
+efbnr_t 0xf4
+fields 7
+mobj_inst_t mobj
+s32 counter
+u16 nsbtaFrame
+fx32 scale
+EfbnrState state
+pw_pathwalker_t pathwalker
+s32[8] driverHitTimeouts

@@ -1,0 +1,7 @@
+picture_t 0xb0
+fields 5
+mobj_inst_t mobj
+u16 nsbcaFrame
+PictType pictureType
+s32 counter
+PictState state

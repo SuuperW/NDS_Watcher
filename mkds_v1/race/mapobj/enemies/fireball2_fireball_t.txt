@@ -1,0 +1,5 @@
+fireball2_fireball_t 0x10
+fields 3
+VecFx32 position
+u16 armRotZ
+u16 ballRotZ

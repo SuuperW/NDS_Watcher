@@ -1,0 +1,6 @@
+rnet_aid_map_t 0xa
+fields 4
+s8[4] driverToAid
+u8 initialAids
+u8 initialized
+s8[4] aidToDriver

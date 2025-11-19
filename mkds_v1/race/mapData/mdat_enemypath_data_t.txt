@@ -1,0 +1,5 @@
+mdat_enemypath_data_t 0xc
+fields 3
+mdat_enemypoint_t* points
+mdat_enemypoint_t* firstPoint
+mdat_enemypoint_t* lastPoint

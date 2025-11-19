@@ -1,0 +1,4 @@
+bridge_renderpart_t 0x30
+fields 2
+mobj_render_part_t renderPart
+fx32 animLength

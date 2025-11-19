@@ -1,0 +1,15 @@
+kcol_header_t 0x3c
+fields 13
+VecFx32* posDataOffset
+VecFx16* nrmDataOffset
+kcol_prism_data_t* prismDataOffset
+u32* blockDataOffset
+fx32 prismThickness
+VecFx32 areaMinPos
+u32 areaXWidthMask
+u32 areaYWidthMask
+u32 areaZWidthMask
+u32 blockWidthShift
+u32 areaXBlocksShift
+u32 areaXYBlocksShift
+fx32 sphereRadius

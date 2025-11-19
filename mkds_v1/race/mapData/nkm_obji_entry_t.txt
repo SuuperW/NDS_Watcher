@@ -1,0 +1,10 @@
+nkm_obji_entry_t 0x3c
+fields 8
+VecFx32 position
+VecFx32 rotation
+VecFx32 scale
+u16 objectId
+s16 pathId
+s16[7] settings
+s16 flags
+u16 showsInTT

@@ -1,0 +1,8 @@
+rnet_item_action_entry_t_ 0xc
+fields 6
+u32 field0
+void* buffer
+u8 filled
+u8 item
+u8 action
+u8 size

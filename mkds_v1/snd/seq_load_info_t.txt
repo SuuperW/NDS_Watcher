@@ -1,0 +1,5 @@
+seq_load_info_t 0xc
+fields 3
+u32 seqId
+u32 bank1
+u32 bank2

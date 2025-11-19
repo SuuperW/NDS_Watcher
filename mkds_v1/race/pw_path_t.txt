@@ -1,0 +1,5 @@
+pw_path_t 0xc
+fields 3
+pw_path_part_t* parts
+u32 partCount
+bool32 loop

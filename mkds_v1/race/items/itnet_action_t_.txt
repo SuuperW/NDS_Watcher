@@ -1,0 +1,6 @@
+itnet_action_t_ 0x20
+fields 4
+u8[20] data
+MKDSItem itemType
+u32 action
+u32 field1C

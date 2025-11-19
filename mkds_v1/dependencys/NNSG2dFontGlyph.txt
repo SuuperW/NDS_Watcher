@@ -1,0 +1,10 @@
+NNSG2dFontGlyph 0x8
+fields 8
+u8 cellWidth
+u8 cellHeight
+u16 cellSize
+s8 baselinePos
+u8 maxCharWidth
+u8 bpp
+u8 reserved
+u8[] glyphTable

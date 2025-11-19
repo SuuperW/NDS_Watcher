@@ -1,0 +1,6 @@
+area_mission_rival_pass_area_t 0xc
+fields 4
+u16 index
+fx32 size
+u8 prevNrObjsInside
+u8 passCount

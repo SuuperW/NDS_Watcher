@@ -1,0 +1,6 @@
+NNSFndArchive 0x5c
+fields 4
+FSArchive fsArchive
+NNSiFndArchiveHeader* arcBinary
+NNSiFndArchiveFatData* fatData
+u32 fileImage

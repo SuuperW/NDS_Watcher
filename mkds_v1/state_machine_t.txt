@@ -1,0 +1,9 @@
+state_machine_t 0x14
+fields 7
+state_machine_state_t* states
+u32 counter
+void* userData
+u16 nrStates
+u16 curState
+u16 nextState
+u16 gotoNextState

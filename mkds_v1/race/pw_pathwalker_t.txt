@@ -1,0 +1,11 @@
+pw_pathwalker_t 0x24
+fields 9
+pw_path_t* path
+fx32 speed
+u16 pathId
+u32 partIdx
+pw_progress_t partSpeed
+pw_progress_t partProgress
+bool32 isForwards
+nkm_poit_entry_t* prevPoit
+nkm_poit_entry_t* curPoit

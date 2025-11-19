@@ -1,0 +1,9 @@
+mdat_enemypoint_t 0x28
+fields 7
+mdat_enemypoint_t*[3] next
+mdat_enemypoint_t*[3] previous
+VecFx32* position
+fx32 radius
+nkm_epoi_entry_settings_t* settings
+u16 nextCount
+u16 previousCount

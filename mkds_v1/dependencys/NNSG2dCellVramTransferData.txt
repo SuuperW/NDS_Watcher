@@ -1,0 +1,4 @@
+NNSG2dCellVramTransferData 0x8
+fields 2
+u32 srcDataOffset
+u32 szByte

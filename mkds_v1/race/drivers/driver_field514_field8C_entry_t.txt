@@ -1,0 +1,6 @@
+driver_field514_field8C_entry_t 0x24
+fields 4
+NNSFndLink link
+s16 field8
+u8[2] gapA
+struc_351 fieldC

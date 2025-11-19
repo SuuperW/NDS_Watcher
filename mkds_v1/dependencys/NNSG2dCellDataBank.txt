@@ -1,0 +1,9 @@
+NNSG2dCellDataBank 0x18
+fields 7
+u16 numCells
+u16 cellBankAttr
+NNSG2dCellData* pCellDataArrayHead
+NNSG2dCharacterDataMapingType mappingMode
+NNSG2dVramTransferData* pVramTransferData
+void* pStringBank
+void* pExtendedData

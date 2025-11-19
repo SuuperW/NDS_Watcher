@@ -1,0 +1,8 @@
+arc_def_t 0x18
+fields 6
+s8* path
+s32 next
+s8 somethingId
+u32 unk3
+bool32 allocFromTail
+s32 unk5

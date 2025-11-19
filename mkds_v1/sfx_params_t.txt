@@ -1,0 +1,11 @@
+sfx_params_t 0x24
+fields 9
+s32 maxDistance
+s32 fadePart1EndDistance
+u32 fadePart1EndVolume
+s32 fadeStartDistance
+s32 maxVolume
+fx32 fadePart1Factor
+fx32 fadePart2Factor
+u32 field1C
+s32 maxDistanceSquare

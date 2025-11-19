@@ -1,0 +1,6 @@
+chandelier_t 0xac
+fields 4
+mobj_inst_t mobj
+u16 nsbcaFrame
+s32 counter
+ChandelierState state

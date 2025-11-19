@@ -1,0 +1,4 @@
+NNSG3dResDataBlockHeader_ 0x8
+fields 2
+u32 kind, s8[4] chr
+u32 size

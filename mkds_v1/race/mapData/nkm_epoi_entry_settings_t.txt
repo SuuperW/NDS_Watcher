@@ -1,0 +1,5 @@
+nkm_epoi_entry_settings_t 0x8
+fields 3
+u16 drifting
+u16 unknown1
+u32 unknown2

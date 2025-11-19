@@ -1,0 +1,8 @@
+dc_masterbright_t 0xc
+fields 6
+u16 state
+u16 fadeType
+s16 curFrame
+s16 frameCount
+s16 brightness
+u16 fieldA

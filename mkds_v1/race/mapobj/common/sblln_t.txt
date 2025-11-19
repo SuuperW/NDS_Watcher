@@ -1,0 +1,8 @@
+sblln_t 0xb4
+fields 6
+mobj_inst_t mobj
+fx32 scale
+fx32 scaleDelta
+s32 counter
+racerData* driver
+ShineBalloonState state

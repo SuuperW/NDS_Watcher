@@ -1,0 +1,13 @@
+enemy_item_state_t 0x24
+fields 11
+u16 slotItemTimeout
+u16 dragItemTimeout
+enemy_item_params_t* slotItemParams
+enemy_item_params_t* dragItemParams
+s32 fieldC
+s32 lxPressed
+s32 dpadUpPressed
+s32 dpadDownPressed
+u16 dpadUpCounter
+u16 dpadDownCounter
+s32 field20

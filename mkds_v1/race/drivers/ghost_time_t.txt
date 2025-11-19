@@ -1,0 +1,5 @@
+ghost_time_t 0x3
+fields 3
+u8 field0
+u8 field1
+u8 field2

@@ -1,0 +1,6 @@
+input_tpmic_tp_t 0x8
+fields 4
+u16 tpX
+u16 tpY
+u16 tpValid
+u16 field6

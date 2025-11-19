@@ -1,0 +1,12 @@
+sun_t 0xe0
+fields 10
+mobj_inst_t mobj
+u32 fireSnakeSpawnCount
+u16 fireSnakeSpawnRotY
+s32 waitCounter
+u32 rotZA
+u16 rotZB
+u16 nsbcaFrame
+fx32 nsbcaAnimSpeed
+pw_pathwalker_t pathwalker
+SunState state

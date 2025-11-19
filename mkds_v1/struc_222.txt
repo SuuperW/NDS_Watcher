@@ -1,0 +1,9 @@
+struc_222 0x88
+fields 7
+rnet_driver_state_t netDriverState
+struc_222_field_68_t field68
+s32 status
+u16 field84
+u8:1 field86a
+u8:7 place
+u8 field87

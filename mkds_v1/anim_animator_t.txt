@@ -1,0 +1,9 @@
+anim_animator_t 0x14
+fields 7
+u16 loopMode
+u16 hasEnded
+fx32 animLength
+fx32 speed
+fx32 progress
+u16 loopIteration
+u16 loopCount

@@ -1,0 +1,4 @@
+jnui_bnbl_res_t 0x8
+fields 2
+jnui_bnbl_res_header_t header
+jnui_bnbl_res_element_t[] elements

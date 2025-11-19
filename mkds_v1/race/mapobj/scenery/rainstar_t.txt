@@ -1,0 +1,4 @@
+rainstar_t 0xa4
+fields 2
+mobj_inst_t mobj
+u16 nsbtaFrame

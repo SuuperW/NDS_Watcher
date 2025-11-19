@@ -1,0 +1,9 @@
+came_unknown_t 0x88
+fields 7
+nkm_came_entry_t* cameEntry
+came_routestat_t routestat1
+came_routestat_t routestat2
+s16 routeSpeed
+u16 field7E
+u32 field80
+u32 field84

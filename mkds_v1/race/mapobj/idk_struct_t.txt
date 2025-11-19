@@ -1,0 +1,5 @@
+idk_struct_t 0xc
+fields 3
+fx32 value
+fx32 velocity
+bool32 reverse

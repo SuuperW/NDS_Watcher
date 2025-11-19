@@ -1,0 +1,8 @@
+mdat_mgenemypoint_t 0x30
+fields 6
+mdat_mgenemypoint_t*[8] next
+VecFx32* position
+fx32 radius
+nkm_mepo_entry_settings_t* settings
+u16 nextCount
+u8 nextIsNewPathMask

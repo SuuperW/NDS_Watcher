@@ -1,0 +1,4 @@
+cklcr_kart_def_t 0x8
+fields 2
+s8* kartModelName
+s8* kartShadowName

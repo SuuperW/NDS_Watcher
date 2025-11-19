@@ -1,0 +1,10 @@
+objShortInfo 0x1c
+fields 8
+s16 idInHighX
+s16 idInLowX
+s32 high_z_edge
+s32 low_z_edge
+VecFx32* objPosition
+s32 someSize
+u16 flags
+mobj_inst_t* object

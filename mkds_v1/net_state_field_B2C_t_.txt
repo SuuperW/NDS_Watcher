@@ -1,0 +1,16 @@
+net_state_field_B2C_t_ 0xe24
+fields 14
+u8[3508] control
+u8 fieldDB4
+u8 fieldDB5
+u8[2] gapDB6
+u32 fieldDB8
+u32 state
+net_match_property_t region
+net_match_property_t matchType
+net_match_property_t fieldDF0
+net_match_property_t elo
+u8 numPlayersMatch
+u8 nFriendsInMatchmaker
+u8 fieldE22
+u8 fieldE23

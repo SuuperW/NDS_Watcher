@@ -1,0 +1,7 @@
+bakubaku_t 0xb8
+fields 5
+mobj_inst_t mobj
+s32 waitCounter
+VecFx32 triggerPos
+u32 state
+u32 fieldB4

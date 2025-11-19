@@ -1,0 +1,7 @@
+process_t 0x14
+fields 5
+s8* name
+process_main_func_t mainFunc
+process_exit_func_t exitFunc
+NNSFndHeapHandle heapHandle
+process_t* prevProcess

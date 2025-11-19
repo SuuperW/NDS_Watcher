@@ -1,0 +1,4 @@
+input_rec_recording_t 0xdcc
+fields 2
+u32 dataLength
+input_rec_recording_entry_t[1764] entries

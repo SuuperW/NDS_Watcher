@@ -1,0 +1,6 @@
+NNSG2dCellBoundingRectS16 0x8
+fields 4
+s16 maxX
+s16 maxY
+s16 minX
+s16 minY

@@ -1,0 +1,17 @@
+scene_state_t 0x100
+fields 15
+u32* threadStack
+OSThread thread
+OSThreadQueue threadQueue
+PMSleepCallbackInfo preSleepCallback
+PMSleepCallbackInfo postSleepCallback
+s32 sceneFrameCounter
+s32 totalFrameCounter
+scene_def_t curSceneDef
+SceneState state
+bool32 isLcdOff
+u8[4] gap114
+u32 field118
+u32 field11C
+s8 field120
+u8[3] gap121

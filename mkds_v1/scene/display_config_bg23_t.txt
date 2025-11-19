@@ -1,0 +1,4 @@
+display_config_bg23_t 0x10
+fields 2
+DcBg23Mode mode
+display_config_bgcommon_t common

@@ -1,0 +1,4 @@
+spa_res_emitter_field_gravity_t 0x8
+fields 2
+VecFx16 gravity
+u16 padding

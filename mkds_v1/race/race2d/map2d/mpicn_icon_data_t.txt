@@ -1,0 +1,9 @@
+mpicn_icon_data_t 0x25c
+fields 7
+u16 minPriority
+u32 field4
+u32 field8
+u32 groupCount
+mpicn_destroy_func_t[49] destroyFuncs
+mpicn_update_func_t[49] updateFuncs
+mpicn_render_func_t[49] renderFuncs

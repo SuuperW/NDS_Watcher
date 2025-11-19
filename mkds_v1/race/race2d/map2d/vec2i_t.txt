@@ -1,0 +1,4 @@
+vec2i_t 0x8
+fields 2
+s32 x
+s32 y

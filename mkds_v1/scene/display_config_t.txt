@@ -1,0 +1,14 @@
+display_config_t 0xe0
+fields 12
+display_config_base_t baseConfig
+display_config_engine_t mainConfig
+display_config_3d_t* config3d
+display_config_engine_t subConfig
+u32 fieldB4
+display_config_vblank_func_t vblankFunc
+OSTick frameStartTime
+OSTick vblankTime
+u32 renderDuration
+u32 lastTotalDuration
+u32 lastRenderDuration
+u8 flags

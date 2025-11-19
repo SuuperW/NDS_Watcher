@@ -1,0 +1,5 @@
+oam_buf_t 0x404
+fields 3
+GXOamAttr[128] oam
+u16 objCount
+u16 affineCount

@@ -1,0 +1,6 @@
+ranktime_gp_entry_t 0x8
+fields 4
+u8 courseId
+u16 rankTime50cc
+u16 rankTime100cc
+u16 rankTime150cc

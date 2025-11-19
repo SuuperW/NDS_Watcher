@@ -1,0 +1,6 @@
+townmonte_t 0xb0
+fields 4
+mobj_inst_t mobj
+u16 nsbtpFrame
+u16 sfxId
+idk_struct_t fieldA4

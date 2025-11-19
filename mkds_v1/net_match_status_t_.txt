@@ -1,0 +1,16 @@
+net_match_status_t_ 0x68
+fields 14
+u32 state
+MATHRandContext32 rand
+u8[20] gap1C
+u32 field30
+u32[4] field34
+u8[5] gap44
+u8 emblemNotSentAidMax
+u8[16] gap4A
+u8 receivedHellosBitmap
+u8 receivedBitmap
+u8 field5C
+u8 field5D
+u8 field5E
+u8 field5F

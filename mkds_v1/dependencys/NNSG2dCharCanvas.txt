@@ -1,0 +1,11 @@
+NNSG2dCharCanvas 0x20
+fields 9
+u8* charBase
+s32 areaWidth
+s32 areaHeight
+u8 dstBpp
+u8[3] reserved
+u32 param
+NNSiG2dDrawGlyphFunc pDrawGlyph
+NNSiG2dClearFunc pClear
+NNSiG2dClearAreaFunc pClearArea

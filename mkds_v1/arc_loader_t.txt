@@ -1,0 +1,11 @@
+arc_loader_t 0xa0
+fields 9
+s8[128] path
+void* srcBuf
+void* dstBuf
+void* tmpBuf
+u32 arcId
+u32 allocFromTail
+u32 field94
+u32 field98
+u32 field9C

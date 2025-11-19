@@ -1,0 +1,5 @@
+result_t 0x80c
+fields 3
+oam_buf_t mainOamBuf
+oam_buf_t subOamBuf
+RaceMode raceMode

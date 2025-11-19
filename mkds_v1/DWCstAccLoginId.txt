@@ -1,0 +1,5 @@
+DWCstAccLoginId 0xc
+fields 3
+u32 id_data
+u32 userid_lo32
+u32 playerid

@@ -1,0 +1,6 @@
+pw_simple_pathwalker_t 0x60
+fields 4
+pw_path_part_t pathPart
+fx32 speed
+pw_progress_t partSpeed
+pw_progress_t progress

@@ -1,0 +1,4 @@
+mdat_path_t 0x8
+fields 2
+nkm_path_entry_t* path
+nkm_poit_entry_t* poit

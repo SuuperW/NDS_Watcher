@@ -1,0 +1,6 @@
+NNSSndFader 0x10
+fields 4
+s32 origin
+s32 target
+s32 counter
+s32 frame

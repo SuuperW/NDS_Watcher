@@ -1,0 +1,4 @@
+FSFileID 0x8
+fields 2
+FSArchive* arc
+u32 file_id

@@ -1,0 +1,10 @@
+charkart_field24_t 0x1c
+fields 8
+s32 field0
+s32 field4
+s32 field8
+s32 fieldC
+u16 field10
+s32 field14
+u16 field18
+u16 field1A

@@ -1,0 +1,11 @@
+mobj_def_t 0x34
+fields 9
+u16 instanceCount
+u32 instanceSize
+mobj_inst_init_func_t instInitFunc
+mobj_config_setup_func_t configSetupFunc
+mobj_render_part_setup_func_t[3] renderPartSetupFuncs
+mobj_logic_part_setup_func_t logicPartSetupFunc
+mobj_config_t* config
+mobj_render_part_t*[3] renderParts
+mobj_logic_part_t* logicPart

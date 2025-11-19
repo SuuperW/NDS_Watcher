@@ -1,0 +1,5 @@
+col_segment_left_endpoint_t 0x4
+fields 3
+u8 rightEndpoint
+u8 colEntryId
+s16 xPos

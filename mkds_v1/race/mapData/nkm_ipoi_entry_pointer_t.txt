@@ -1,0 +1,3 @@
+nkm_ipoi_entry_pointer_t 0x4
+fields 1
+nkm_ipoi_entry_t* final, nkm_ipoi_entry_beta_t* beta

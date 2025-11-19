@@ -1,0 +1,7 @@
+mpicn_mobj_icon_group_t 0x14
+fields 5
+mobj_inst_t** mobjInstanceList
+u32 cellCount
+s32 mobjInstanceCount
+vec2i_t* points
+mpicn_mobj_icon_cell_t* cells

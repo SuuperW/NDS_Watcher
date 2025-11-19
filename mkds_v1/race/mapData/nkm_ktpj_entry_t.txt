@@ -1,0 +1,7 @@
+nkm_ktpj_entry_t 0x20
+fields 5
+VecFx32 position
+VecFx32 rotation
+u16 enemyPointId
+u16 itemPointId
+s16 id

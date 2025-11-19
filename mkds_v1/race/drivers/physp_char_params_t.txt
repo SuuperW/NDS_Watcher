@@ -1,0 +1,4 @@
+physp_char_params_t 0x8
+fields 2
+fx32 field0
+fx32 weight

@@ -1,0 +1,5 @@
+jnui_coord_t 0x2
+fields 3
+s16:12 coord
+u16:2 origin
+u16:2 unk

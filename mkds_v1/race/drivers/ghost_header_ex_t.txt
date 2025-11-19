@@ -1,0 +1,4 @@
+ghost_header_ex_t 0x230
+fields 2
+ghost_header_t header
+u8[512] emblem

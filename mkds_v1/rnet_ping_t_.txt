@@ -1,0 +1,9 @@
+rnet_ping_t_ 0x40
+fields 7
+rnet_packet_sync_t data
+u32[2] field28
+u32 field30
+u8 field34
+u8 field35
+u8 field36
+u8 field37

@@ -1,0 +1,4 @@
+seq_heap_state_t 0x10
+fields 2
+seq_load_info_t seqLoadInfo
+s32 heapLevel

@@ -1,0 +1,10 @@
+expl_def_t 0x2c
+fields 8
+u16 instanceCount
+bool32 hasNsbca
+bool32 hasNsbma
+bool32 hasNsbta
+expl_inst_init_func_t initInstFunc
+expl_inst_update_func_t updateInstFunc
+u32 instanceSize
+model_res_t modelRes

@@ -1,0 +1,8 @@
+spa_texture_data_t 0x14
+fields 6
+spa_res_texture_t* resource
+u32 texVramAddr
+u32 plttVramAddr
+spa_res_texture_params_t texParams
+u16 width
+u16 height

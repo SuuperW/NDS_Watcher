@@ -1,0 +1,13 @@
+sfx_emitter_t 0x44
+fields 11
+list_link_t listLink
+NNSFndList soundList
+u32 field18
+list_link_t field1C
+VecFx32* position
+void* startFunc
+void* updateFunc
+u16 field34
+u32 field38
+u8 sfxParamIdx
+u32 squareDistance

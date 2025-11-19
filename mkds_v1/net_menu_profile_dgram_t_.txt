@@ -1,0 +1,7 @@
+net_menu_profile_dgram_t_ 0x244
+fields 5
+net_menu_dgram_header_t header
+struct_217AA00_field45C_t profile
+u32 field238
+u32 field23C
+u32 field240

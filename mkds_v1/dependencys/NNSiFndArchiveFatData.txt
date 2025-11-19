@@ -1,0 +1,7 @@
+NNSiFndArchiveFatData 0x14
+fields 5
+u32 blockType
+u32 blockSize
+u16 numFiles
+u16 reserved
+NNSiFndArchiveFatEntry[1] fatEntries

@@ -1,0 +1,10 @@
+spa_res_texture_t 0x20
+fields 8
+u32 signature
+spa_res_texture_params_t texParams
+u32 texSize
+u32 plttOffset
+u32 plttSize
+u32 plttIdxOffset
+u32 plttIdxSize
+u32 blockSize

@@ -1,0 +1,4 @@
+NNSG2dVramTransferData 0x8
+fields 2
+u32 szByteMax
+NNSG2dCellVramTransferData* pCellTransferDataArray

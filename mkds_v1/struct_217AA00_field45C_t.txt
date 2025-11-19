@@ -1,0 +1,13 @@
+struct_217AA00_field45C_t 0x22c
+fields 11
+u16[10] nickName
+u8[512] emblem
+u8 hasEmblem
+u16 field216
+DWCAccFriendData exchangeToken
+u8[4] unlockBits
+u8:4 field228
+u8:4 _
+u8 field229
+u8 field22A
+u8 field22B

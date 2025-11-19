@@ -1,0 +1,13 @@
+basabasa_t 0xd8
+fields 11
+mobj_inst_t mobj
+VecFx32 velocity
+u16 nsbtpFrame
+s32 initialCounter
+s32 state0Counter
+s32 state2Counter
+bool32 emitSound
+u16 mapIconType
+idk_struct_t rotZ
+u8 driverHitMask
+BasabasaState state

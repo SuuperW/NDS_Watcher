@@ -1,0 +1,11 @@
+it_driver_itemslot_t 0x28
+fields 9
+s32 itemConfigId
+it_driver_item_status_t* driverItemStatus
+s32 itemCount
+s32 fieldC
+u16 timeout
+u16 field12
+it_item_inst_t*[3] items
+s32 field20
+s32 field24

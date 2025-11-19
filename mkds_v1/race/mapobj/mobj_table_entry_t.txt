@@ -1,0 +1,5 @@
+mobj_table_entry_t 0xc
+fields 3
+u32 id
+mobj_def_t* def
+void* arg

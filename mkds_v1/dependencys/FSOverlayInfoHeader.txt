@@ -1,0 +1,11 @@
+FSOverlayInfoHeader 0x20
+fields 9
+u32 id
+u8* ram_address
+u32 ram_size
+u32 bss_size
+FSOverlayInitFunc* sinit_init
+FSOverlayInitFunc* sinit_init_end
+u32 file_id
+u32:24 compressed
+u32:8 flag

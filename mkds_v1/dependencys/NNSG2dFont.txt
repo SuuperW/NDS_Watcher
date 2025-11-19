@@ -1,0 +1,6 @@
+NNSG2dFont 0xc
+fields 4
+NNSG2dFontInformation* pRes
+NNSiG2dSplitCharCallback cbCharSpliter
+u16 isOldVer
+u16 widthsSize

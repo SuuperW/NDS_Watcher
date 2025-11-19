@@ -1,0 +1,5 @@
+nkm_epoi_entry_t 0x18
+fields 3
+VecFx32 position
+fx32 radius
+nkm_epoi_entry_settings_t settings

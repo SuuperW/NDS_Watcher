@@ -1,0 +1,8 @@
+airship_t 0xf0
+fields 6
+mobj_inst_t mobj
+fx32 baseElevation
+fx32 speed
+sinthing_t fieldA8
+pw_pathwalker_t pathwalker
+AirshipState state

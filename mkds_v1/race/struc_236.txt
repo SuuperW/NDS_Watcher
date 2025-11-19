@@ -1,0 +1,6 @@
+struc_236 0x10
+fields 4
+model_t* model
+anim_manager_t* nsbcaAnim
+anim_manager_t* nsbmaAnim
+bbm_model_t* bbmModel

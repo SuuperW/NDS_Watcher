@@ -1,0 +1,12 @@
+rptc_driver_effect_controller_t 0x58
+fields 10
+s32 emitterId
+s32[2] tireEmitterIds
+spa_emitter_t* emitter
+spa_emitter_t*[2][2] tireEmitters
+spa_emitter_t*[2] field20
+spa_emitter_t* wallLeafEmitter
+spa_emitter_t* bulletBillEmitter
+spa_emitter_t* electricEmitter
+VecFx32[2] tireEmitterPositions
+VecFx16[2] tireEmitterAxes

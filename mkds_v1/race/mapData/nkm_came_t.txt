@@ -1,0 +1,4 @@
+nkm_came_t 0x8
+fields 2
+nkm_section_header_t header
+nkm_came_entry_t[] entries

@@ -1,0 +1,4 @@
+spa_res_emitter_field_random_t 0x8
+fields 2
+VecFx16 strength
+u16 interval

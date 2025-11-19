@@ -1,0 +1,7 @@
+trl_state_t 0x38
+fields 5
+NNSFndList activeTrailList
+NNSFndList freeTrailList
+NNSFndList freePointList
+model_res_t texture
+u32 polygonAttr

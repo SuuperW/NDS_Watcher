@@ -1,0 +1,6 @@
+NNSG3dResDictTreeNode_ 0x4
+fields 4
+u8 refBit
+u8 idxLeft
+u8 idxRight
+u8 idxEntry

@@ -1,0 +1,7 @@
+trl_texparams_t 0x24
+fields 5
+u32 texImageParam
+u8[20] field4
+u32 plttAddress
+fx32 width
+fx32 height

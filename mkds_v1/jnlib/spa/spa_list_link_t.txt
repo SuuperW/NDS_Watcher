@@ -1,0 +1,4 @@
+spa_list_link_t 0x8
+fields 2
+spa_list_link_t* next
+spa_list_link_t* prev

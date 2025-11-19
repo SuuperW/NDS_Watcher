@@ -1,0 +1,5 @@
+nkpg_t 0xe00
+fields 3
+ghost_header_t header
+u8[3532] inputData
+u32 padding

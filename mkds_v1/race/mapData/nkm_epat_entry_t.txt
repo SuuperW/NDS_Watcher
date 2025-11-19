@@ -1,0 +1,7 @@
+nkm_epat_entry_t 0xc
+fields 5
+u16 start
+u16 length
+u8[3] next
+u8[3] previous
+s16 sectionOrder

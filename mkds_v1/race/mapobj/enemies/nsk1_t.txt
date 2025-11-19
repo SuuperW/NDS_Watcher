@@ -1,0 +1,7 @@
+nsk1_t 0xd0
+fields 5
+mobj_inst_t mobj
+s32 counter
+u8[4] unkA4
+NsKiller1State state
+pw_pathwalker_t pathwalker

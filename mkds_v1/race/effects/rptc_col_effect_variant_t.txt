@@ -1,0 +1,4 @@
+rptc_col_effect_variant_t 0xc
+fields 2
+u16 emitterCount
+u32[2] emitterIds

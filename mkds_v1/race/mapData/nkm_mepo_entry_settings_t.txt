@@ -1,0 +1,4 @@
+nkm_mepo_entry_settings_t 0x8
+fields 2
+u32 drifting
+u32 unknown1

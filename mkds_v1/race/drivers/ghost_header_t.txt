@@ -1,0 +1,17 @@
+ghost_header_t 0x30
+fields 15
+u32 signature
+u32:4 character
+u32:6 kart
+u32:6 course
+u32:16 _
+u32:1 isValid
+u32:1 useEmblem
+u32:2 flagsBit2_3
+u32:4 _
+u32:7 minutes
+u32:7 seconds
+u32:10 milliseconds
+u16[10] nickname
+ghost_time_t[5] lapTimes
+u8:2 field2F

@@ -1,0 +1,5 @@
+enum DceMode 0x4
+values 3
+DCE_MODE_NONE 0
+DCE_MODE_DOUBLE_3D 1
+DCE_MODE_BLUR 2

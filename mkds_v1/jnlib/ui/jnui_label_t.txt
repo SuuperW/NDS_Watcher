@@ -1,0 +1,10 @@
+jnui_label_t 0x48
+fields 8
+NNSG2dCharCanvas charCanvas
+NNSG2dTextCanvas textCanvas
+void* charData
+u32 charDataLength
+u32 charDataTileOffset
+u32 width
+u32 height
+NNSG2dCellDataWithBR* cellData

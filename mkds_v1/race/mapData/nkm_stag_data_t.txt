@@ -1,0 +1,14 @@
+nkm_stag_data_t 0x28
+fields 12
+u16 courseId
+u16 nrLaps
+u8 polePosition
+u8 fogEnabled
+u8 fogTableGenMode
+u8 fogSlope
+u8[8] unknown2
+fx32 fogDensity
+u32 fogColor
+GXRgb[4] kclColors
+fx32 mobjFarClip
+fx32 frustumFar

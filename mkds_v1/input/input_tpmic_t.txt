@@ -1,0 +1,6 @@
+input_tpmic_t 0x14
+fields 4
+input_tpmic_tp_t curTp
+input_tpmic_tp_t prevTp
+u16 tpReleaseFrameCounter
+u8 mic

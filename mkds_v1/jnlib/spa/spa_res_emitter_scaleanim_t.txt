@@ -1,0 +1,10 @@
+spa_res_emitter_scaleanim_t 0xc
+fields 8
+fx16 initialScale
+fx16 intermediateScale
+fx16 endingScale
+u8 inCompletedTiming
+u8 scaleOutStartTime
+u16:1 loop
+u16:15 _
+u16 padding

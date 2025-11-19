@@ -1,0 +1,5 @@
+jnui_bncl_res_element_t 0x8
+fields 3
+jnui_coord_t x
+jnui_coord_t y
+u32 cellId

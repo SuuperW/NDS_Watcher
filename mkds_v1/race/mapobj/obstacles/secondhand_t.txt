@@ -1,0 +1,11 @@
+secondhand_t 0xd0
+fields 9
+mobj_inst_t mobj
+quaternion_t curRotation
+quaternion_t baseRotation
+u16 startStopFrameCount
+u16 oneDirFrameCount
+u16 waitFrameCount
+s16 baseVelocity
+fx32 velocity
+fx32 acceleration

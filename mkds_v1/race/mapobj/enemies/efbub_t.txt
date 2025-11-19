@@ -1,0 +1,12 @@
+efbub_t 0xf4
+fields 10
+mobj_inst_t mobj
+s32 waitTime
+fx32 lowYPos
+u16 rotation
+fx32 highYPos
+objshadow_t shadow
+u8 driverHitMask
+spa_emitter_t* emitter69
+spa_emitter_t* emitter70
+bool32 emitterFail

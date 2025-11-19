@@ -1,0 +1,4 @@
+CARDRomRegion 0x8
+fields 2
+u32 offset
+u32 length

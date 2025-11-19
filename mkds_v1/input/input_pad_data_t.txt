@@ -1,0 +1,8 @@
+input_pad_data_t 0x10
+fields 6
+u16 field0
+u16 pressedKeys
+u16 flags
+u16 field6
+u32 field8
+u32 fieldC

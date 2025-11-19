@@ -1,0 +1,5 @@
+DWCstAccFlag 0xc
+fields 3
+u32 flags
+u32 reserved
+u32 reserved1

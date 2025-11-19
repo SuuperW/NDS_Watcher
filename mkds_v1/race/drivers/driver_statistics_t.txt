@@ -1,0 +1,9 @@
+driver_statistics_t 0x1c
+fields 7
+bool32 gotStartBoost
+u32 powerSlideCount
+s32 itemHitCount
+u32 offRoadTime
+s32 wallHitCount
+s32 damageCount
+s32 respawnCount

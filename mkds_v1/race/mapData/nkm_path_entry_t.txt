@@ -1,0 +1,5 @@
+nkm_path_entry_t 0x4
+fields 3
+u8 id
+u8 loop
+u16 pointCount

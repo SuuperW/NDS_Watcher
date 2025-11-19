@@ -1,0 +1,11 @@
+movetree_t 0x110
+fields 9
+mobj_inst_t mobj
+s32 pointDuration
+s32 counter
+fx32 speed
+u16 nsbcaFrame
+s32 nsbcaFrameDelta
+pw_pathwalker_t pathwalker
+MTreeState state
+objshadow_t shadow

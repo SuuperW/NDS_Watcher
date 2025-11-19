@@ -1,0 +1,5 @@
+enum PictState 0x4
+values 3
+PICT_STATE_IDLE 0
+PICT_STATE_WAIT 1
+PICT_STATE_MOVE 2

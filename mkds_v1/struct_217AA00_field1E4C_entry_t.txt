@@ -1,0 +1,4 @@
+struct_217AA00_field1E4C_entry_t 0x8
+fields 2
+u8[6] unk0
+u16 field6

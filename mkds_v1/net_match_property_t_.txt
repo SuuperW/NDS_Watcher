@@ -1,0 +1,7 @@
+net_match_property_t_ 0x18
+fields 5
+u32 value
+s8[16] key
+u8 field14
+u8[2] gap15
+u8 field16

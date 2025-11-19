@@ -1,0 +1,8 @@
+NNSiFndHeapHead 0x24
+fields 6
+u32 signature
+NNSFndLink link
+NNSFndList childList
+void* heapStart
+void* heapEnd
+u32 attribute

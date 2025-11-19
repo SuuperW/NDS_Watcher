@@ -1,0 +1,6 @@
+came_routestat_t 0x3c
+fields 4
+VecFx32[4] pointCache
+s32 progress
+s32 index
+s32 field38

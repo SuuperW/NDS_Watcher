@@ -1,0 +1,7 @@
+snd_unkstruct_t 0x28
+fields 5
+snd_unkstruct_field0_t field0
+VecFx32 position
+NNSSndHandle soundHandle
+u32 field20
+u32 field24

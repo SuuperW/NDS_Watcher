@@ -1,0 +1,8 @@
+pakkunfire_t 0xd4
+fields 6
+mobj_inst_t mobj
+pw_pathwalker_t pathwalker
+fx32 elevation
+fx32 elevationVelocity
+PakkunFireState state
+spa_emitter_t* emitter

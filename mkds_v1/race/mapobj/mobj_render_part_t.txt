@@ -1,0 +1,13 @@
+mobj_render_part_t 0x2c
+fields 11
+mobj_inst_t** mobjInstanceList
+u16 mobjInstanceCount
+mobj_render_part_global_init_func_t globalInitFunc
+mobj_render_part_global_pre_render_func_t globalPreRenderFunc
+mobj_render_part_instance_render_func_t instanceRenderFunc
+mobj_render_part_global_post_render_func_t globalPostRenderFunc
+MObjRenderPartType type
+bool32 isTranslucent
+bool32 isShadow
+mobj_inst_t** alphaSortList
+mobj_render_part_t** thisPointer

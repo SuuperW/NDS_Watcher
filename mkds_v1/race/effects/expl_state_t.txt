@@ -1,0 +1,6 @@
+expl_state_t 0x60
+fields 4
+NNSFndList activeInstanceList
+NNSFndList[5] freeInstanceLists
+expl_inst_t**[5] instances
+u16 curPolygonId

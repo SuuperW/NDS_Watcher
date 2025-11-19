@@ -1,0 +1,7 @@
+input_rec_t 0x10
+fields 5
+input_rec_recording_t* recording
+u16 curEntry
+u16 waitCounter
+InputRecState state
+bool32 isBufferClear

@@ -1,0 +1,5 @@
+nkm_ipoi_entry_t 0x14
+fields 3
+VecFx32 position
+fx32 radius
+u8 recalcIdx

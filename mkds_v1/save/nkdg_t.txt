@@ -1,0 +1,6 @@
+nkdg_t 0x1000
+fields 4
+ghost_header_t header
+u8[512] emblem
+input_rec_recording_t inputData
+u32 padding

@@ -1,0 +1,5 @@
+arc_t 0x64
+fields 3
+NNSFndArchive arc
+bool32 loaded
+void* arcData

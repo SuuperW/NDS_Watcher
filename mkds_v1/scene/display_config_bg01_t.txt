@@ -1,0 +1,5 @@
+display_config_bg01_t 0x10
+fields 3
+display_config_bgcommon_t common
+u16 extPlttSlot
+u16 unk

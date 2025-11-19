@@ -1,0 +1,14 @@
+nkm_cpoi_entry_t 0x24
+fields 12
+fx32 x1
+fx32 z1
+fx32 x2
+fx32 z2
+fx32 sin
+fx32 cos
+fx32 distance
+s16 gotoSection
+s16 startSection
+s16 keyId
+u8 respawnId
+u8 flags

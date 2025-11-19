@@ -1,0 +1,6 @@
+sound_var_t 0xc
+fields 4
+s16 value
+s16 field2
+s32 field4
+s8 id

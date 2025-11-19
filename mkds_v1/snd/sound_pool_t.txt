@@ -1,0 +1,7 @@
+sound_pool_t 0x14
+fields 5
+s32 nrElements
+u32 elements1Idx
+void* elements1
+void* elements
+u32 elementSize

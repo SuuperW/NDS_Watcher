@@ -1,0 +1,5 @@
+mic_t 0x420
+fields 3
+s8[1024] sampleBuffer
+MICAutoParam autoParam
+s32 frameCounter

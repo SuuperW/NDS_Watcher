@@ -1,0 +1,7 @@
+physp_t 0x14
+fields 5
+physp_kart_params_t* driverKartPhysicalParams
+physp_char_params_t* driverCharPhysicalParams
+u32 field8
+physp_kart_params_t* kartPhysicalParams
+physp_char_params_t* charPhysicalParams

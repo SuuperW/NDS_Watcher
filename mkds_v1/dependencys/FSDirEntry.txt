@@ -1,0 +1,6 @@
+FSDirEntry 0x94
+fields 4
+FSFileID file_id, FSDirPos dir_id
+u32 is_directory
+u32 name_len
+s8[128] name

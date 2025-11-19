@@ -1,0 +1,5 @@
+overlay_data_overlayinfo_t 0xc
+fields 3
+u32 id
+u32 start
+u32 end

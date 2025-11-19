@@ -1,0 +1,9 @@
+rotcyl_params_t 0x1c
+fields 7
+bool32 isXZFloor
+fx32 sizeX
+fx32 sizeY
+RotatingCylinderType type
+u32 dcolFloorThreshold
+u32 dcolField138
+u32 sfxId

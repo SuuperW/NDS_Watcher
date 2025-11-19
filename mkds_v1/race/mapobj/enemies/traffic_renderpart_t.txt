@@ -1,0 +1,6 @@
+traffic_renderpart_t 0x40
+fields 4
+mobj_render_part_t renderPart
+VecFx32 playerIpatDir
+bool32 updateIpatCulling
+bool32 performIpatCulling

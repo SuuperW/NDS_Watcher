@@ -1,0 +1,5 @@
+model_res_t 0x10
+fields 3
+NNSFndLink link
+void* nsbmd
+NNSG3dResTex* texRes

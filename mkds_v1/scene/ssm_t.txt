@@ -1,0 +1,7 @@
+ssm_t 0x14
+fields 5
+s32 frameCounter
+bool32 changingState
+u32 prevState
+u32 curState
+u32 nextState

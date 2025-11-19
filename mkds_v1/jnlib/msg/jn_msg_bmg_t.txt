@@ -1,0 +1,4 @@
+jn_msg_bmg_t 0x30
+fields 2
+jn_msg_bmg_header_t header
+jn_msg_bmg_inf1_t inf1

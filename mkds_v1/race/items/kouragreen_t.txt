@@ -1,0 +1,4 @@
+kouragreen_t 0x188
+fields 2
+u8[364] gap0
+sfx_emitter_ex_params_t sfxExParams

@@ -1,0 +1,10 @@
+struc_316_epoi 0x20
+fields 8
+mdat_enemypoint_t* nextEpoi
+mdat_enemypoint_t* curEpoi
+VecFx32 direction
+mdat_enemypoint_t* areaEpoi
+bool32 areaEpoiValid
+u16 driverId
+u8 field1E
+u8 field1F

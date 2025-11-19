@@ -1,0 +1,14 @@
+bbm_model_t 0x2c
+fields 12
+void* displayList
+u32 displayListLength
+fx32 posScale
+u32 diffAmb
+u32 speEmi
+u32 polygonAttr
+u16 texIdx
+u16 texCount
+u32* texParamList
+u32* plttParamList
+model_t* model
+anim_manager_t* nsbtpAnim

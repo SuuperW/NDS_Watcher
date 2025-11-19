@@ -1,0 +1,5 @@
+display_config_3d_t 0x4
+fields 3
+u16 clearColor
+u8 sortMode
+u8 bufferMode

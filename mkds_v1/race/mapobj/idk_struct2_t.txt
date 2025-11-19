@@ -1,0 +1,6 @@
+idk_struct2_t 0x10
+fields 4
+fx32 value
+fx32 velocity
+fx32 min
+fx32 max

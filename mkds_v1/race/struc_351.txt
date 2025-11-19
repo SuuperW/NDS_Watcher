@@ -1,0 +1,11 @@
+struc_351 0x18
+fields 9
+s16 posX
+s16 posY
+s16 posZ
+s16 speed
+s16 driftRotY
+u16 yRot
+u32 flags
+s32 field514field48
+s32 field514field44

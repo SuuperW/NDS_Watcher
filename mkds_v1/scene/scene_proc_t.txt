@@ -1,0 +1,6 @@
+scene_proc_t 0x10
+fields 4
+u32 overlayId
+u32 nextOverlayId
+s16 sceneId
+void* soundHeap

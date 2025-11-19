@@ -1,0 +1,4 @@
+vram_wvr_stat_t 0x8
+fields 2
+vu32 status
+vram_wvr_load_unload_callback_func_t callbackFunc

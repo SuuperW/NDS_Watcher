@@ -1,0 +1,8 @@
+NNSG3dResTexInfo_ 0x10
+fields 6
+u32 vramKey
+u16 sizeTex
+u16 ofsDict
+u16 flag
+u16 dummy_
+u32 ofsTex

@@ -1,0 +1,4 @@
+input_rec_recording_entry_t 0x2
+fields 2
+u8 keys
+u8 duration

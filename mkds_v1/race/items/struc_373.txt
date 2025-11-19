@@ -1,0 +1,8 @@
+struc_373 0xc
+fields 6
+s16 field0
+s16 field2
+s16 field4
+s16 field6
+u16 field8
+u16 fieldA

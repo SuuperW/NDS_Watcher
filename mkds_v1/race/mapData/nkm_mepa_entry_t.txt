@@ -1,0 +1,6 @@
+nkm_mepa_entry_t 0x14
+fields 4
+u16 start
+u16 length
+u8[8] next
+u8[8] previous

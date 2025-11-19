@@ -1,0 +1,10 @@
+struc_222_field_68_t_ 0x18
+fields 8
+u32 field0
+u32 field4
+u32 frameCounter
+u16 fieldC
+u16 fieldE
+u32 field10
+u16 field14
+u8[2] gap16

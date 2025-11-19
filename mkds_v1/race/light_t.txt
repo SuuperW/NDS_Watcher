@@ -1,0 +1,12 @@
+light_t 0x14
+fields 10
+GXRgb color
+s16 r
+s16 g
+s16 b
+s16 rDelta
+s16 gDelta
+s16 bDelta
+u16 lightMask
+fx16 progress
+u16 padding

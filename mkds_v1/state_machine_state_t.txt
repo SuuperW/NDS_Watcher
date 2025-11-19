@@ -1,0 +1,4 @@
+state_machine_state_t 0x8
+fields 2
+state_machine_init_func_t initFunc
+state_machine_state_func_t stateFunc

@@ -1,0 +1,3 @@
+epipe_t 0xb8
+fields 1
+rotdiemobj_t rotDieMObj

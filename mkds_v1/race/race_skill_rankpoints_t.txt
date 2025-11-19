@@ -1,0 +1,11 @@
+race_skill_rankpoints_t 0x24
+fields 9
+s32 rankTimeDeltaPoints
+s32 firstPlacePercentagePoints
+s32 startBoostPoints
+s32 powerSlidePoints
+s32 itemHitPoints
+s32 offRoadTimePoints
+s32 wallHitPoints
+s32 damagePoints
+s32 respawnPoints

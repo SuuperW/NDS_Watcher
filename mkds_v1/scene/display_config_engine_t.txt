@@ -1,0 +1,8 @@
+display_config_engine_t 0x44
+fields 6
+display_config_bg01_t bg0Config
+display_config_bg01_t bg1Config
+display_config_bg23_t bg2Config
+display_config_bg23_t bg3Config
+u16 objVRamModeChar
+u16 objVRamModeBmp

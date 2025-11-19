@@ -1,0 +1,11 @@
+spa_res_texture_params_t 0x4
+fields 9
+u32:4 format
+u32:4 width
+u32:4 height
+u32:2 repeat
+u32:2 flip
+u32:1 pltt0Transparent
+u32:1 refTexData
+u32:8 refTexId
+u32:6 _

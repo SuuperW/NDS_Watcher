@@ -1,0 +1,12 @@
+crab_t 0x118
+fields 10
+mobj_inst_t mobj
+u16 fieldA0
+u16 rotZ
+s32 counter
+fx32 bodyNsbtpFrame
+fx32 handNsbtpFrame
+sinthing_t fieldB0
+sinthing_t fieldD0
+pw_pathwalker_t pathWalker
+CrabState state

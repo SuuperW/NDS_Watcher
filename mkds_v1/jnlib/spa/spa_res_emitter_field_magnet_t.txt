@@ -1,0 +1,5 @@
+spa_res_emitter_field_magnet_t 0x10
+fields 3
+VecFx32 magnetPos
+fx16 magnetPower
+u16 padding

@@ -1,0 +1,9 @@
+score_counters_t 0x1c
+fields 7
+bool32 startBoost
+s32 mtCount
+s32 attackCount
+s32 offroadTime
+s32 wallCount
+s32 courseHazardCount
+s32 oobCount

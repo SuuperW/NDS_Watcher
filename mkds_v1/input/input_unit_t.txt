@@ -1,0 +1,10 @@
+input_unit_t 0x5c
+fields 8
+input_pad_t pad
+input_rec_t inputRecorder
+u32 field38
+InputUnitMode mode
+u16 virtualPadKeys
+u16 keyMask
+bool32 field44
+input_tpmic_t tpMic

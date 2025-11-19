@@ -1,0 +1,5 @@
+struct_217B488_driver_config_t 0xc
+fields 3
+u32 characterId
+u32 kartId
+u32 field8

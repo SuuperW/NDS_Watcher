@@ -1,0 +1,5 @@
+mdat_itempath_data_t 0xc
+fields 3
+mdat_itempoint_t* points
+mdat_itempoint_t* firstPoint
+mdat_itempoint_t* lastPoint

@@ -1,0 +1,12 @@
+gmenu_config_t 0x28
+fields 10
+bool32 loadUnknown
+NNSG2dFont* unkFont
+u32 field8
+u32 fieldC
+u32 field10
+bool32 loadSelectChoises
+NNSG2dFont* selectChoisesFont
+bool32 loadSelectReturn
+bool32 loadBackground
+u32 field24

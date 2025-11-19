@@ -1,0 +1,4 @@
+efbub_logic_part_t 0x2c
+fields 2
+mobj_logic_part_t logicPart
+u32 field28

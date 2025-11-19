@@ -1,0 +1,10 @@
+NNSG2dFontInformation 0x14
+fields 8
+u8 fontType
+s8 linefeed
+u16 alterCharIndex
+NNSG2dCharWidths defaultWidth
+u8 encoding
+NNSG2dFontGlyph* pGlyph
+NNSG2dFontWidth* pWidth
+NNSG2dFontCodeMap* pMap

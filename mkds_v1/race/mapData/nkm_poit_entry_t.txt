@@ -1,0 +1,12 @@
+nkm_poit_entry_t 0x14
+fields 5
+VecFx32 position
+u8 pointIndex
+u8 unknown1
+s16 duration
+u32 unknown2, anonymousType1 []
+
+anonymousType1 0x4
+fields 2
+s16 unknown2_s16
+s16 unknown2_s16_hi

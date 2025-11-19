@@ -1,0 +1,4 @@
+enum BoundState 0x4
+values 2
+BOUND_STATE_IDLE 0
+BOUND_STATE_BOUNCING 1

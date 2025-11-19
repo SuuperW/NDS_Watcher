@@ -1,0 +1,11 @@
+mobj_model_t 0x2c
+fields 9
+VecFx32 scale
+bbm_model_t* bbModel
+model_t* model
+shadowmodel_t* shadowModel
+void* nsbmd
+anim_manager_t* nsbcaAnim
+anim_manager_t* nsbtpAnim
+anim_manager_t* nsbmaAnim
+anim_manager_t* nsbtaAnim

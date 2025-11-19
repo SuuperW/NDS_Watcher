@@ -1,0 +1,16 @@
+traffic_params_t 0x38
+fields 14
+fx32 field0
+fx32 field4
+fx32 field8
+fx32 fieldC
+fx32 field10
+fx32 field14
+fx32 field18
+fx32 field1C
+model_t** model
+shadowmodel_t** shadowModel
+anim_manager_t** nsbtpAnim
+u32 field2C
+u32 field30
+void* field34

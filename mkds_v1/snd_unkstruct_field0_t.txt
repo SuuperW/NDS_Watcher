@@ -1,0 +1,6 @@
+snd_unkstruct_field0_t 0x10
+fields 4
+u32 sfxId
+VecFx32* position
+u32 sfxParamsId
+s32 squareDistance

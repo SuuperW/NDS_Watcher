@@ -1,0 +1,5 @@
+objByX 0x4
+fields 3
+u8 field0
+u8 objId
+s16 x

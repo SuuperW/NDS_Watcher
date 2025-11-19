@@ -1,0 +1,5 @@
+NNSG2dCellData 0x8
+fields 3
+u16 numOAMAttrs
+u16 cellAttr
+NNSG2dCellOAMAttrData* pOamAttrArray

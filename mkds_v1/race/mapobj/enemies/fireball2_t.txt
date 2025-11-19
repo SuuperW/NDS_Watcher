@@ -1,0 +1,14 @@
+fireball2_t 0x19e8
+fields 12
+mobj_inst_t mobj
+u16 nrArms
+u16 fireballsPerArm
+u16 armAngleDistance
+fx32 fireballDistance
+fx32 radius
+u16 rotSpeed
+u16 rotation
+fireball2_fireball_t centerFireball
+fireball2_fireball_t[20][20] fireballs
+s32[8] driverHitTimeouts
+fx32 playerDistanceFromRing

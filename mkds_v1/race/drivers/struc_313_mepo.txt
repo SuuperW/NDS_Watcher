@@ -1,0 +1,7 @@
+struc_313_mepo 0x1c
+fields 5
+mdat_mgenemypoint_t* nextMepo
+mdat_mgenemypoint_t* curMepo
+VecFx32 direction
+mdat_mgenemypoint_t* areaMepo
+bool32 areaMepoValid

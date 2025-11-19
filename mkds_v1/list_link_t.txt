@@ -1,0 +1,4 @@
+list_link_t 0xc
+fields 2
+NNSFndLink link
+NNSFndList* list

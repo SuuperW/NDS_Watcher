@@ -1,0 +1,9 @@
+sanbo_part_t 0x48
+fields 7
+VecFx32 dieingPosition
+VecFx32 dieingVelocity
+fx32 scaleXY
+sinthing_t rotZSinThing
+s32 rotZ
+s32 rotZSpeed
+s32 wiggleWaitCounter

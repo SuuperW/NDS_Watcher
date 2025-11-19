@@ -1,0 +1,5 @@
+cam_params_t 0xc
+fields 3
+fx32 distance
+fx32 elevation
+fx32 maxTargetElevation

@@ -1,0 +1,12 @@
+crsmdl_t 0xf8
+fields 10
+model_t* model
+model_t* modelV
+anim_manager_t nsbtpAnim
+anim_manager_t nsbtaAnim
+anim_manager_t nsbtaAnimV
+Orientation4D mtx
+bool32 modelHasPartialFog
+s64 modelFogFlags
+bool32 modelVHasPartialFog
+u16 modelVFogFlags

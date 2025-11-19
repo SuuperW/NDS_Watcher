@@ -1,0 +1,9 @@
+trl_trail_t 0x30
+fields 7
+NNSFndLink link
+NNSFndList pointList
+VecFx32* targetPosition
+bool32 shouldDie
+fx32 initialPointSize
+u32 driverId
+VecFx32 driverOffset

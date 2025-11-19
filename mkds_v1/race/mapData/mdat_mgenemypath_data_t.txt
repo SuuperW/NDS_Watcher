@@ -1,0 +1,5 @@
+mdat_mgenemypath_data_t 0xc
+fields 3
+mdat_mgenemypoint_t* points
+mdat_mgenemypoint_t* firstPoint
+mdat_mgenemypoint_t* lastPoint

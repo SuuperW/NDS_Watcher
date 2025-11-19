@@ -1,0 +1,14 @@
+jnui_layout_element_t 0x40
+fields 12
+bool32 visible
+s16 offsetX
+s16 offsetY
+bool32 usePosition
+s16 positionX
+s16 positionY
+bool32 useMtx
+MtxFx22 baseMtx
+MtxFx22 affineMtx
+bool32 useDoubleAffine
+s32 subElement
+jnui_label_t* label

@@ -1,0 +1,10 @@
+pukupuku_t 0x10c
+fields 8
+rotdiemobj_t rdmobj
+VecFx32 fieldB8
+u16 fieldC4
+objshadow_t shadow
+u32 fieldFC
+fx32 field100
+fx32 field104
+fx32 field108

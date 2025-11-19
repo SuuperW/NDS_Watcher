@@ -1,0 +1,15 @@
+struc_380 0x24
+fields 13
+u32 field0
+u32 frameCounter
+NNSSndHandle starMusicHandle
+u32 fieldC
+u32 field10
+u8 lapCount
+u8 curLap
+u8 field16
+u8 starMusicState
+u8 curPlace
+u8 lastSfxPlace
+s32 placeChangeSfxTimeout
+u32 field20

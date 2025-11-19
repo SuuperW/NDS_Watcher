@@ -1,0 +1,13 @@
+arc_data_t 0x990
+fields 11
+arc_t[20] arcs
+u32 fsTableSize
+void* fsTable
+arc_loader_t arcLoader
+FSFile file
+arc_something_t[16] something
+CourseId curLoadedCourse
+RaceMode curLoadedRaceMode
+NNSFndHeapHandle unk0xA78
+NNSFndHeapHandle unk0xA7C
+NNSFndHeapHandle unk0xA80

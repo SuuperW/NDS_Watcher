@@ -1,0 +1,4 @@
+kourawing_t 0x31c
+fields 2
+u8[768] gap0
+sfx_emitter_ex_params_t sfxExParams

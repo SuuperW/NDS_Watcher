@@ -1,0 +1,10 @@
+col_entry_t 0x1c
+fields 8
+s16 segmentRightEndpoint
+s16 segmentLeftEndpoint
+fx32 zMax
+fx32 zMin
+VecFx32* position
+fx32 boundingSphereRadius
+u16 flags
+void* object

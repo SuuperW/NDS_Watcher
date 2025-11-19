@@ -1,0 +1,8 @@
+arc_something_t 0xc
+fields 6
+NNSFndHeapHandle heapHandle
+void* b
+u32:29 flag0
+bool32:1 flag29
+bool32:1 flag30
+bool32:1 flag31

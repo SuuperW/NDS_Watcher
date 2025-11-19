@@ -1,0 +1,6 @@
+water_splash_state_t 0x10
+fields 4
+fx32 splashY
+void* nsbmd
+void* nsbca
+void* nsbma

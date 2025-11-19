@@ -1,0 +1,8 @@
+mpicn_mobj_icon_cell_t 0x14
+fields 6
+vec2i_t position
+NNSG2dCellData* cell
+u16 priority
+u16 flipX
+u16 rotation
+u16 field12

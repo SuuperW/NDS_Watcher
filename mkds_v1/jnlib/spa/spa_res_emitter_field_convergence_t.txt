@@ -1,0 +1,5 @@
+spa_res_emitter_field_convergence_t 0x10
+fields 3
+VecFx32 convergencePos
+fx16 convergenceRatio
+u16 padding

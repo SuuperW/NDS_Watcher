@@ -1,0 +1,4 @@
+mdat_clip_area_list_entry_t 0x8
+fields 2
+nkm_area_entry_t* entry
+mdat_clip_area_list_entry_t* next
