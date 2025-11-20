@@ -21,8 +21,6 @@ namespace NDS_Watcher
 		[RequiredApi]
 		public IMemoryApi memoryApi { get; set; } = null!; // dumb reflection
 
-		private Dictionary<string, Field> globalSymbols = new();
-
 		private MultiTypeLibrary typeLibrary = new();
 
 		private List<NWWatch> PrimaryWatches = new();
@@ -83,7 +81,7 @@ namespace NDS_Watcher
 		private void LoadLibrary(string path)
 		{
 			SetStatus("Loading type library...");
-			typeLibrary.Libraries.Add(new(path));
+			typeLibrary.libraries.Add(new(path));
 
 			CurrentLibraries.Add(path);
 			LastOpenedLibraryDir = path;
@@ -103,7 +101,7 @@ namespace NDS_Watcher
 			string[] fileContents = File.ReadAllLines(path);
 			foreach (string line in fileContents)
 			{
-				if (string.IsNullOrWhiteSpace(line)) return;
+				if (string.IsNullOrWhiteSpace(line)) continue;
 				string trimmed = line.Trim();
 
 				string[] parts = trimmed.Split(' ');
@@ -113,7 +111,7 @@ namespace NDS_Watcher
 				int address = (int)Convert.ToUInt32(parts[0], 16);
 
 				FieldType type = typeLibrary.GetType(parts[2]) ?? throw new Exception($"Unknown type {parts[2]}");
-				globalSymbols.Add(parts[1], new Field() {
+				typeLibrary.symbols.Add(parts[1], new Field() {
 					name = parts[1],
 					offset = address,
 					type = type
@@ -134,11 +132,25 @@ namespace NDS_Watcher
 				List<string> temp = Settings.LastLibrarys.ToList();
 				Settings.LastLibrarys.Clear();
 				foreach (string path in temp)
+				{
+					if (!Directory.Exists(path))
+					{
+						MessageBox.Show($"Remembered library path {path} does not exist. It will be removed from the list.");
+						continue;
+					}
 					LoadLibrary(path);
+				}
 				temp = Settings.LastSymbolsFiles.ToList();
 				Settings.LastSymbolsFiles.Clear();
 				foreach (string path in temp)
+				{
+					if (!File.Exists(path))
+					{
+						MessageBox.Show($"Remembered symbols path {path} does not exist. It will be removed from the list.");
+						continue;
+					}
 					LoadSymbols(path);
+				}
 
 				UpdateUIAfterLibraryLoad();
 			}
@@ -149,28 +161,6 @@ namespace NDS_Watcher
 			base.UpdateAfter();
 
 			WatchesRoll.Refresh();
-		}
-
-		public string GetValue(string watchPath)
-		{
-			if (watchPath.Length == 0)
-				return "";
-
-			(string symbolName, string remainingPath) = StructReader.GetFirstPathPartAndRemaining(watchPath);
-
-			if (globalSymbols.TryGetValue(symbolName, out Field gfield))
-			{
-				StructReader reader = new(gfield.offset, gfield.type);
-				return reader.Read(remainingPath);
-			}
-			else
-			{
-				return $"Unknown symbol {symbolName}";
-			}
-		}
-		public string GetValue(NWWatch watch)
-		{
-			return GetValue(watch.path);
 		}
 	}
 }

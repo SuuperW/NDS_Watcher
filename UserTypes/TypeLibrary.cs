@@ -13,7 +13,7 @@ namespace NDS_Watcher
 		public FieldType? GetType(string name);
 	}
 
-	internal class TypeLibrary : ITypeLibrary
+	public class TypeLibrary : ITypeLibrary
 	{
 		private Dictionary<string, FieldType> knownTypes;
 		private Dictionary<string, string> typedefs = new();
@@ -414,6 +414,10 @@ namespace NDS_Watcher
 			else if (type is ArrayType atype)
 			{
 				return ArrayType.Get(FinalizeTypeReferencingType(atype.BaseType), atype.Size);
+			}
+			else if (type is PlaceholderUserType htype)
+			{
+				return GetType(htype.Name) ?? throw new Exception("Unreachable");
 			}
 			else
 			{

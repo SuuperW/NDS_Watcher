@@ -69,6 +69,50 @@ namespace NDS_Watcher
 			}
 		}
 
+		public (FieldType type, string nextPathSegment) GetLastValidType(string path)
+		{
+			if (path == "")
+				return (type, "");
+
+			string fieldName;
+			string remainingPath;
+			(fieldName, remainingPath) = GetFirstPathPartAndRemaining(path);
+
+			if (type is ArrayType atype)
+			{
+				if (int.TryParse(fieldName, out int arrIndex))
+				{
+					if (atype.ArrayLength > 0 && arrIndex >= atype.ArrayLength)
+						return (type, fieldName);
+					StructReader reader = new(address + atype.BaseType.Size * arrIndex, atype.BaseType);
+					return reader.GetLastValidType(remainingPath);
+				}
+				else
+					return (type, fieldName);
+			}
+			else if (type is Pointer ptype)
+			{
+				int arrIndex = 0;
+				bool isIndexing = int.TryParse(fieldName, out arrIndex);
+				int pointedAddress = ptype.ReadPointedAddress(memory, address);
+				StructReader reader = new(pointedAddress + ptype.Pointee.Size * arrIndex, ptype.Pointee);
+				if (isIndexing)
+					return reader.GetLastValidType(remainingPath);
+				else
+					return reader.GetLastValidType(path);
+			}
+
+			if (type.Fields.TryGetValue(fieldName, out Field firstField))
+			{
+				StructReader reader = new(address + firstField.offset, firstField.type);
+				return reader.GetLastValidType(remainingPath);
+			}
+			else
+			{
+				return (type, fieldName);
+			}
+		}
+
 		public static (string, string) GetFirstPathPartAndRemaining(string path)
 		{
 			int index = path.IndexOf('.');

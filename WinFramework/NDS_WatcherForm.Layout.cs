@@ -26,6 +26,8 @@ namespace NDS_Watcher
 		private void InitializeControls()
 		{
 			SuspendLayout();
+
+			ClientSize = new(480, 300);
 	
 			MainToolStrip = new();
 			Controls.Add(MainToolStrip);
@@ -75,14 +77,14 @@ namespace NDS_Watcher
 
 			WatchesRoll = new();
 			WatchesRoll.Top = 20 + MainToolStrip.Height;
-			WatchesRoll.Left = 4;
-			WatchesRoll.Width = clientWidth - 8;
+			WatchesRoll.Left = Padding.Left + WatchesRoll.Margin.Left;
 			WatchesRoll.Height = clientHeight - 24;
 			WatchesRoll.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
 			WatchesRoll.Visible = false;
 			WatchesRoll.AllColumns.Add(new("Notes", 80, "Notes"));
-			WatchesRoll.AllColumns.Add(new("Value", 80, "Value"));
-			WatchesRoll.AllColumns.Add(new("Path", 80, "Path"));
+			WatchesRoll.AllColumns.Add(new("Value", 140, "Value"));
+			WatchesRoll.AllColumns.Add(new("Path", 200, "Path"));
+			WatchesRoll.Width = WatchesRoll.AllColumns.Sum(c => c.Width);
 			WatchesRoll.FullRowSelect = true;
 			WatchesRoll.AllowColumnReorder = true;
 			WatchesRoll.AllowColumnResize = true;
@@ -110,7 +112,7 @@ namespace NDS_Watcher
 			text = column.Name switch
 			{
 				"Notes" => PrimaryWatches[index].notes,
-				"Value" => GetValue(PrimaryWatches[index]),
+				"Value" => typeLibrary.ReadFromGlobal(PrimaryWatches[index].path),
 				"Path" => PrimaryWatches[index].path,
 				_ => "",
 			};
@@ -118,7 +120,7 @@ namespace NDS_Watcher
 
 		private void NewWatch_Click(object sender, EventArgs e)
 		{
-			NW_WatchEditor editor = new();
+			NW_WatchEditor editor = new(typeLibrary);
 			if (editor.ShowDialog() == DialogResult.Cancel) return;
 
 			PrimaryWatches.AddRange(editor.Watches);
@@ -151,7 +153,7 @@ namespace NDS_Watcher
 
 		private void UnloadSymbolsItem_Click(object sender, EventArgs e)
 		{
-			globalSymbols.Clear();
+			typeLibrary.symbols.Clear();
 			CurrentSymbols.Clear();
 			if (Settings.RememberLastSession) Settings.LastSymbolsFiles.Clear();
 		}

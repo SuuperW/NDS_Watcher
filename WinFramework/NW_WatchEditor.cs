@@ -22,7 +22,6 @@ namespace BizHawk.Client.EmuHawk
 		}
 
 		private Mode _mode = Mode.New;
-		private bool _loading = true;
 
 		public List<NWWatch> Watches { get; } = new List<NWWatch>();
 
@@ -32,38 +31,49 @@ namespace BizHawk.Client.EmuHawk
 
 		private readonly TextBox NotesBox;
 
-		public NW_WatchEditor(IEnumerable<NWWatch>? watches = null, Mode mode = Mode.New)
+		public NW_WatchEditor(MultiTypeLibrary library, IEnumerable<NWWatch>? watches = null, Mode mode = Mode.New) : base()
 		{
 			SuspendLayout();
 
+			ClientSize = new(320, 180);
 			TableLayoutPanel tlpMain = new()
 			{
 				ColumnStyles = { new(), new() },
-				Location = new(4, 4),
-				RowStyles = { new(), new(), new(), new(), new(), new() },
-				Size = new(201, 160),
+				Location = new(this.Padding.Left, this.Padding.Top),
+				RowStyles = { new(), new(), new() },
+				Size = new(this.ClientSize.Width - this.Padding.Horizontal - 6, 100),
+				Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
 			};
 			int row = 0;
 
-			LocLabelEx label1 = new() { Anchor = AnchorStyles.Right, Text = "Path:" };
-			PathBox = new()
+			// AnchorStyle.Left makes it centered in the row
+			Label label1 = new() { Anchor = AnchorStyles.Left, Text = "Path:", AutoSize = true };
+			PathBox = new(library)
 			{
-				Size = new(100, 20),
+				Size = new(220, 20),
+				Anchor = AnchorStyles.Left | AnchorStyles.Right
 			};
 			tlpMain.Controls.Add(label1, row: row, column: 0);
 			tlpMain.Controls.Add(PathBox, row: row, column: 1);
 			row++;
 
-			LocLabelEx label2 = new() { Anchor = AnchorStyles.Right, Text = "Notes:" };
-			NotesBox = new() { MaxLength = 256, Size = new(120, 20) };
+			Label label2 = new() { Anchor = AnchorStyles.Left, Text = "Notes:", AutoSize = true };
+			NotesBox = new() {
+				MaxLength = 256,
+				Size = new(220, 20),
+				Anchor = AnchorStyles.Left | AnchorStyles.Right
+			};
 			tlpMain.Controls.Add(label2, row: row, column: 0);
 			tlpMain.Controls.Add(NotesBox, row: row, column: 1);
 			row++;
 
+			// Add an invisible control to an extra bottom row, to make the size of the real bottom row be nice.
+			tlpMain.Controls.Add(new Label() { Text = "", AutoSize = true }, row: row, column: 0);
+
 			Button OK = new()
 			{
 				Anchor = AnchorStyles.Bottom | AnchorStyles.Left,
-				Location = new(12, 260),
+				Location = new(12, this.ClientSize.Height - this.Padding.Bottom - 3),
 				Size = new(75, 23),
 				Text = "OK",
 				UseVisualStyleBackColor = true,
@@ -73,7 +83,7 @@ namespace BizHawk.Client.EmuHawk
 			{
 				Anchor = AnchorStyles.Bottom | AnchorStyles.Right,
 				DialogResult = DialogResult.Cancel,
-				Location = new(123, 260),
+				Location = new(123, this.ClientSize.Height - this.Padding.Bottom - 3),
 				Size = new(75, 23),
 				Text = "Cancel",
 				UseVisualStyleBackColor = true,
@@ -83,17 +93,15 @@ namespace BizHawk.Client.EmuHawk
 			AutoScaleDimensions = new(6F, 13F);
 			AutoScaleMode = AutoScaleMode.Font;
 			CancelButton = Cancel;
-			ClientSize = new(215, 296);
 			Controls.Add(tlpMain);
 			Controls.Add(OK);
 			Controls.Add(Cancel);
-			FormBorderStyle = FormBorderStyle.FixedDialog;
 			MaximizeBox = false;
 			MinimizeBox = false;
 			Name = nameof(WatchEditor);
 			StartPosition = FormStartPosition.CenterParent;
 			Text = "New Watch";
-			Load += RamWatchNewWatch_Load;
+			Load += NWWatchNewWatch_Load;
 
 			ResumeLayout(performLayout: false);
 			PerformLayout();
@@ -106,14 +114,12 @@ namespace BizHawk.Client.EmuHawk
 			SetTitle();
 		}
 
-		private void RamWatchNewWatch_Load(object sender, EventArgs e)
+		private void NWWatchNewWatch_Load(object sender, EventArgs e)
 		{
 			if (InitialLocation.X > 0 || InitialLocation.Y > 0)
 			{
 				Location = InitialLocation;
 			}
-
-			_loading = false;
 
 			switch (_mode)
 			{

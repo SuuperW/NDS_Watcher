@@ -1,7 +1,7 @@
 021759a0 raceConfig race_multi_config_t*
 0217b3a8 coinCount s32
-0217aa34 raceTimers raceTimers*
-0217b598 objectInfosPtr objectShortInfo*
+0217aa34 raceTimers race_state_t*
+0217b598 objectInfos objShortInfo*
 0217b59c flagsOfObjectsInZ u16*
 0217b5a4 ptrsToObjectsInZ s32**
 0217b5a0 objectsSortedByLowX objByX*
@@ -18,7 +18,7 @@
 0215650c FlipperBaseSizesP VecFx32[2]
 0215653c FlipperBaseSizesN VecFx32[2]
 0217b4bc objectPushes VecFx32*
-0217b4c8 touchedObjects mapObjectBase**
+0217b4c8 touchedObjects mobj_inst_t**
 0217b608 collisionMapLowerBoundary VecFx32
 02175600 mapData mdat_mapdata_t*
 02154f7c UnitVectorUp VecFx32
@@ -39,7 +39,7 @@
 0217b058 DriftParticleControllers dptc_t*
 0217b024 g_spa_particleset spa_particleset_t*
 0217b1dc BattleController mgcnt_t*
-0217acfc scoreCounters ScoreCounters*
+0217acfc scoreCounters score_counters_t*
 027e00c8 itemStatus it_driver_item_status_t*
 
 0217b590 someObjectCount s16
