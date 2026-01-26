@@ -1,6 +1,6 @@
 it_driver_itemslot_t 0x28
 fields 9
-s32 itemConfigId
+ItemConfigId itemConfigId
 it_driver_item_status_t* driverItemStatus
 s32 itemCount
 s32 fieldC

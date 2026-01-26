@@ -1,4 +1,4 @@
-arc_data_t 0x990
+arc_data_t 0xa84
 fields 11
 arc_t[20] arcs
 u32 fsTableSize

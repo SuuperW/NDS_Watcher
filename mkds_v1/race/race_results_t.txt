@@ -1,6 +1,6 @@
 race_results_t 0x168
 fields 4
 race_driver_result_t[8][4] driverResults
-u32 totalSkillRankPoints
+s32 totalSkillGpPoints
 race_team_result_t[2][4] teamResults
 u32 field164

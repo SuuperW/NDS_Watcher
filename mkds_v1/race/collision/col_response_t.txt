@@ -1,6 +1,6 @@
 col_response_t 0x28
 fields 4
-VecFx32 maxSomething
-VecFx32 minSomething
+VecFx32 positivePush
+VecFx32 negativePush
 fx32 distance
 VecFx32 normal

@@ -31,13 +31,13 @@ Orientation4D facingOrientation
 Orientation4D kartOrientation4D, anonymousType1 []
 DriverCollisionReaction colReaction
 Orientation4D field184
-u32 charKartMtx
+Orientation4D* charKartMtx
 VecFx32 positionForCollision
 VecFx32 preMovementPosForCollision
 fx32 colSphereSize
 fx32 itemHitboxOffset
-VecFx32 positionForItems
-VecFx32 previousPositionForItems
+VecFx32 itemPos
+VecFx32 previousItemPos
 VecFx32 colPos2
 VecFx32 wallBounce1
 u32* field208
@@ -51,7 +51,7 @@ s16 mtBoostTimer
 u16 padding2
 fx32 grip
 VecFx32 surfaceNormalVector
-VecFx32 field250
+VecFx32 wallNormal
 VecFx32 verticalVelocity
 VecFx32 fallsWaterForward
 fx32 fallsWaterStrength
@@ -68,7 +68,7 @@ u16 driverHitMask
 u16 lastDriverHitMask
 u8[2] gap2B6
 s32 field2B8
-s32 camVerticalFocusOffset
+s32 hopHeightForCamera
 u16 hopRotation
 u16 padding3
 fx32 driftDirection
@@ -78,7 +78,7 @@ physp_kart_params_t* kartStats
 physp_char_params_t* characterStats
 fx32 turnLoss
 VecFx32 bounce2_c
-VecFx32 boucne2_b
+VecFx32 bounce2_b
 VecFx32 bounce2
 s32 driftLeftRightCount
 u16 driftLeftCount
@@ -124,7 +124,7 @@ VecFx32 field3B0
 u16 field3BC
 s16 field3BE
 s16 preRespawnCounter
-u32 respawnId
+s32 respawnId
 s16 killTimer
 u32 driverVoiceIdx
 s16 kartABC

@@ -1,4 +1,4 @@
-arc_t 0x64
+arc_t 0x70
 fields 3
 NNSFndArchive arc
 bool32 loaded

@@ -24,7 +24,7 @@ u32 mirrorMode
 u32 playerCharacter
 u32 playerKart
 race_time_t[4] courseTimes
-u16 playerTotalRankPoints
+u16 playerTotalGpPoints
 u32[8] driverCharacters
 u32[8] driverKarts
 u8[32] unkEC

@@ -1,6 +1,6 @@
 pendulum_t 0x110
 fields 10
-mobj_inst_t mobj
+mobj_inst_t base
 quaternion_t rotation
 VecFx32 prevPosition
 VecFx32 renderPos

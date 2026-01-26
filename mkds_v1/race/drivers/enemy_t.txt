@@ -26,8 +26,8 @@ s32 field98
 s32 field9C
 s32 fieldA0
 s32 fieldA4
-s32 fieldA8
-u16 fieldAC
+s32 rescueState
+u16 rescueRecoveryTimer
 racerData* targetDriver
 s32 fieldB4
 s32 fieldB8
@@ -35,8 +35,8 @@ s32 fieldBC
 u16 targetBalloonCount
 u16 balloonInflateMicTimeout
 s32 isInflatingBalloon
-u16 fieldC8
-u16 fieldCA
+s16 fieldC8
+fx16 fieldCA
 s32 fieldCC
 void* targetShine
 u16 shineIdx

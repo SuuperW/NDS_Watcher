@@ -1,0 +1,4 @@
+item_probabilitis_by_placement 0x8
+fields 2
+u32 placements
+item_probability_set* sets

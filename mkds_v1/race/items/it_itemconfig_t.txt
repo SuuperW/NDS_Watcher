@@ -3,7 +3,7 @@ fields 7
 bool32 enabled
 bool32 wifiEnabled
 MKDSItem type
-u32 count
+s32 count
 u32 field10
 u32 field14
 void* activateFunc

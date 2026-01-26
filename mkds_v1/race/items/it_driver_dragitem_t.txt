@@ -1,7 +1,7 @@
 it_driver_dragitem_t 0x194
 fields 37
-s32 itemType
-s32 itemConfigId
+MKDSItem itemType
+ItemConfigId itemConfigId
 s32 field8
 it_driver_item_status_t* driverItemStatus
 racerData* driver

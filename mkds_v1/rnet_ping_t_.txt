@@ -1,4 +1,4 @@
-rnet_ping_t_ 0x40
+rnet_ping_t_ 0x38
 fields 7
 rnet_packet_sync_t data
 u32[2] field28

@@ -18,7 +18,11 @@ NNSG3dResTexInfo_ NNSG3dResTexInfo
 NNSG3dResTex_ NNSG3dResTex
 NNSiFndHeapHead* NNSFndHeapHandle
 PMiSleepCallbackInfo PMSleepCallbackInfo
+_OSMutexLink OSMutexLink
+_OSMutexQueue OSMutexQueue
 _OSThread OSThread
+_OSThreadLink OSThreadLink
+_OSThreadQueue OSThreadQueue
 __int16_t int16_t
 __int32_t int32_t
 __int64_t int64_t
@@ -27,6 +31,8 @@ __uint16_t uint16_t
 __uint32_t uint32_t
 __uint64_t uint64_t
 __uint8_t uint8_t
+code racer_MObjResponseHandler
+code racer_MObjWallResponseHandler
 code* FSOverlayInitFunc
 code* FS_ARCHIVE_PROC_FUNC
 code* FS_ARCHIVE_READ_FUNC
@@ -40,6 +46,7 @@ code* NNSiG2dClearAreaFunc
 code* NNSiG2dClearFunc
 code* NNSiG2dDrawGlyphFunc
 code* NNSiG2dSplitCharCallback
+code* OSThreadDestructor
 code* PMSleepCallback
 code* arc_load_func_t
 code* bgwkr_task_t
@@ -133,7 +140,6 @@ s8 __int8_t
 struc_222_field_68_t_ struc_222_field_68_t
 u16 GXRgb
 u16 GXScrFmtText
-u16 OSThreadQueue
 u16 __uint16_t
 u32 __uint32_t
 u32 bool32

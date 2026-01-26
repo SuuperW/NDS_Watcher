@@ -1,0 +1,6 @@
+OSMutex 0x18
+fields 4
+OSThreadQueue queue
+OSThread* thread
+s32 count
+OSMutexLink link

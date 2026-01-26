@@ -1,0 +1,4 @@
+_OSMutexQueue 0x8
+fields 2
+OSMutex* head
+OSMutex* tail

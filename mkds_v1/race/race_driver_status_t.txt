@@ -17,7 +17,7 @@ u16 highestReachedLap
 u16:4 place
 u16:4 driverId
 u16:2 field3CBit89
-s16 skillRankPoints
+s16 skillGpPoints
 fx32 cpoiProgress
 fx32 raceProgress
 fx32 lapProgress

@@ -1,4 +1,4 @@
-rnet_packet_sync_t_ 0x30
+rnet_packet_sync_t_ 0x28
 fields 8
 u16 srcAid
 u8[2] gap2

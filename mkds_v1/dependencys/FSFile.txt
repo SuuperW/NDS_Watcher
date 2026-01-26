@@ -1,11 +1,11 @@
-FSFile 0x44
+FSFile 0x48
 fields 8
 FSFileLink link
 FSArchive* arc
 u32 stat
 FSCommandType command
 FSResult error
-OSThreadQueue[2] queue
+OSThreadQueue[1] queue
 anonymousType1 prop
 anonymousType4 arg
 

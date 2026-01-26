@@ -1,0 +1,3 @@
+item_probability_set 0x24
+fields 1
+u16[18] probabilities

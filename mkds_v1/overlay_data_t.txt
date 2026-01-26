@@ -1,4 +1,4 @@
-overlay_data_t 0xac
+overlay_data_t 0xb0
 fields 9
 u32 curOverlay
 u32 state

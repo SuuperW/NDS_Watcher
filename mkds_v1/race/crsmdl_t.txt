@@ -1,4 +1,4 @@
-crsmdl_t 0xf8
+crsmdl_t 0xf4
 fields 10
 model_t* model
 model_t* modelV

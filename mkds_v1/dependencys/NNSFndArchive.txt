@@ -1,4 +1,4 @@
-NNSFndArchive 0x5c
+NNSFndArchive 0x68
 fields 4
 FSArchive fsArchive
 NNSiFndArchiveHeader* arcBinary

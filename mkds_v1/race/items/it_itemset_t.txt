@@ -2,12 +2,12 @@ it_itemset_t 0x44
 fields 17
 u32 id
 it_item_inst_t** instances
-u32 totalInstanceCount
-u32 itemParamsField10
+u32 maximumCount
+s32 limitForSingle
+u32 instanceCount
 u32 activeInstanceCount
-u32 field14
-u32 field18
-u32 activeInstanceCount2
+u32 droppedCount
+s32 countAll
 u32 limit
 void* renderFunc
 void* visibilityFlagCalcFunc

@@ -1,4 +1,4 @@
-FSArchive 0x50
+FSArchive 0x5c
 fields 20
 anonymousType1 name
 FSArchive* next

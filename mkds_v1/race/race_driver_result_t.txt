@@ -1,8 +1,8 @@
 race_driver_result_t 0xa
 fields 6
-u16 totalRankPoints
+u16 totalGpPoints
 u8 globalPlace
 u8 place
-u8 rankPoints
+u8 gpPoints
 u8 winCount
 race_time_t raceTime

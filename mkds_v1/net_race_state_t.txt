@@ -1,4 +1,4 @@
-net_race_state_t 0x788
+net_race_state_t 0x760
 fields 36
 state_machine_t stateMachine
 rnet_ping_t[4] pingStatuses

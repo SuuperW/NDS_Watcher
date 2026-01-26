@@ -6,5 +6,5 @@ fx32 zMax
 fx32 zMin
 VecFx32* position
 fx32 boundingSphereRadius
-u16 flags
+ColEntryFlags flags
 void* object

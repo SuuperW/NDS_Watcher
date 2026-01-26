@@ -25,8 +25,8 @@
 02154f88 UnitVectorX VecFx32
 02154a3c UnitVectorUp2 VecFx32
 0217ace0 charkart charkart_t*
-021755fc gRaceStatus race_status_t*
-027e00cc item_sets it_itemset_t*
+021755fc raceStatus race_status_t*
+027e00cc itemSets it_itemset_t*
 0217b5f8 kclVectorsPtr VecFx32*
 0217b5fc KclTriangles triangle_collision_data*
 021759b4 sram save_core_t*
@@ -41,5 +41,7 @@
 0217b1dc BattleController mgcnt_t*
 0217acfc scoreCounters score_counters_t*
 027e00c8 itemStatus it_driver_item_status_t*
+021759ac SceneState scene_state_t*
+0217a9fc raceResults race_results_t*
 
 0217b590 someObjectCount s16

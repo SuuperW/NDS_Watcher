@@ -1,4 +1,4 @@
-sysdat_t 0x80
+sysdat_t 0x7c
 fields 22
 u32 field0
 MKDSLanguage language

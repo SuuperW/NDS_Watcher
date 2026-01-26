@@ -1,5 +1,5 @@
 race_team_result_t 0x4
 fields 3
-u16 totalRankPoints
+u16 totalGpPoints
 u8 winCount
 u8 flags

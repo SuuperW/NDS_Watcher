@@ -1,7 +1,7 @@
-scene_state_t 0x100
+scene_state_t 0x128
 fields 15
 u32* threadStack
-OSThread thread
+u32[49] thread
 OSThreadQueue threadQueue
 PMSleepCallbackInfo preSleepCallback
 PMSleepCallbackInfo postSleepCallback

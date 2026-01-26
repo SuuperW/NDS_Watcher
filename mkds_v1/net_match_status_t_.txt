@@ -1,4 +1,4 @@
-net_match_status_t_ 0x68
+net_match_status_t_ 0x60
 fields 14
 u32 state
 MATHRandContext32 rand

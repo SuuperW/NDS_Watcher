@@ -6,8 +6,8 @@ s16 thunderGrowTimer
 s16 starTimer
 s16 slipstreamStartTimer
 s16 slipstreamTimer
-s16 dossunGrowTimer
-s16 dossunFlatTimer
+s16 thwompGrowTimer
+s16 thwompFlatTimer
 s16 teresaTimer
 s16 teresaFlickerInterval
 s16 teresaFlickerIntervalUpdateTimer

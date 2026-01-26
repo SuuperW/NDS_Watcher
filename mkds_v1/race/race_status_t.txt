@@ -1,4 +1,4 @@
-race_status_t 0x530
+race_status_t 0x524
 fields 27
 race_status_time_t time
 u16 rankTimeGp
@@ -26,4 +26,4 @@ u8 field4F8
 u8 field4F9
 u16 mrWinDelayCounter
 u16 mrLoseDelayCounter
-race_skill_rankpoints_t skillRankPoints
+race_skill_rankpoints_t skillGpPoints

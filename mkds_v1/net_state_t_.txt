@@ -1,4 +1,4 @@
-net_state_t_ 0x1f60
+net_state_t_ 0x1f58
 fields 30
 NNSFndHeapHandle heap
 void* heapMem
