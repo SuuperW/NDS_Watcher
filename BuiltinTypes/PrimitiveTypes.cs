@@ -73,7 +73,7 @@ namespace NDS_Watcher
 		private Dictionary<string, Field> _fields = new() {
 			{ "hex", new Field() { name = "hex", offset = 0, type = Hex.Instance } },
 		};
-		public Dictionary<string, Field> Fields => [ ];
+		public Dictionary<string, Field> Fields => _fields;
 
 		public string Read(IMemoryApi memoryApi, int address)
 		{
@@ -150,7 +150,7 @@ namespace NDS_Watcher
 		private Dictionary<string, Field> _fields = new() {
 			{ "hex", new Field() { name = "hex", offset = 0, type = Hex.Instance } },
 		};
-		public Dictionary<string, Field> Fields => [ ];
+		public Dictionary<string, Field> Fields => _fields;
 
 		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU32(address, ARM9.Bus).ToString();
 		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU32(address, uint.Parse(value), ARM9.Bus);
@@ -209,7 +209,7 @@ namespace NDS_Watcher
 		private Dictionary<string, Field> _fields = new() {
 			{ "hex", new Field() { name = "hex", offset = 0, type = Hex.Instance } },
 		};
-		public Dictionary<string, Field> Fields => [ ];
+		public Dictionary<string, Field> Fields => _fields;
 
 		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU16(address, ARM9.Bus).ToString();
 		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU16(address, ushort.Parse(value), ARM9.Bus);
@@ -268,7 +268,7 @@ namespace NDS_Watcher
 		private Dictionary<string, Field> _fields = new() {
 			{ "hex", new Field() { name = "hex", offset = 0, type = Hex.Instance } },
 		};
-		public Dictionary<string, Field> Fields => [ ];
+		public Dictionary<string, Field> Fields => _fields;
 
 		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU8(address, ARM9.Bus).ToString();
 		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU8(address, byte.Parse(value), ARM9.Bus);

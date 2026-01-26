@@ -165,7 +165,7 @@ namespace NDS_Watcher
 						}
 						LoadLibrary(path);
 					}
-					catch (Exception ex)
+					catch (Exception ex) when (!System.Diagnostics.Debugger.IsAttached)
 					{
 						if (MessageBox.Show($"Error while loading remembered library {path}. Remove from list?\n\n{ex.Message}", "Error", MessageBoxButtons.OKCancel) != DialogResult.OK)
 						{
@@ -186,7 +186,7 @@ namespace NDS_Watcher
 						}
 						LoadSymbols(path);
 					}
-					catch (Exception ex)
+					catch (Exception ex) when (!System.Diagnostics.Debugger.IsAttached)
 					{
 						if (MessageBox.Show($"Error while loading remembered symbols {path}. Remove from list?\n\n{ex.Message}", "Error", MessageBoxButtons.OKCancel) != DialogResult.OK)
 						{

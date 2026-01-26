@@ -123,11 +123,11 @@ namespace NDS_Watcher
 				if (int.TryParse(fieldName, out int arrIndex))
 				{
 					if (atype.ArrayLength > 0 && arrIndex >= atype.ArrayLength)
-						return (baseType, fieldName);
+						return (baseType, path);
 					return GetLastValidType(remainingPath, atype.BaseType);
 				}
 				else
-					return (baseType, fieldName);
+					return (baseType, path);
 			}
 			else if (baseType is Pointer ptype)
 			{
@@ -144,7 +144,7 @@ namespace NDS_Watcher
 			}
 			else
 			{
-				return (baseType, fieldName);
+				return (baseType, path);
 			}
 		}
 

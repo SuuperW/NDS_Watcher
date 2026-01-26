@@ -29,8 +29,8 @@ namespace NDS_Watcher
 
 			if (symbols.TryGetValue(symbolName, out Field gfield))
 			{
-				(FieldType type, string nextField) = StructReader.GetLastValidType(remainingPath, gfield.type);
-				if (nextField.Contains('.'))
+				(FieldType type, string invalidRemainder) = StructReader.GetLastValidType(remainingPath, gfield.type);
+				if (invalidRemainder.Contains('.'))
 					return [];
 				if (type is ArrayType atype)
 				{
@@ -53,8 +53,8 @@ namespace NDS_Watcher
 		{
 			if (globalField == null) return GetSuggestions(path);
 
-			(FieldType type, string nextField) = StructReader.GetLastValidType(path, globalField.type);
-			if (nextField.Contains('.'))
+			(FieldType type, string invalidRemainder) = StructReader.GetLastValidType(path, globalField.type);
+			if (invalidRemainder.Contains('.'))
 				return [];
 			if (type is ArrayType atype)
 			{

@@ -23,8 +23,8 @@ namespace NDS_Watcher
 		private Dictionary<string, Field> _fields = [ ];
 		public Dictionary<string, Field> Fields => _fields;
 
-		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU32(address, ARM9.Bus).ToString("X8");
-		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU32(address, uint.Parse(value, NumberStyles.HexNumber), ARM9.Bus);
+		public string Read(IMemoryApi memoryApi, int address) => $"array of {ArrayLength} {BaseType.Name} at {address:X8}";
+		public void Write(IMemoryApi memoryApi, int address, string value) => throw new NotImplementedException();
 
 		private ArrayType(FieldType baseType, int size)
 		{

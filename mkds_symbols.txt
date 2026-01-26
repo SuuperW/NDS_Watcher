@@ -1,11 +1,11 @@
 021759a0 raceConfig race_multi_config_t*
 0217b3a8 coinCount s32
 0217aa34 raceTimers race_state_t*
-0217b598 objectInfos objShortInfo*
+0217b598 objectInfos col_entry_t*
 0217b59c flagsOfObjectsInZ u16*
 0217b5a4 ptrsToObjectsInZ s32**
-0217b5a0 objectsSortedByLowX objByX*
-0217b594 objectsSortedByHighX objByX*
+0217b5a0 objectsSortedByLowX col_segment_left_endpoint_t*
+0217b594 objectsSortedByHighX col_segment_left_endpoint_t*
 0217acf8 racerData racerData*
 0217b5f4 kclVertexesPtr VecFx32*
 0215d4b4 FX_SinCosTable_ s16[4096][2]

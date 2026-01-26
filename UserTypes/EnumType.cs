@@ -20,7 +20,7 @@ namespace NDS_Watcher
 		private Dictionary<string, Field> _fields = new() {
 			{ "hex", new Field() { name = "hex", offset = 0, type = Primitive_u32.Hex.Instance } },
 		};
-		public Dictionary<string, Field> Fields => [ ];
+		public Dictionary<string, Field> Fields => _fields;
 
 
 		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU32(address, ARM9.Bus).ToString();

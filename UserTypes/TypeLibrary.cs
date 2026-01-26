@@ -420,7 +420,7 @@ namespace NDS_Watcher
 			}
 			else if (type is ArrayType atype)
 			{
-				return ArrayType.Get(FinalizeTypeReferencingType(atype.BaseType), atype.Size);
+				return ArrayType.Get(FinalizeTypeReferencingType(atype.BaseType), atype.ArrayLength);
 			}
 			else if (type is PlaceholderUserType htype)
 			{
