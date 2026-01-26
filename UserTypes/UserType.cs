@@ -16,11 +16,14 @@ namespace NDS_Watcher
 
 		public int Align { get; internal set; } = -1; // Set me during parse.
 
+		public bool SupportsWrite => false;
+
 		internal Dictionary<string, Field> _fields;
 		public Dictionary<string, Field> Fields => _fields;
 
 		internal Field? defaultReadField;
-		public Func<IMemoryApi, int, string> Read => (m, a) => defaultReadField?.type.Read(m, a) ?? $"{Name} at {a:X8}";
+		public string Read(IMemoryApi memoryApi, int address) => defaultReadField?.type.Read(memoryApi, address) ?? $"{Name} at {address:X8}";
+		public void Write(IMemoryApi memoryApi, int address, string value) => throw new NotSupportedException();
 
 		internal UserType(string name, int size)
 		{

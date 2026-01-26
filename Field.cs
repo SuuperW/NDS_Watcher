@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -16,7 +17,10 @@ namespace NDS_Watcher
 
 		Dictionary<string, Field> Fields { get; }
 
-		Func<IMemoryApi, int, string> Read { get; }
+		string Read(IMemoryApi memoryApi, int address);
+		void Write(IMemoryApi memoryApi, int address, string value);
+
+		bool SupportsWrite { get; }
 	}
 
 	public class Field
@@ -29,6 +33,29 @@ namespace NDS_Watcher
 		public static bool IsPointerOrArray(FieldType type)
 		{
 			return type is Pointer;
+		}
+
+		public void Save(BinaryWriter stream)
+		{
+			stream.Write(offset);
+			stream.Write(name);
+			stream.Write(type.Name);
+		}
+
+		public static Field Load(BinaryReader stream, ITypeLibrary library)
+		{
+			int offset = stream.ReadInt32();
+			string name = stream.ReadString();
+			string typeName = stream.ReadString();
+			FieldType? type = library.GetType(typeName);
+			if (type == null) throw new InvalidDataException($"Type {typeName} doesn't exist.");
+
+			return new()
+			{
+				name = name,
+				offset = offset,
+				type = type,
+			};
 		}
 	}
 

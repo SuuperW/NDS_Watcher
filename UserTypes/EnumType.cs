@@ -15,14 +15,16 @@ namespace NDS_Watcher
 
 		public int Align => 4;
 
+		public bool SupportsWrite => true;
+
 		private Dictionary<string, Field> _fields = new() {
 			{ "hex", new Field() { name = "hex", offset = 0, type = Primitive_u32.Hex.Instance } },
 		};
 		public Dictionary<string, Field> Fields => [ ];
 
 
-		private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadU32(a, ARM9.Bus).ToString();
-		public Func<IMemoryApi, int, string> Read => read;
+		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU32(address, ARM9.Bus).ToString();
+		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU32(address, uint.Parse(value), ARM9.Bus);
 
 		public EnumType(string name)
 		{

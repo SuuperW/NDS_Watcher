@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,16 +12,17 @@ namespace NDS_Watcher
 	{
 		public FieldType Pointee;
 
-		public string Name => $"{Pointee}*";
+		public string Name => $"{Pointee.Name}*";
 
 		public int Size => 4;
 		public int Align => Size;
+		public bool SupportsWrite => true;
 
 		private Dictionary<string, Field> _fields = [ ];
 		public Dictionary<string, Field> Fields => _fields;
 
-		private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadU32(a, ARM9.Bus).ToString("X8");
-		public Func<IMemoryApi, int, string> Read => read;
+		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU32(address, ARM9.Bus).ToString("X8");
+		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU32(address, uint.Parse(value, NumberStyles.HexNumber), ARM9.Bus);
 
 		private Pointer(FieldType pointee)
 		{
@@ -54,12 +56,13 @@ namespace NDS_Watcher
 
 			public int Size => 4;
 			public int Align => Size;
+			public bool SupportsWrite => true;
 
 			private Dictionary<string, Field> _fields = [ ];
 			public Dictionary<string, Field> Fields => _fields;
 
-			private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadU32(a, ARM9.Bus).ToString("X8");
-			public Func<IMemoryApi, int, string> Read => read;
+			public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU32(address, ARM9.Bus).ToString("X8");
+			public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU32(address, uint.Parse(value, NumberStyles.HexNumber), ARM9.Bus);
 
 			private VoidPointer() { }
 

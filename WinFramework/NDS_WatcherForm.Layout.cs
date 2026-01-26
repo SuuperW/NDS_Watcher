@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -16,12 +17,15 @@ namespace NDS_Watcher
 		private ToolStripMenuItem rememberSessionMenuItem;
 		private ToolStripMenuItem loadSymbolsItem;
 		private ToolStripMenuItem unloadSymbolsItem;
+		private ToolStripMenuItem newWindowItem;
 
 		private ToolStripProgressBar StatusBar;
 		private ToolStripStatusLabel StatusLabel;
 
 		private Button BigLoadButton;
 		private InputRoll WatchesRoll;
+
+		private List<UserLayoutForm> _ulfs = new();
 
 		private void InitializeControls()
 		{
@@ -44,6 +48,11 @@ namespace NDS_Watcher
 			fileMenu.DropDownItems.Add(unloadSymbolsItem);
 			unloadSymbolsItem.Enabled = false;
 			unloadSymbolsItem.Click += UnloadSymbolsItem_Click;
+
+			newWindowItem = new("&New Window");
+			fileMenu.DropDownItems.Add(newWindowItem);
+			newWindowItem.Click += NewWindowItem_Click;
+			newWindowItem.Enabled = false;
 			MainToolStrip.Items.Add(fileMenu);
 
 			StatusStrip statusStrip = new();
@@ -56,7 +65,7 @@ namespace NDS_Watcher
 
 			ToolStripMenuItem settingsMenu = new("&Settings");
 			rememberSessionMenuItem = new("Remember session");
-			rememberSessionMenuItem.CheckedChanged += RememberSessionMenuItem_CheckedChanged;
+			rememberSessionMenuItem.Click += RememberSessionMenuItem_Click;
 			settingsMenu.DropDownOpened += SettingsMenu_DropDownOpened;
 			settingsMenu.DropDownItems.Add(rememberSessionMenuItem);
 			MainToolStrip.Items.Add(settingsMenu);
@@ -101,6 +110,15 @@ namespace NDS_Watcher
 			//PerformLayout();
 		}
 
+		private void NewWindowItem_Click(object sender, EventArgs e)
+		{
+			UserLayoutForm ulf = new(this);
+			ulf.Show();
+			_ulfs.Add(ulf);
+
+			ulf.FormClosed += (s, e) => _ulfs.Remove(ulf);
+		}
+
 		private void WatchesRoll_QueryItemText(int index, RollColumn column, out string text, ref int offsetX, ref int offsetY)
 		{
 			if (index < 0 || index >= PrimaryWatches.Count)
@@ -111,8 +129,8 @@ namespace NDS_Watcher
 
 			text = column.Name switch
 			{
-				"Notes" => PrimaryWatches[index].notes,
-				"Value" => typeLibrary.ReadFromGlobal(PrimaryWatches[index].path),
+				"Notes" => PrimaryWatches[index].Notes,
+				"Value" => PrimaryWatches[index].Read(memoryApi),
 				"Path" => PrimaryWatches[index].path,
 				_ => "",
 			};
@@ -120,14 +138,14 @@ namespace NDS_Watcher
 
 		private void NewWatch_Click(object sender, EventArgs e)
 		{
-			NW_WatchEditor editor = new(typeLibrary);
+			NW_WatchEditor editor = new(typeLibrary, symbols, [ new NW_Watch("", symbols) ]);
 			if (editor.ShowDialog() == DialogResult.Cancel) return;
 
 			PrimaryWatches.AddRange(editor.Watches);
 			WatchesRoll.RowCount = PrimaryWatches.Count;
 		}
 
-		private void RememberSessionMenuItem_CheckedChanged(object sender, EventArgs e)
+		private void RememberSessionMenuItem_Click(object sender, EventArgs e)
 		{
 			Settings.RememberLastSession = !Settings.RememberLastSession;
 			if (Settings.RememberLastSession)
@@ -153,7 +171,7 @@ namespace NDS_Watcher
 
 		private void UnloadSymbolsItem_Click(object sender, EventArgs e)
 		{
-			typeLibrary.symbols.Clear();
+			symbols = new();
 			CurrentSymbols.Clear();
 			if (Settings.RememberLastSession) Settings.LastSymbolsFiles.Clear();
 		}
@@ -172,9 +190,9 @@ namespace NDS_Watcher
 			LoadSymbols(dialog.FileName);
 
 			// update UI
-			
+			UpdateUIAfterLibraryLoad();
 		}
-		private string GetInitialSymbolDirectory()
+		public string GetInitialSymbolDirectory()
 		{
 			bool shouldUseRecent = (!Settings.RememberLastSession || Settings.LastSymbolsFiles.Count == 0) && LastOpenedSymbolsFile != null;
 			if (shouldUseRecent)
@@ -209,6 +227,7 @@ namespace NDS_Watcher
 			WatchesRoll.Visible = true;
 			loadSymbolsItem.Enabled = true;
 			unloadSymbolsItem.Enabled = true;
+			newWindowItem.Enabled = true;
 		}
 		private string GetInitialLibraryDirectory()
 		{

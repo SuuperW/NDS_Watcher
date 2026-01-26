@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing.Text;
+using System.Globalization;
 using System.Linq;
 using System.Management.Instrumentation;
 using System.Text;
@@ -11,22 +12,50 @@ using BizHawk.Client.EmuHawk;
 
 namespace NDS_Watcher
 {
+	//internal abstract class Primitive_Integer : FieldType
+	//{
+	//	public abstract string Name { get; }
+	//	public abstract int Size { get; }
+	//	public abstract int Align { get; }
+	//	public abstract Dictionary<string, Field> Fields { get; }
+	//	public abstract bool SupportsWrite { get; }
+
+	//	public abstract string Read(IMemoryApi memoryApi, int address);
+
+	//	public long ReadAsInt(IMemoryApi memoryApi, int address)
+	//	{
+	//		var apiBytes = memoryApi.ReadByteRange(address, Size, ARM9.Bus);
+	//		byte[] b = apiBytes as byte[] ?? apiBytes.ToArray();
+	//		byte[] padded = new byte[8];
+	//		Array.Copy(b, padded, b.Length);
+	//		return BitConverter.ToInt64(padded, 0);
+	//	}
+
+	//	public abstract void Write(IMemoryApi memoryApi, int address, string value);
+	//}
+
 	internal class Primitive_s64 : FieldType
 	{
 		public string Name => "s64";
 
 		public int Size => 8;
 		public int Align => Size;
+		public bool SupportsWrite => true;
 
 		private Dictionary<string, Field> _fields = [ ];
 		public Dictionary<string, Field> Fields => _fields;
 
-		private static Func<IMemoryApi, int, string> read = (m, a) => {
-			var apiBytes = m.ReadByteRange(a, 8, ARM9.Bus);
+		public string Read(IMemoryApi memoryApi, int address)
+		{
+			var apiBytes = memoryApi.ReadByteRange(address, 8, ARM9.Bus);
 			byte[] b = apiBytes as byte[] ?? apiBytes.ToArray();
 			return BitConverter.ToInt64(b, 0).ToString();
-		};
-		public Func<IMemoryApi, int, string> Read => read;
+		}
+		public void Write(IMemoryApi memoryApi, int address, string value)
+		{
+			byte[] b = BitConverter.GetBytes(ulong.Parse(value));
+			memoryApi.WriteByteRange(address, b, ARM9.Bus);
+		}
 
 		private Primitive_s64() { }
 
@@ -39,18 +68,24 @@ namespace NDS_Watcher
 
 		public int Size => 8;
 		public int Align => Size;
+		public bool SupportsWrite => true;
 
 		private Dictionary<string, Field> _fields = new() {
 			{ "hex", new Field() { name = "hex", offset = 0, type = Hex.Instance } },
 		};
 		public Dictionary<string, Field> Fields => [ ];
 
-		private static Func<IMemoryApi, int, string> read = (m, a) => {
-			var apiBytes = m.ReadByteRange(a, 8, ARM9.Bus);
+		public string Read(IMemoryApi memoryApi, int address)
+		{
+			var apiBytes = memoryApi.ReadByteRange(address, 8, ARM9.Bus);
 			byte[] b = apiBytes as byte[] ?? apiBytes.ToArray();
 			return BitConverter.ToUInt64(b, 0).ToString();
-		};
-		public Func<IMemoryApi, int, string> Read => read;
+		}
+		public void Write(IMemoryApi memoryApi, int address, string value)
+		{
+			byte[] b = BitConverter.GetBytes(long.Parse(value));
+			memoryApi.WriteByteRange(address, b, ARM9.Bus);
+		}
 
 		private Primitive_u64() { }
 
@@ -62,16 +97,22 @@ namespace NDS_Watcher
 
 			public int Size => 8;
 			public int Align => Size;
+			public bool SupportsWrite => true;
 
 			private Dictionary<string, Field> _fields = [ ];
 			public Dictionary<string, Field> Fields => _fields;
 
-			private static Func<IMemoryApi, int, string> read = (m, a) => {
-				var apiBytes = m.ReadByteRange(a, 8, ARM9.Bus);
+			public string Read(IMemoryApi memoryApi, int address)
+			{
+				var apiBytes = memoryApi.ReadByteRange(address, 8, ARM9.Bus);
 				byte[] b = apiBytes as byte[] ?? apiBytes.ToArray();
 				return BitConverter.ToInt64(b, 0).ToString("X16");
-			};
-			public Func<IMemoryApi, int, string> Read => read;
+			}
+			public void Write(IMemoryApi memoryApi, int address, string value)
+			{
+				byte[] b = BitConverter.GetBytes(ulong.Parse(value, NumberStyles.HexNumber));
+				memoryApi.WriteByteRange(address, b, ARM9.Bus);
+			}
 
 			private Hex() { }
 
@@ -85,12 +126,13 @@ namespace NDS_Watcher
 
 		public int Size => 4;
 		public int Align => Size;
+		public bool SupportsWrite => true;
 
 		private Dictionary<string, Field> _fields = [ ];
 		public Dictionary<string, Field> Fields => _fields;
 
-		private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadS32(a, ARM9.Bus).ToString();
-		public Func<IMemoryApi, int, string> Read => read;
+		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadS32(address, ARM9.Bus).ToString();
+		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteS32(address, int.Parse(value), ARM9.Bus);
 
 		private Primitive_s32() { }
 
@@ -103,14 +145,15 @@ namespace NDS_Watcher
 
 		public int Size => 4;
 		public int Align => Size;
+		public bool SupportsWrite => true;
 
 		private Dictionary<string, Field> _fields = new() {
 			{ "hex", new Field() { name = "hex", offset = 0, type = Hex.Instance } },
 		};
 		public Dictionary<string, Field> Fields => [ ];
 
-		private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadU32(a, ARM9.Bus).ToString();
-		public Func<IMemoryApi, int, string> Read => read;
+		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU32(address, ARM9.Bus).ToString();
+		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU32(address, uint.Parse(value), ARM9.Bus);
 
 		private Primitive_u32() { }
 
@@ -122,12 +165,13 @@ namespace NDS_Watcher
 
 			public int Size => 4;
 			public int Align => Size;
+			public bool SupportsWrite => true;
 
 			private Dictionary<string, Field> _fields = [ ];
 			public Dictionary<string, Field> Fields => _fields;
 
-			private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadU32(a, ARM9.Bus).ToString("X8");
-			public Func<IMemoryApi, int, string> Read => read;
+			public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU32(address, ARM9.Bus).ToString("X8");
+			public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU32(address, uint.Parse(value, NumberStyles.HexNumber), ARM9.Bus);
 
 			private Hex() { }
 
@@ -142,11 +186,12 @@ namespace NDS_Watcher
 		public int Size => 2;
 		public int Align => Size;
 
+		public bool SupportsWrite => true;
 		private Dictionary<string, Field> _fields = [ ];
 		public Dictionary<string, Field> Fields => _fields;
 
-		private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadS16(a, ARM9.Bus).ToString();
-		public Func<IMemoryApi, int, string> Read => read;
+		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadS16(address, ARM9.Bus).ToString();
+		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteS16(address, short.Parse(value), ARM9.Bus);
 
 		private Primitive_s16() { }
 
@@ -159,14 +204,15 @@ namespace NDS_Watcher
 
 		public int Size => 2;
 		public int Align => Size;
+		public bool SupportsWrite => true;
 
 		private Dictionary<string, Field> _fields = new() {
 			{ "hex", new Field() { name = "hex", offset = 0, type = Hex.Instance } },
 		};
 		public Dictionary<string, Field> Fields => [ ];
 
-		private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadU16(a, ARM9.Bus).ToString();
-		public Func<IMemoryApi, int, string> Read => read;
+		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU16(address, ARM9.Bus).ToString();
+		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU16(address, ushort.Parse(value), ARM9.Bus);
 
 		private Primitive_u16() { }
 
@@ -178,12 +224,13 @@ namespace NDS_Watcher
 
 			public int Size => 2;
 			public int Align => Size;
+			public bool SupportsWrite => true;
 
 			private Dictionary<string, Field> _fields = [ ];
 			public Dictionary<string, Field> Fields => _fields;
 
-			private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadU16(a, ARM9.Bus).ToString("X4");
-			public Func<IMemoryApi, int, string> Read => read;
+			public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU16(address, ARM9.Bus).ToString("X4");
+			public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU16(address, ushort.Parse(value, NumberStyles.HexNumber), ARM9.Bus);
 
 			private Hex() { }
 
@@ -197,12 +244,13 @@ namespace NDS_Watcher
 
 		public int Size => 1;
 		public int Align => Size;
+		public bool SupportsWrite => true;
 
 		private Dictionary<string, Field> _fields = [ ];
 		public Dictionary<string, Field> Fields => _fields;
 
-		private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadS8(a, ARM9.Bus).ToString();
-		public Func<IMemoryApi, int, string> Read => read;
+		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadS8(address, ARM9.Bus).ToString();
+		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteS8(address, sbyte.Parse(value), ARM9.Bus);
 
 		private Primitive_s8() { }
 
@@ -215,14 +263,15 @@ namespace NDS_Watcher
 
 		public int Size => 1;
 		public int Align => Size;
+		public bool SupportsWrite => true;
 
 		private Dictionary<string, Field> _fields = new() {
 			{ "hex", new Field() { name = "hex", offset = 0, type = Hex.Instance } },
 		};
 		public Dictionary<string, Field> Fields => [ ];
 
-		private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadU8(a, ARM9.Bus).ToString();
-		public Func<IMemoryApi, int, string> Read => read;
+		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU8(address, ARM9.Bus).ToString();
+		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU8(address, byte.Parse(value), ARM9.Bus);
 
 		private Primitive_u8() { }
 
@@ -234,12 +283,13 @@ namespace NDS_Watcher
 
 			public int Size => 1;
 			public int Align => Size;
+			public bool SupportsWrite => true;
 
 			private Dictionary<string, Field> _fields = [ ];
 			public Dictionary<string, Field> Fields => _fields;
 
-			private static Func<IMemoryApi, int, string> read = (m, a) => m.ReadU8(a, ARM9.Bus).ToString("X2");
-			public Func<IMemoryApi, int, string> Read => read;
+			public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU8(address, ARM9.Bus).ToString("X2");
+			public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU8(address, byte.Parse(value, NumberStyles.HexNumber), ARM9.Bus);
 
 			private Hex() { }
 
@@ -253,14 +303,20 @@ namespace NDS_Watcher
 
 		public int Size => 4;
 		public int Align => Size;
+		public bool SupportsWrite => true;
 
 		private Dictionary<string, Field> _fields = new() {
 			{ "int", new Field() { name = "int", offset = 0, type = Primitive_s32.Instance } },
 		};
 		public Dictionary<string, Field> Fields => _fields;
 
-		private static Func<IMemoryApi, int, string> read = (m, a) => (m.ReadS32(a, ARM9.Bus) / 4096d).ToString();
-		public Func<IMemoryApi, int, string> Read => read;
+		public string Read(IMemoryApi memoryApi, int address) => (memoryApi.ReadS32(address, ARM9.Bus) / 4096d).ToString();
+		public void Write(IMemoryApi memoryApi, int address, string value)
+		{
+			double dv = double.Parse(value);
+			int iv = (int)Math.Round(dv * 4096);
+			memoryApi.WriteS32(address, iv, ARM9.Bus);
+		}
 
 		private Primitive_fx32() { }
 
@@ -273,14 +329,20 @@ namespace NDS_Watcher
 
 		public int Size => 2;
 		public int Align => Size;
+		public bool SupportsWrite => true;
 
 		private Dictionary<string, Field> _fields = new() {
 			{ "int", new Field() { name = "int", offset = 0, type = Primitive_s16.Instance } },
 		};
 		public Dictionary<string, Field> Fields => _fields;
 
-		private static Func<IMemoryApi, int, string> read = (m, a) => (m.ReadS16(a, ARM9.Bus) / 4096d).ToString();
-		public Func<IMemoryApi, int, string> Read => read;
+		public string Read(IMemoryApi memoryApi, int address) => (memoryApi.ReadS16(address, ARM9.Bus) / 4096d).ToString();
+		public void Write(IMemoryApi memoryApi, int address, string value)
+		{
+			double dv = double.Parse(value);
+			short iv = (short)Math.Round(dv * 4096);
+			memoryApi.WriteS16(address, iv, ARM9.Bus);
+		}
 
 		private Primitive_fx16() { }
 
@@ -296,13 +358,14 @@ namespace NDS_Watcher
 		public int SizeBits;
 		public int Size => _size;
 		public int Align => _size;
+		public bool SupportsWrite => true;
 
 		private Dictionary<string, Field> _fields = [ ];
 		public Dictionary<string, Field> Fields => _fields;
 	
-		private string read(IMemoryApi m, int a)
+		public string Read(IMemoryApi memoryApi, int address)
 		{
-			var apiThing = m.ReadByteRange(a, _size, ARM9.Bus);
+			var apiThing = memoryApi.ReadByteRange(address, _size, ARM9.Bus);
 			byte[] b = apiThing as byte[] ?? apiThing.ToArray();
 			byte[] padded = new byte[8];
 			Array.Copy(b, padded, b.Length);
@@ -310,7 +373,25 @@ namespace NDS_Watcher
 			ulong value = (baseValue >> _bitOffset) << (64 - SizeBits) >> (64 - SizeBits);
 			return value.ToString();
 		}
-		public Func<IMemoryApi, int, string> Read => read;
+		public void Write(IMemoryApi memoryApi, int address, string value)
+		{
+			ulong parsedValue = ulong.Parse(value);
+			ulong shiftedValue = parsedValue << _bitOffset;
+			byte[] bytesValue = BitConverter.GetBytes(shiftedValue);
+
+			var apiThing = memoryApi.ReadByteRange(address, _size, ARM9.Bus);
+			byte[] b = apiThing as byte[] ?? apiThing.ToArray();
+
+			ulong mask = 1;
+			for (int i = 1; i < SizeBits; i++)
+				mask = mask | (1ul << i);
+			byte[] byteMask = BitConverter.GetBytes(mask);
+
+			for (int i = 0; i < b.Length; i++)
+			{
+				memoryApi.WriteByte(address + i, (uint)((b[i] & ~byteMask[i]) | bytesValue[i]), ARM9.Bus);
+			}
+		}
 
 		private Primitive_Bits(int bitCount, int bitOffset, int baseTypeByteSize)
 		{
@@ -340,10 +421,12 @@ namespace NDS_Watcher
 		public int Size => throw new Exception("attempted to access void");
 
 		public int Align => throw new Exception("attempted to access void");
+		public bool SupportsWrite => false;
 
 		public Dictionary<string, Field> Fields => throw new Exception("attempted to access void");
 
-		public Func<IMemoryApi, int, string> Read => throw new Exception("attempted to access void");
+		public string Read(IMemoryApi memoryApi, int address) => throw new Exception("attempted to access void");
+		public void Write(IMemoryApi memoryApi, int address, string value) => throw new Exception("attempted to access void");
 
 		private Primitive_Void() { }
 

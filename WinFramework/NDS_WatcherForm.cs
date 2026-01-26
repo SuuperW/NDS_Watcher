@@ -21,15 +21,19 @@ namespace NDS_Watcher
 		[RequiredApi]
 		public IMemoryApi memoryApi { get; set; } = null!; // dumb reflection
 
-		private MultiTypeLibrary typeLibrary = new();
+		internal MultiTypeLibrary typeLibrary = new();
 
-		private List<NWWatch> PrimaryWatches = new();
+		internal SymbolSet symbols = new();
+
+		private List<NW_Watch> PrimaryWatches = new();
 
 		public class NWSettings
 		{
 			public bool RememberLastSession { get; set; } = true;
 			public List<string> LastLibrarys { get; set; } = [];
 			public List<string> LastSymbolsFiles { get; set; } = [];
+
+			public RecentFiles RecentUserLayouts { get; set; } = new();
 		}
 		[ConfigPersist]
 		public string SettingsJson
@@ -43,6 +47,16 @@ namespace NDS_Watcher
 				j[nameof(NWSettings.LastSymbolsFiles)] = new System.Text.Json.Nodes.JsonArray(
 					Settings.LastSymbolsFiles.Select(x => System.Text.Json.Nodes.JsonValue.Create(x)).ToArray());
 
+				System.Text.Json.Nodes.JsonObject recentsJObj = new();
+				System.Text.Json.Nodes.JsonArray recentsJArr = new();
+				for (int i = 0; i < Settings.RecentUserLayouts.Count; i++)
+					recentsJArr.Add(System.Text.Json.Nodes.JsonValue.Create(Settings.RecentUserLayouts[i]));
+				recentsJObj.Add("List", recentsJArr);
+				recentsJObj.Add(nameof(NWSettings.RecentUserLayouts.AutoLoad), Settings.RecentUserLayouts.AutoLoad);
+				recentsJObj.Add(nameof(NWSettings.RecentUserLayouts.Frozen), Settings.RecentUserLayouts.Frozen);
+				recentsJObj.Add(nameof(NWSettings.RecentUserLayouts.MAX_RECENT_FILES), Settings.RecentUserLayouts.MAX_RECENT_FILES);
+				j[nameof(NWSettings.RecentUserLayouts)] = recentsJObj;
+
 				return j.ToJsonString(new() { WriteIndented = false });
 			}
 			set
@@ -51,6 +65,17 @@ namespace NDS_Watcher
 				Settings.RememberLastSession = (bool)j[nameof(NWSettings.RememberLastSession)]!;
 				Settings.LastLibrarys = j[nameof(NWSettings.LastLibrarys)]!.AsArray().Select(x => (string)x!).ToList();
 				Settings.LastSymbolsFiles = j[nameof(NWSettings.LastSymbolsFiles)]!.AsArray().Select(x => (string)x!).ToList();
+
+				System.Text.Json.Nodes.JsonObject? recentsJObj = j[nameof(NWSettings.RecentUserLayouts)]?.AsObject();
+				if (recentsJObj == null) return; // old settings
+				System.Text.Json.Nodes.JsonArray recentsJArr = recentsJObj["List"]!.AsArray();
+				foreach (var jv in recentsJArr)
+				{
+					Settings.RecentUserLayouts.Add((string)jv!.AsValue()!);
+				}
+				Settings.RecentUserLayouts.AutoLoad = (bool)recentsJObj[nameof(NWSettings.RecentUserLayouts.AutoLoad)]!;
+				Settings.RecentUserLayouts.Frozen = (bool)recentsJObj[nameof(NWSettings.RecentUserLayouts.Frozen)]!;
+				Settings.RecentUserLayouts.MAX_RECENT_FILES = (int)recentsJObj[nameof(NWSettings.RecentUserLayouts.MAX_RECENT_FILES)]!;
 			}
 		}
 		public NWSettings Settings { get; set; } = new();
@@ -111,7 +136,7 @@ namespace NDS_Watcher
 				int address = (int)Convert.ToUInt32(parts[0], 16);
 
 				FieldType type = typeLibrary.GetType(parts[2]) ?? throw new Exception($"Unknown type {parts[2]}");
-				typeLibrary.symbols.Add(parts[1], new Field() {
+				symbols.Add(parts[1], new Field() {
 					name = parts[1],
 					offset = address,
 					type = type
@@ -125,31 +150,49 @@ namespace NDS_Watcher
 
 		private void NDS_WatcherForm_Shown(object sender, EventArgs e)
 		{
-			StructReader.memory = memoryApi;
-
 			if (Settings.RememberLastSession)
 			{
 				List<string> temp = Settings.LastLibrarys.ToList();
 				Settings.LastLibrarys.Clear();
 				foreach (string path in temp)
 				{
-					if (!Directory.Exists(path))
+					try
 					{
-						MessageBox.Show($"Remembered library path {path} does not exist. It will be removed from the list.");
-						continue;
+						if (!Directory.Exists(path))
+						{
+							MessageBox.Show($"Remembered library path {path} does not exist. It will be removed from the list.");
+							continue;
+						}
+						LoadLibrary(path);
 					}
-					LoadLibrary(path);
+					catch (Exception ex)
+					{
+						if (MessageBox.Show($"Error while loading remembered library {path}. Remove from list?\n\n{ex.Message}", "Error", MessageBoxButtons.OKCancel) != DialogResult.OK)
+						{
+							Settings.LastLibrarys.Add(path);
+						}
+					}
 				}
 				temp = Settings.LastSymbolsFiles.ToList();
 				Settings.LastSymbolsFiles.Clear();
 				foreach (string path in temp)
 				{
-					if (!File.Exists(path))
+					try
 					{
-						MessageBox.Show($"Remembered symbols path {path} does not exist. It will be removed from the list.");
-						continue;
+						if (!File.Exists(path))
+						{
+							MessageBox.Show($"Remembered symbols path {path} does not exist. It will be removed from the list.");
+							continue;
+						}
+						LoadSymbols(path);
 					}
-					LoadSymbols(path);
+					catch (Exception ex)
+					{
+						if (MessageBox.Show($"Error while loading remembered symbols {path}. Remove from list?\n\n{ex.Message}", "Error", MessageBoxButtons.OKCancel) != DialogResult.OK)
+						{
+							Settings.LastSymbolsFiles.Add(path);
+						}
+					}
 				}
 
 				UpdateUIAfterLibraryLoad();
@@ -161,6 +204,8 @@ namespace NDS_Watcher
 			base.UpdateAfter();
 
 			WatchesRoll.Refresh();
+			foreach (UserLayoutForm ulf in _ulfs)
+				ulf.UpdateValues();
 		}
 	}
 }

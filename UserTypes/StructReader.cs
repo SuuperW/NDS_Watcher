@@ -12,21 +12,13 @@ using BizHawk.Emulation.Common;
 
 namespace NDS_Watcher
 {
-	internal class StructReader
+	internal static class StructReader
 	{
-		// definition
-		private FieldType type;
-
-		// location
-		public int address;
-
-		// methods to read
-		public static IMemoryApi memory = null!; // SET ME IN TOOL CONSTRUCTOR!
-		public string Read(string path)
+		public static string Read(string path, IMemoryApi memoryApi, int address, FieldType type)
 		{
 			if (path == "")
 			{
-				return type.Read(memory, address);
+				return type.Read(memoryApi, address);
 			}
 
 			string fieldName;
@@ -39,8 +31,7 @@ namespace NDS_Watcher
 				{
 					if (atype.ArrayLength > 0 && arrIndex >= atype.ArrayLength)
 						return $"INVALID ARRAY INDEX {fieldName}, greater than array size {atype.ArrayLength}";
-					StructReader reader = new(address + atype.BaseType.Size * arrIndex, atype.BaseType);
-					return reader.Read(remainingPath);
+					return Read(remainingPath, memoryApi, address + atype.BaseType.Size * arrIndex, atype.BaseType);
 				}
 				else
 					return "INVALID ARRAY INDEX " + fieldName;
@@ -49,19 +40,17 @@ namespace NDS_Watcher
 			{
 				int arrIndex = 0;
 				bool isIndexing = int.TryParse(fieldName, out arrIndex);
-				int pointedAddress = ptype.ReadPointedAddress(memory, address);
+				int pointedAddress = ptype.ReadPointedAddress(memoryApi, address);
 				if (pointedAddress == 0) return "NULL POINTER";
-				StructReader reader = new(pointedAddress + ptype.Pointee.Size * arrIndex, ptype.Pointee);
 				if (isIndexing)
-					return reader.Read(remainingPath);
+					return Read(remainingPath, memoryApi, pointedAddress + ptype.Pointee.Size * arrIndex, ptype.Pointee);
 				else
-					return reader.Read(path);
+					return Read(path, memoryApi, pointedAddress + ptype.Pointee.Size * arrIndex, ptype.Pointee);
 			}
 
 			if (type.Fields.TryGetValue(fieldName, out Field firstField))
 			{
-				StructReader reader = new(address + firstField.offset, firstField.type);
-				return reader.Read(remainingPath);
+				return Read(remainingPath, memoryApi, address + firstField.offset, firstField.type);
 			}
 			else
 			{
@@ -69,10 +58,12 @@ namespace NDS_Watcher
 			}
 		}
 
-		public (FieldType type, string nextPathSegment) GetLastValidType(string path)
+		public static int GetAddress(string path, IMemoryApi memoryApi, int address, FieldType type)
 		{
 			if (path == "")
-				return (type, "");
+			{
+				return address;
+			}
 
 			string fieldName;
 			string remainingPath;
@@ -83,33 +74,77 @@ namespace NDS_Watcher
 				if (int.TryParse(fieldName, out int arrIndex))
 				{
 					if (atype.ArrayLength > 0 && arrIndex >= atype.ArrayLength)
-						return (type, fieldName);
-					StructReader reader = new(address + atype.BaseType.Size * arrIndex, atype.BaseType);
-					return reader.GetLastValidType(remainingPath);
+						return -1;
+					return GetAddress(remainingPath, memoryApi, address + atype.BaseType.Size * arrIndex, atype.BaseType);
 				}
 				else
-					return (type, fieldName);
+					return -1;
 			}
 			else if (type is Pointer ptype)
 			{
 				int arrIndex = 0;
 				bool isIndexing = int.TryParse(fieldName, out arrIndex);
-				int pointedAddress = ptype.ReadPointedAddress(memory, address);
-				StructReader reader = new(pointedAddress + ptype.Pointee.Size * arrIndex, ptype.Pointee);
+				int pointedAddress = ptype.ReadPointedAddress(memoryApi, address);
+				if (pointedAddress == 0)
+				{
+					if (remainingPath == "")
+						return 0;
+					else
+						return -1;
+				}
 				if (isIndexing)
-					return reader.GetLastValidType(remainingPath);
+					return GetAddress(remainingPath, memoryApi, pointedAddress + ptype.Pointee.Size * arrIndex, ptype.Pointee);
 				else
-					return reader.GetLastValidType(path);
+					return GetAddress(path, memoryApi, pointedAddress + ptype.Pointee.Size * arrIndex, ptype.Pointee);
 			}
 
 			if (type.Fields.TryGetValue(fieldName, out Field firstField))
 			{
-				StructReader reader = new(address + firstField.offset, firstField.type);
-				return reader.GetLastValidType(remainingPath);
+				return GetAddress(remainingPath, memoryApi, address + firstField.offset, firstField.type);
 			}
 			else
 			{
-				return (type, fieldName);
+				return -1;
+			}
+		}
+
+
+		public static (FieldType type, string nextPathSegment) GetLastValidType(string path, FieldType baseType)
+		{
+			if (path == "")
+				return (baseType, "");
+
+			string fieldName;
+			string remainingPath;
+			(fieldName, remainingPath) = GetFirstPathPartAndRemaining(path);
+
+			if (baseType is ArrayType atype)
+			{
+				if (int.TryParse(fieldName, out int arrIndex))
+				{
+					if (atype.ArrayLength > 0 && arrIndex >= atype.ArrayLength)
+						return (baseType, fieldName);
+					return GetLastValidType(remainingPath, atype.BaseType);
+				}
+				else
+					return (baseType, fieldName);
+			}
+			else if (baseType is Pointer ptype)
+			{
+				bool isIndexing = int.TryParse(fieldName, out _);
+				if (isIndexing)
+					return GetLastValidType(remainingPath, ptype.Pointee);
+				else
+					return GetLastValidType(path, ptype.Pointee);
+			}
+
+			if (baseType.Fields.TryGetValue(fieldName, out Field firstField))
+			{
+				return GetLastValidType(remainingPath, firstField.type);
+			}
+			else
+			{
+				return (baseType, fieldName);
 			}
 		}
 
@@ -130,12 +165,6 @@ namespace NDS_Watcher
 			}
 
 			return (firstPart, remainingPath);
-		}
-
-		internal StructReader(int address, FieldType type)
-		{
-			this.address = address;
-			this.type = type;
 		}
 	}
 }

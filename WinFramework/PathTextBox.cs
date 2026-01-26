@@ -10,17 +10,26 @@ namespace NDS_Watcher
 {
 	internal class PathTextBox : TextBox
 	{
-		private MultiTypeLibrary _library;
+		private SymbolSet _symbols;
 		private Color _validColor;
+		private Field? _field;
 
-		public PathTextBox(MultiTypeLibrary library) : base()
+		public PathTextBox(SymbolSet symbols) : base()
 		{
-			_library = library;
+			_symbols = symbols;
 			_validColor = ForeColor;
 
 			AutoCompleteMode = AutoCompleteMode.Suggest;
 			AutoCompleteSource = AutoCompleteSource.CustomSource;
-			AutoCompleteCustomSource.AddRange(_library.GetSuggestions(""));
+			AutoCompleteCustomSource.AddRange(_symbols.GetSuggestions(""));
+		}
+
+		public void SetField(Field? field)
+		{
+			_field = field;
+
+			AutoCompleteCustomSource.Clear();
+			AutoCompleteCustomSource.AddRange(_symbols.GetSuggestions(Text, _field));
 		}
 
 		private string lastTextUpToLastDot = "";
@@ -33,7 +42,7 @@ namespace NDS_Watcher
 			{
 				lastTextUpToLastDot = upTo;
 				AutoCompleteCustomSource.Clear();
-				string[] suggests = _library.GetSuggestions(upTo);
+				string[] suggests = _symbols.GetSuggestions(upTo, _field);
 				if (suggests.Length != 0)
 				{
 					ForeColor = _validColor;

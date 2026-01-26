@@ -11,6 +11,8 @@ namespace NDS_Watcher
 	public interface ITypeLibrary
 	{
 		public FieldType? GetType(string name);
+
+		public IEnumerable<string> EnumerateTypeNames();
 	}
 
 	public class TypeLibrary : ITypeLibrary
@@ -83,6 +85,11 @@ namespace NDS_Watcher
 				return GetType(typedefs[name]);
 			else
 				return null;
+		}
+
+		public IEnumerable<string> EnumerateTypeNames()
+		{
+			return knownTypes.Keys.Concat(typedefs.Keys);
 		}
 
 		private enum ParsingStatus
@@ -446,8 +453,11 @@ namespace NDS_Watcher
 
 			public int Size => throw new NotImplementedException();
 			public int Align => -1;
+			public bool SupportsWrite => false;
+
 			public Dictionary<string, Field> Fields => throw new NotImplementedException();
-			public Func<IMemoryApi, int, string> Read => throw new NotImplementedException();
+			public string Read(IMemoryApi memoryApi, int address) => throw new NotImplementedException();
+			public void Write(IMemoryApi memoryApi, int address, string value) => throw new NotImplementedException();
 
 			public ForwardUserType(string name) { Name = name; }
 		}
@@ -466,12 +476,15 @@ namespace NDS_Watcher
 
 			public int Align => -1;
 
+			public bool SupportsWrite => false;
+
 			public List<List<Field>> FieldsByLine = new();
 			public List<string> ReadFields = new();
 
 			public Dictionary<string, Field> Fields => throw new NotImplementedException();
 
-			public Func<IMemoryApi, int, string> Read => throw new NotImplementedException();
+			public string Read(IMemoryApi memoryApi, int address) => throw new NotImplementedException();
+			public void Write(IMemoryApi memoryApi, int address, string value) => throw new NotImplementedException();
 		}
 	}
 }

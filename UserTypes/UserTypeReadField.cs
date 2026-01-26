@@ -13,11 +13,10 @@ namespace NDS_Watcher
 
 		public int Size => 0;
 		public int Align => 1;
+		public bool SupportsWrite => false;
 
 		private Dictionary<string, Field> _fields = [ ];
 		public Dictionary<string, Field> Fields => _fields;
-
-		public Func<IMemoryApi, int, string> Read => ReadWithFormat;
 
 		public required string format;
 
@@ -27,7 +26,7 @@ namespace NDS_Watcher
 			_parentType = parent;
 		}
 
-		private string ReadWithFormat(IMemoryApi memory, int address)
+		public string Read(IMemoryApi memoryApi, int address)
 		{
 			if (format == "")
 				return $"{Name} at {address:X8}";
@@ -59,11 +58,9 @@ namespace NDS_Watcher
 						{
 							string fieldName = part.Substring(0, index);
 							string remainingPart = part.Substring(index + 1);
-							StructReader reader = new(address, _parentType);
-							result.Append(reader.Read(fieldName));
+							result.Append(StructReader.Read(fieldName, memoryApi, address, _parentType));
 							result.Append(remainingPart);
 						}
-						
 					}
 				}
 				else
@@ -75,5 +72,7 @@ namespace NDS_Watcher
 
 			return result.ToString();
 		}
+
+		public void Write(IMemoryApi memory, int address, string value) => throw new NotSupportedException();
 	}
 }
