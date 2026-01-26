@@ -39,7 +39,7 @@ namespace NDS_Watcher
 		public string Name => "s64";
 
 		public int Size => 8;
-		public int Align => Size;
+		public int Align => 4;
 		public bool SupportsWrite => true;
 
 		private Dictionary<string, Field> _fields = [ ];
@@ -67,7 +67,7 @@ namespace NDS_Watcher
 		public string Name => "u64";
 
 		public int Size => 8;
-		public int Align => Size;
+		public int Align => 4;
 		public bool SupportsWrite => true;
 
 		private Dictionary<string, Field> _fields = new() {
@@ -96,7 +96,7 @@ namespace NDS_Watcher
 			public string Name => "hex";
 
 			public int Size => 8;
-			public int Align => Size;
+			public int Align => 4;
 			public bool SupportsWrite => true;
 
 			private Dictionary<string, Field> _fields = [ ];
