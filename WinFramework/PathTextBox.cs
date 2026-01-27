@@ -1,199 +1,366 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Drawing;
 using System.Linq;
+using System.Security.Policy;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace NDS_Watcher
 {
-	/// <summary>
-	/// TextBox controls have a AutoCompleteMode + related properties. Unfortunately, they are stupid stupid stupid: AutoCompleteCustomSource corrupts the heap.
-	/// They also just don't do exactly what I want.
-	/// </summary>
-	internal class PathTextBox : Panel
+	class DropDownHost : ToolStripDropDown, IMessageFilter
+	{
+		private Control _owner;
+		private Form? _ownerForm;
+
+		public DropDownHost(Control content, Control owner)
+		{
+			// If AutoClose is true, it will steal focus from the owning text box.
+			// Unfortunately this means we need various hacks to implement our own auto close.
+			AutoClose = false;
+			DoubleBuffered = true;
+			ResizeRedraw = true;
+
+			Items.Add(new ToolStripControlHost(content)
+			{
+				Margin = Padding.Empty,
+				Padding = Padding.Empty,
+				AutoSize = false
+			});
+
+			_owner = owner;
+		}
+
+		protected override void OnOpened(EventArgs e)
+		{
+			base.OnOpened(e);
+
+			Application.AddMessageFilter(this);
+			_ownerForm = _owner.FindForm();
+			if (_ownerForm != null)
+				_ownerForm.Deactivate += OwnerForm_Deactivate;
+		}
+
+		protected override void OnClosed(ToolStripDropDownClosedEventArgs e)
+		{
+			Application.RemoveMessageFilter(this);
+			if (_ownerForm != null)
+			{
+				_ownerForm.Deactivate -= OwnerForm_Deactivate;
+				_ownerForm = null;
+			}
+
+			base.OnClosed(e);
+		}
+
+		// When the owner form loses focus, close the drop down.
+		// But, the owner form loses focus if the user clicks on the drop down.
+		// So, check if the newly focused form is this. Unfortunately we cannot do that, so instead check if said form belongs to this app.
+		private void OwnerForm_Deactivate(object? sender, EventArgs e)
+		{
+			if (Form.ActiveForm == null)
+				Close();
+		}
+
+		// Detect when the user clicks on the parent form, and close.
+		private bool _mouseDown = false;
+		public bool PreFilterMessage(ref Message m)
+		{
+			const int WM_LBUTTONDOWN = 0x0201;
+			const int WM_RBUTTONDOWN = 0x0204;
+			const int WM_MBUTTONDOWN = 0x0207;
+			const int WM_NCLBUTTONDOWN = 0x00A1;
+			const int WM_NCMOUSELEAVE = 0x02A2; // the mouse up doesn't ever happen
+
+			if (m.Msg == WM_LBUTTONDOWN || m.Msg == WM_RBUTTONDOWN || m.Msg == WM_MBUTTONDOWN)
+			{
+				Point position = MousePosition;
+				if (!Bounds.Contains(position) && !_owner.Focused)
+					Close();
+			}
+			else if (m.Msg == WM_NCLBUTTONDOWN)
+				_mouseDown = true;
+			else if (m.Msg == WM_NCMOUSELEAVE)
+			{
+				if (_mouseDown)
+					Close();
+				_mouseDown = false;
+			}
+
+			return false;
+		}
+
+		protected override void OnMove(EventArgs e)
+		{
+			base.OnMove(e);
+			_mouseDown = false; // No need to close the drop down on mouse up if we dragged the form.
+		}
+	}
+
+	class MyTextBox : TextBox
+	{
+		public bool HandlesStuff = false;
+
+		// For some reason I do not know, text boxes cannot normally see tab, enter, or escape keys.
+		// This fixes that. (One would think )
+		protected override bool IsInputKey(Keys keyData)
+		{
+			return HandlesStuff || base.IsInputKey(keyData);
+		}
+
+		// Implement Ctrl+Backspace
+		protected override void OnKeyDown(KeyEventArgs e)
+		{
+			base.OnKeyDown(e);
+
+			if (e.Control && e.KeyCode == Keys.Back)
+			{
+				int pos = this.SelectionStart;
+				if (this.SelectionLength > 0)
+				{
+					this.Text = this.Text.Remove(pos, pos + this.SelectionLength);
+					this.SelectionLength = 0;
+				}
+
+				if (pos > 0)
+				{
+					int start = pos;
+
+					// Skip whitespace before the caret
+					while (start > 0 && char.IsWhiteSpace(this.Text[start - 1]))
+						start--;
+					// Skip the word itself
+					while (start > 0 && !char.IsWhiteSpace(this.Text[start - 1]))
+						start--;
+
+					this.Text = this.Text.Remove(start, pos - start);
+					this.SelectionStart = start;
+				}
+
+				e.SuppressKeyPress = true;
+			}
+		}
+	}
+
+	class PathTextBox : UserControl
 	{
 		private SymbolSet _symbols;
 		private Color _validColor;
 		private Field? _field;
 
-		private TextBox _box;
-		private ListBox _list;
+		private readonly MyTextBox _textBox = new();
+		private readonly ListBox _listBox = new();
+		private readonly DropDownHost _dropDown;
 
 		private List<string> _suggestions = new();
-		private string? _selectedSuggestion;
 
 		public int MaxDisplayedSuggestions = 10;
 
-		public PathTextBox(SymbolSet symbols) : base()
+		public override string Text { get => _textBox.Text; set => _textBox.Text = value; }
+
+		public PathTextBox(SymbolSet symbols)
 		{
 			_symbols = symbols;
-			_validColor = ForeColor;
+			_validColor = _textBox.ForeColor;
 
-			_box = new();
-			_box.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-			this.Controls.Add(_box);
-			_box.Width = this.Width;
-			_box.TextChanged += BoxTextChanged;
-			_box.KeyDown += BoxKeyDown;
+			Height = _textBox.Height;
+			Controls.Add(_textBox);
 
-			// Setting auto complete mode enables standard keyboard behaviors that ought to be the default.
-			_box.AutoCompleteMode = AutoCompleteMode.Suggest;
+			_textBox.Dock = DockStyle.Fill;
+			_textBox.TextChanged += BoxTextChanged;
+			_textBox.KeyDown += BoxKeyDown;
+			_textBox.KeyPress += BoxKeyPress;
+			_textBox.Move += PositionDropDown;
 
-			_list = new();
-			_list.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-			this.Controls.Add(_list);
-			_list.Top = _box.Bottom;
-			_list.Width = this.Width;
-			_list.Visible = false;
-			_list.SelectedIndexChanged += List_SelectedIndexChanged;
-			_list.Click += List_Click;
-			
-			this.Height = _box.Height;
+			_listBox.BorderStyle = BorderStyle.None;
+			_listBox.MouseClick += (s, e) => CommitSelection();
+			_listBox.Width = Width;
+
+			_dropDown = new DropDownHost(_listBox, this);
+			_dropDown.VisibleChanged += (s, e) => _textBox.HandlesStuff = _dropDown.Visible;
+
+			UpdateSuggestions(true);
 		}
 
-		private bool _skipShowingSuggestions = false;
-		private void ApplySelectedSuggestion()
+		protected override void OnLoad(EventArgs e)
 		{
-			if (_list.Visible && _selectedSuggestion != null)
-			{
-				int indexOfLast = _box.Text.LastIndexOf('.');
-				string upTo = _box.Text.Substring(0, indexOfLast + 1);
-				string ss = _selectedSuggestion;
-				_selectedSuggestion = null;
-				_skipShowingSuggestions = true;
-				_box.Text = upTo + ss;
+			base.OnLoad(e);
+			Form? form = this.FindForm();
+			if (form != null) // can it be null here?
+				form.Move += PositionDropDown;
+		}
 
-				_box.Select();
-				_box.Select(_box.Text.Length, 0);
+		private void PositionDropDown(object sender, EventArgs e)
+		{
+			if (_dropDown.Visible)
+			{
+				Point p = PointToScreen(new Point(0, Height));
+				_dropDown.Left = p.X;
+				_dropDown.Top = p.Y;
 			}
 		}
 
-		private bool _applySelection = false;
-		private void List_Click(object sender, EventArgs e)
+		protected override void OnSizeChanged(EventArgs e)
 		{
-			_applySelection = true;
+			base.OnSizeChanged(e);
+			_listBox.Width = Width;
 		}
 
-		private void List_SelectedIndexChanged(object sender, EventArgs e)
+		private void BoxTextChanged(object sender, EventArgs e)
 		{
-			if (_list.SelectedIndex == -1)
-				_selectedSuggestion = null;
-			else
+			if (_skipShowingSuggestions)
 			{
-				_selectedSuggestion = (string)_list.SelectedItem;
-				if (_applySelection) ApplySelectedSuggestion();
+				_skipShowingSuggestions = false;
+				return;
 			}
+			if (!_textBox.Focused)
+				return;
 
-			_applySelection = false;
+			UpdateSuggestions();
+			DisplaySuggestions();
+		}
+
+		private void BoxKeyPress(object sender, KeyPressEventArgs e)
+		{
+			// This cannot be in KeyDown, because we need e.Handled to prevent typing the space.
+			if ((ModifierKeys & Keys.Control) != 0)
+			{
+				if (e.KeyChar == ' ')
+				{
+					DisplaySuggestions(true);
+					if (_listBox.SelectedIndex == -1 && _listBox.Items.Count > 0)
+						_listBox.SelectedIndex = 0;
+					e.Handled = true;
+				}
+			}
 		}
 
 		private void BoxKeyDown(object sender, KeyEventArgs e)
 		{
+			if (!_dropDown.Visible)
+				return;
+
 			switch (e.KeyCode)
 			{
 				case Keys.Down:
-					if (_list.Visible == false) UpdateSuggestionsDisplay();
-					if (_list.Visible)
-					{
-						if (_list.SelectedIndex < _list.Items.Count)
-							_list.SelectedIndex++;
-					}
+					_listBox.SelectedIndex = Math.Min(_listBox.SelectedIndex + 1, _listBox.Items.Count - 1);
+					e.Handled = true;
 					break;
 				case Keys.Up:
-					if (_list.Visible == false) UpdateSuggestionsDisplay();
-					if (_list.Visible)
-					{
-						if (_list.SelectedIndex > 0)
-							_list.SelectedIndex--;
-						else if (_list.SelectedIndex == -1)
-							_list.SelectedIndex = 0;
-					}
+					_listBox.SelectedIndex = Math.Max(_listBox.SelectedIndex - 1, 0);
+					e.Handled = true;
 					break;
+				case Keys.OemPeriod:
+					CommitSelection();
+					break;
+
+				// You'd think we need to use e.Handled with these. But no, we need to use MyTextBox instead.
+				case Keys.Enter:
 				case Keys.Tab:
-				case Keys.Return:
-					ApplySelectedSuggestion();
+					if (!CommitSelection())
+						CloseDropDown();
+					break;
+				case Keys.Escape:
+					if (_dropDown.Visible)
+						CloseDropDown();
 					break;
 			}
 		}
 
 		public void SetField(Field? field)
 		{
-			_field = field;
-			HideSuggestions();
-			UpdateSuggestions(true);
+			if (field != _field)
+			{
+				_field = field;
+				CloseDropDown();
+				UpdateSuggestions(true);
+			}
 		}
 
+		private string lastTextUpToLastDot = "";
 		private void UpdateSuggestions(bool force = false)
 		{
-			int indexOfLast = _box.Text.LastIndexOf('.');
-			string upTo = _box.Text.Substring(0, indexOfLast + 1);
+			int indexOfLast = _textBox.Text.LastIndexOf('.');
+			string upTo = _textBox.Text.Substring(0, indexOfLast + 1);
 			if (upTo != lastTextUpToLastDot || force)
 			{
 				lastTextUpToLastDot = upTo;
 				string[] suggests = _symbols.GetSuggestions(upTo, _field);
 				if (suggests.Length != 0)
-					ForeColor = _validColor;
+					_textBox.ForeColor = _validColor;
 				else
-					ForeColor = Color.Red;
+					_textBox.ForeColor = Color.Red;
 				_suggestions = suggests.ToList();
 			}
 		}
 
-		private string lastTextUpToLastDot = "";
-		private void BoxTextChanged(object sender, EventArgs e)
+		private void DisplaySuggestions(bool force = false)
 		{
-			if (!_skipShowingSuggestions)
-			{
-				UpdateSuggestions();
-				UpdateSuggestionsDisplay();
-			}
-			else
-			{
-				HideSuggestions();
-				_skipShowingSuggestions = false;
-			}
-		}
+			int indexOfLast = _textBox.Text.LastIndexOf('.');
+			string lastPart = _textBox.Text.Substring(indexOfLast + 1).ToLower();
+			string? ss = (string?)_listBox.SelectedItem;
 
-		private void HideSuggestions()
-		{
-			_selectedSuggestion = null;
-			this.Height = _box.Height;
-			_list.Visible = false;
-		}
-
-		private void UpdateSuggestionsDisplay()
-		{
-			int indexOfLast = _box.Text.LastIndexOf('.');
-			string lastPart = _box.Text.Substring(indexOfLast + 1).ToLower();
-			string? ss = _selectedSuggestion;
-
-			_list.Items.Clear();
+			_listBox.BeginUpdate();
+			_listBox.Items.Clear();
 			for (int i = 0; i < _suggestions.Count; i++)
 			{
 				if (_suggestions[i].ToLower().Contains(lastPart))
-					_list.Items.Add(_suggestions[i]);
+					_listBox.Items.Add(_suggestions[i]);
+			}
+			_listBox.EndUpdate();
+
+			if (_listBox.Items.Count == 0 && !force)
+			{
+				CloseDropDown();
+				return;
 			}
 
-			if (ss != null)
-			{
-				_list.SelectedIndex = _list.Items.IndexOf(ss);
-			}
+			ShowDropDown();
+			// Keep selected item if it's still there.
+			if (ss != null && _listBox.Items.Contains(ss))
+				_listBox.SelectedItem = ss;
+		}
 
-			int count = Math.Min(_list.Items.Count, MaxDisplayedSuggestions);
-			if (count != 0)
+		private void ShowDropDown()
+		{
+			int count = Math.Min(_listBox.Items.Count, MaxDisplayedSuggestions);
+			count = Math.Max(count, 1);
+			int height = count * _listBox.ItemHeight + 2;
+
+			_listBox.Height = height;
+
+			if (!_dropDown.Visible)
 			{
-				_list.Height = _list.ItemHeight * MaxDisplayedSuggestions;
-				_list.Visible = true;
-				this.Height = _list.Bottom;
-				SetBoundsCore(this.Left, this.Top, this.Width, _list.Bottom, BoundsSpecified.Size);
+				Point p = PointToScreen(new Point(0, Height));
+				_dropDown.Show(p);
 			}
-			else
+		}
+
+		private void CloseDropDown()
+		{
+			if (_dropDown.Visible)
+				_dropDown.Close();
+		}
+
+		private bool _skipShowingSuggestions = false;
+		private bool CommitSelection()
+		{
+			if (_dropDown.Visible && _listBox.SelectedItem != null)
 			{
-				_list.Visible = false;
-				this.Height = _box.Height;
+				int indexOfLast = _textBox.Text.LastIndexOf('.');
+				string upTo = _textBox.Text.Substring(0, indexOfLast + 1);
+
+				_skipShowingSuggestions = true; // Don't do suggestions when we update the Text
+				_textBox.Text = upTo + (string)_listBox.SelectedItem;
+				_textBox.Select();
+				_textBox.Select(_textBox.Text.Length, 0);
+
+				CloseDropDown();
+				return true;
 			}
+			return false;
 		}
 	}
 }
