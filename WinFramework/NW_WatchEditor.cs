@@ -193,7 +193,7 @@ namespace NDS_Watcher
 			else
 			{
 				NotesBox.Text = Watches[0].Notes;
-				NotesBox.Select();
+				PathBox.Select();
 				PathBox.Text = Watches[0].path;
 			}
 
