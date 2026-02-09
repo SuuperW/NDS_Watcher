@@ -261,10 +261,12 @@ namespace NDS_Watcher
 				case Keys.Tab:
 					if (!CommitSelection())
 						CloseDropDown();
+					e.SuppressKeyPress = true; // do not beep
 					break;
 				case Keys.Escape:
 					if (_dropDown.Visible)
 						CloseDropDown();
+					e.SuppressKeyPress = true; // do not beep
 					break;
 			}
 		}
