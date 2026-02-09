@@ -58,12 +58,49 @@ namespace NDS_Watcher
 			_rightClickMenu.MenuItems.Add(_rcAddressItem);
 			_rcAddressItem.Click += _rcAddressItem_Click;
 
+			MenuItem deleteWatchItem = new("&Delete");
+			_rightClickMenu.MenuItems.Add(deleteWatchItem);
+			deleteWatchItem.Click += DeleteWatch_Click;
+
+			MenuItem editWatchItem = new("&Edit");
+			_rightClickMenu.MenuItems.Add(editWatchItem);
+			editWatchItem.Click += EditWatch_Click;
+
+			MenuItem moveWatchItem = new("&Move");
+			_rightClickMenu.MenuItems.Add(moveWatchItem);
+			moveWatchItem.Click += MoveWatch_Click;
+
 			ResumeLayout();
 		}
 
 		private void _rightClickMenu_Popup(object sender, EventArgs e)
 		{
 			_rcAddressItem.Text = $"Copy &Address: {_rightClickedWatch!.GetAddress(_parent.memoryApi):X8}";
+		}
+
+		private void DeleteWatch_Click(object sender, EventArgs e)
+		{
+			int index = _watches.IndexOf(_rightClickedWatch);
+			if (index == -1) return;
+
+			_watches.RemoveAt(index);
+			Controls.Remove(_watchLabels[index]);
+			_watchLabels.RemoveAt(index);
+		}
+		private void EditWatch_Click(object sender, EventArgs e)
+		{
+			int index = _watches.IndexOf(_rightClickedWatch);
+			if (index == -1) return;
+
+			Label_DoubleClick(_watchLabels[index], new());
+		}
+
+		private void MoveWatch_Click(object sender, EventArgs e)
+		{
+			int index = _watches.IndexOf(_rightClickedWatch);
+			if (index == -1) return;
+
+			BeginDrag(_watchLabels[index]);
 		}
 
 		private void _rcAddressItem_Click(object sender, EventArgs e)
