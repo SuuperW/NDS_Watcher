@@ -207,7 +207,7 @@ namespace NDS_Watcher
 			NW_WatchEditor editor = new(_parent.typeLibrary, _parent.symbols, [ new NW_Watch("", _parent.symbols) ]);
 			if (editor.ShowDialog() == DialogResult.OK && editor.Watches.Count == 1)
 			{
-				MakeLabel();
+				BeginDrag(MakeLabel());
 				_watches.Add(editor.Watches[0]);
 
 				UpdateValues();
@@ -236,13 +236,13 @@ namespace NDS_Watcher
 		}
 
 		private SelectableLabel? _dragLabel;
-		private void Label_MouseUp(object sender, MouseEventArgs e) => _dragLabel = null;
+		private void Label_MouseUp(object sender, MouseEventArgs e) => EndDrag();
 		private void Label_MouseDown(object sender, MouseEventArgs e)
 		{
 			if (ModifierKeys == Keys.Alt)
-				_dragLabel = sender as SelectableLabel;
+				BeginDrag(sender as SelectableLabel);
 
-			if (e.Button == MouseButtons.Right)
+			else if (e.Button == MouseButtons.Right)
 			{
 				SelectableLabel label = (sender as SelectableLabel)!;
 				int index = (int)label.Tag;
@@ -265,6 +265,21 @@ namespace NDS_Watcher
 			Point delta = new(newPosition.X - _lastMouse.X, newPosition.Y - _lastMouse.Y);
 			_dragLabel.Top += delta.Y;
 			_dragLabel.Left += delta.X;
+
+			if (_dragLabel.Top < 0) _dragLabel.Top = 0;
+			if (_dragLabel.Left < 0) _dragLabel.Left = 0;
+			if (_dragLabel.Bottom > ClientSize.Height) _dragLabel.Top = ClientSize.Height - _dragLabel.Height;
+			if (_dragLabel.Right > ClientSize.Width) _dragLabel.Left = ClientSize.Width - _dragLabel.Width;
+		}
+		private void BeginDrag(SelectableLabel label)
+		{
+			_dragLabel = label;
+			Cursor = Cursors.SizeAll;
+		}
+		private void EndDrag()
+		{
+			_dragLabel = null;
+			Cursor = Cursors.Default;
 		}
 		protected override void OnMouseMove(MouseEventArgs e)
 		{
@@ -272,6 +287,11 @@ namespace NDS_Watcher
 			DoDrag(e.Location);
 
 			_lastMouse = e.Location;
+		}
+		protected override void OnMouseUp(MouseEventArgs e)
+		{
+			base.OnMouseUp(e);
+			EndDrag();
 		}
 	}
 }
