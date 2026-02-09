@@ -129,7 +129,7 @@ namespace NDS_Watcher
 					int start = pos;
 
 					// Skip 1 whitespace before the caret
-					if (start > 0 && char.IsWhiteSpace(this.Text[start - 1]))
+					if (start > 0 && (char.IsWhiteSpace(this.Text[start - 1]) || this.Text[start - 1] == '.'))
 						start--;
 					// Skip the word itself
 					while (start > 0 && !char.IsWhiteSpace(this.Text[start - 1]) && this.Text[start - 1] != '.')
