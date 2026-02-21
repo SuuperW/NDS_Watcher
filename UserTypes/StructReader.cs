@@ -58,6 +58,16 @@ namespace NDS_Watcher
 			}
 		}
 
+		public static string Read(string path, IMemoryApi memoryApi, SymbolSet symbols)
+		{
+			(string symbolName, string readPath) = GetFirstPathPartAndRemaining(path);
+			Field gfield = symbols!.Get(symbolName);
+			if (gfield == null)
+				return $"Unknown symbol {symbolName}";
+			else
+				return Read(readPath, memoryApi, gfield.offset, gfield.type);
+		}
+
 		public static int GetAddress(string path, IMemoryApi memoryApi, int address, FieldType type)
 		{
 			if (path == "")
@@ -108,6 +118,15 @@ namespace NDS_Watcher
 			}
 		}
 
+		public static int GetAddress(string path, IMemoryApi memoryApi, SymbolSet symbols)
+		{
+			(string symbolName, string readPath) = GetFirstPathPartAndRemaining(path);
+			Field gfield = symbols!.Get(symbolName);
+			if (gfield == null)
+				return -1;
+			else
+				return GetAddress(readPath, memoryApi, gfield.offset, gfield.type);
+		}
 
 		public static (FieldType type, string nextPathSegment) GetLastValidType(string path, FieldType baseType)
 		{

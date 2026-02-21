@@ -26,32 +26,18 @@ namespace NDS_Watcher
 
 		public string Read(IMemoryApi memoryApi)
 		{
-			Field? gfield = globalBase;
-			string readPath = path;
-			if (gfield == null)
-			{
-				(string symbolName, readPath) = StructReader.GetFirstPathPartAndRemaining(path);
-				gfield = symbols!.Get(symbolName);
-				if (gfield == null)
-					return $"Unknown symbol {symbolName}";
-			}
-			
-			return StructReader.Read(readPath, memoryApi, gfield.offset, gfield.type);
+			if (globalBase == null)
+				return StructReader.Read(path, memoryApi, symbols);
+			else
+				return StructReader.Read(path, memoryApi, globalBase.offset, globalBase.type);
 		}
 
 		public int GetAddress(IMemoryApi memoryApi)
 		{
-			Field? gfield = globalBase;
-			string readPath = path;
-			if (gfield == null)
-			{
-				(string symbolName, readPath) = StructReader.GetFirstPathPartAndRemaining(path);
-				gfield = symbols!.Get(symbolName);
-				if (gfield == null)
-					return -1;
-			}
-			
-			return StructReader.GetAddress(readPath, memoryApi, gfield.offset, gfield.type);
+			if (globalBase == null)
+				return StructReader.GetAddress(path, memoryApi, symbols)
+			else
+				return StructReader.GetAddress(path, memoryApi, globalBase.offset, globalBase.type);
 		}
 
 		public void Save(BinaryWriter stream)
