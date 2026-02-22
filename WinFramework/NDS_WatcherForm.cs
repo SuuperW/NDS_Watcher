@@ -114,11 +114,6 @@ namespace NDS_Watcher
 			SetStatus(null);
 		}
 
-		private void TestTextbox_TextChanged(object sender, EventArgs e)
-		{
-			UpdateAfter();
-		}
-
 		private void LoadSymbols(string path)
 		{
 			// Should be fields on a single UserType for the globals....?
@@ -206,6 +201,22 @@ namespace NDS_Watcher
 			WatchesRoll.Refresh();
 			foreach (UserLayoutForm ulf in _ulfs)
 				ulf.UpdateValues();
+		}
+
+		// for Lua access
+		public string ReadPath(string path)
+		{
+			return StructReader.Read(path, memoryApi, symbols);
+		}
+		public int GetAddress(string path)
+		{
+			return StructReader.GetAddress(path, memoryApi, symbols);
+		}
+
+		public void SetVisible(bool value)
+		{
+			if (value) this.Show();
+			else this.Hide();
 		}
 	}
 }
