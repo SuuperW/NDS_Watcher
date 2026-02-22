@@ -61,7 +61,7 @@ namespace NDS_Watcher
 		public static string Read(string path, IMemoryApi memoryApi, SymbolSet symbols)
 		{
 			(string symbolName, string readPath) = GetFirstPathPartAndRemaining(path);
-			Field gfield = symbols!.Get(symbolName);
+			Field? gfield = symbols!.Get(symbolName);
 			if (gfield == null)
 				return $"Unknown symbol {symbolName}";
 			else
@@ -121,7 +121,7 @@ namespace NDS_Watcher
 		public static int GetAddress(string path, IMemoryApi memoryApi, SymbolSet symbols)
 		{
 			(string symbolName, string readPath) = GetFirstPathPartAndRemaining(path);
-			Field gfield = symbols!.Get(symbolName);
+			Field? gfield = symbols!.Get(symbolName);
 			if (gfield == null)
 				return -1;
 			else

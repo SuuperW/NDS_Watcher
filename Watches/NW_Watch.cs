@@ -27,7 +27,7 @@ namespace NDS_Watcher
 		public string Read(IMemoryApi memoryApi)
 		{
 			if (globalBase == null)
-				return StructReader.Read(path, memoryApi, symbols);
+				return StructReader.Read(path, memoryApi, symbols!);
 			else
 				return StructReader.Read(path, memoryApi, globalBase.offset, globalBase.type);
 		}
@@ -35,7 +35,7 @@ namespace NDS_Watcher
 		public int GetAddress(IMemoryApi memoryApi)
 		{
 			if (globalBase == null)
-				return StructReader.GetAddress(path, memoryApi, symbols)
+				return StructReader.GetAddress(path, memoryApi, symbols!);
 			else
 				return StructReader.GetAddress(path, memoryApi, globalBase.offset, globalBase.type);
 		}

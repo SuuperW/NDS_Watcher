@@ -80,6 +80,7 @@ namespace NDS_Watcher
 
 		private void DeleteWatch_Click(object sender, EventArgs e)
 		{
+			if (_rightClickedWatch == null) return;
 			int index = _watches.IndexOf(_rightClickedWatch);
 			if (index == -1) return;
 
@@ -89,6 +90,7 @@ namespace NDS_Watcher
 		}
 		private void EditWatch_Click(object sender, EventArgs e)
 		{
+			if (_rightClickedWatch == null) return;
 			int index = _watches.IndexOf(_rightClickedWatch);
 			if (index == -1) return;
 
@@ -97,6 +99,7 @@ namespace NDS_Watcher
 
 		private void MoveWatch_Click(object sender, EventArgs e)
 		{
+			if (_rightClickedWatch == null) return;
 			int index = _watches.IndexOf(_rightClickedWatch);
 			if (index == -1) return;
 
@@ -277,7 +280,7 @@ namespace NDS_Watcher
 		private void Label_MouseDown(object sender, MouseEventArgs e)
 		{
 			if (ModifierKeys == Keys.Alt)
-				BeginDrag(sender as SelectableLabel);
+				BeginDrag((sender as SelectableLabel)!);
 
 			else if (e.Button == MouseButtons.Right)
 			{
