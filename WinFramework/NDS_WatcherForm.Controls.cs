@@ -25,7 +25,7 @@ namespace NDS_Watcher
 		private Button BigLoadButton;
 		private InputRoll WatchesRoll;
 
-		private List<UserLayoutForm> _ulfs = new();
+		private List<Layout.UserLayoutForm> _ulfs = new();
 
 		private void InitializeControls()
 		{
@@ -112,7 +112,7 @@ namespace NDS_Watcher
 
 		private void NewWindowItem_Click(object sender, EventArgs e)
 		{
-			UserLayoutForm ulf = new(this);
+			Layout.UserLayoutForm ulf = new(this);
 			ulf.Show();
 			_ulfs.Add(ulf);
 

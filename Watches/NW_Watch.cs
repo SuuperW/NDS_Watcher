@@ -42,8 +42,6 @@ namespace NDS_Watcher
 
 		public void Save(BinaryWriter stream)
 		{
-			// type
-			stream.Write((byte)1);
 			// version
 			stream.Write((byte)1);
 
@@ -58,30 +56,7 @@ namespace NDS_Watcher
 			}
 		}
 
-		public static IWatch Load(BinaryReader stream, ITypeLibrary library, SymbolSet symbols)
-		{
-			int type = stream.ReadByte();
-			if (type == 1)
-				return LoadWithoutType(stream, library, symbols);
-			else if (type == 2)
-				return AllocationWatch.LoadWithoutType(stream);
-			else
-				throw new InvalidDataException();
-		}
-
-		public NW_Watch Clone()
-		{
-			if (globalBase != null)
-			{
-				return new NW_Watch(path, globalBase) { Notes = Notes };
-			}
-			else
-			{
-				return new NW_Watch(path, symbols!) { Notes = Notes };
-			}
-		}
-
-		public static NW_Watch LoadWithoutType(BinaryReader stream, ITypeLibrary library, SymbolSet symbols)
+		public static NW_Watch Load(BinaryReader stream, ITypeLibrary library, SymbolSet symbols)
 		{
 			int version = stream.ReadByte();
 			if (version == 1)
@@ -103,6 +78,18 @@ namespace NDS_Watcher
 			}
 			else
 				throw new InvalidDataException();
+		}
+
+		public NW_Watch Clone()
+		{
+			if (globalBase != null)
+			{
+				return new NW_Watch(path, globalBase) { Notes = Notes };
+			}
+			else
+			{
+				return new NW_Watch(path, symbols!) { Notes = Notes };
+			}
 		}
 	}
 }

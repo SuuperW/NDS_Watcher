@@ -199,8 +199,8 @@ namespace NDS_Watcher
 			base.UpdateAfter();
 
 			WatchesRoll.Refresh();
-			foreach (UserLayoutForm ulf in _ulfs)
-				ulf.UpdateValues();
+			foreach (Layout.UserLayoutForm ulf in _ulfs)
+				ulf.UpdateWatches();
 		}
 
 		// for Lua access

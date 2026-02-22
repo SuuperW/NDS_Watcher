@@ -4,7 +4,7 @@ using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-namespace NDS_Watcher
+namespace NDS_Watcher.Layout
 {
 	/// <summary>
 	/// The designeer is broken. It sucks.
