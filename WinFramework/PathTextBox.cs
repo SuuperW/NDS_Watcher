@@ -148,7 +148,7 @@ namespace NDS_Watcher
 	{
 		private SymbolSet _symbols;
 		private Color _validColor;
-		private Field? _field;
+		private FieldType? _type;
 
 		private readonly MyTextBox _textBox = new();
 		private readonly ListBox _listBox = new();
@@ -271,11 +271,11 @@ namespace NDS_Watcher
 			}
 		}
 
-		public void SetField(Field? field)
+		public void SetType(FieldType? type)
 		{
-			if (field != _field)
+			if (type != _type)
 			{
-				_field = field;
+				_type = type;
 				CloseDropDown();
 				UpdateSuggestions(true);
 			}
@@ -289,7 +289,7 @@ namespace NDS_Watcher
 			if (upTo != lastTextUpToLastDot || force)
 			{
 				lastTextUpToLastDot = upTo;
-				string[] suggests = _symbols.GetSuggestions(upTo, _field);
+				string[] suggests = _symbols.GetSuggestions(upTo, _type);
 				if (suggests.Length != 0)
 					_textBox.ForeColor = _validColor;
 				else

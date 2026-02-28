@@ -9,6 +9,32 @@ namespace NDS_Watcher.Layout
 
 		IContainer? IContainer.Parent => null;
 
+		private void SetContainerPropertys(Control control)
+		{
+			control.MouseDown += Container_MouseDown;
+			control.MouseUp += Container_MouseUp;
+			control.MouseMove += Container_MouseMove;
+			control.DoubleClick += Container_DoubleClick;
+
+			control.ContextMenu = _rightClickMenu;
+		}
+
+		public void AddChild(IContainer container)
+		{
+			_topLevelWatchContainers.Add(container);
+
+			Control control = container.TopControl;
+			Controls.Add(control);
+
+			SetContainerPropertys(control);
+		}
+
+		public void AddChild(IContainer container, IContainer toParent)
+		{
+			toParent.AddChild(container);
+			SetContainerPropertys(container.TopControl);
+		}
+
 		public void UpdateWatches()
 		{
 			for (int i = 0; i < _topLevelWatchContainers.Count; i++)

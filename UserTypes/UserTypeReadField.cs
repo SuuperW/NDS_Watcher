@@ -26,7 +26,7 @@ namespace NDS_Watcher
 			_parentType = parent;
 		}
 
-		public string Read(IMemoryApi memoryApi, int address)
+		public string Read(IMemoryApi memoryApi, uint address)
 		{
 			if (format == "")
 				return $"{Name} at {address:X8}";
@@ -58,7 +58,7 @@ namespace NDS_Watcher
 						{
 							string fieldName = part.Substring(0, index);
 							string remainingPart = part.Substring(index + 1);
-							result.Append(StructReader.Read(fieldName, memoryApi, address, _parentType));
+							result.Append(StructReader.Get(fieldName, memoryApi, address, _parentType).Read());
 							result.Append(remainingPart);
 						}
 					}
@@ -73,6 +73,6 @@ namespace NDS_Watcher
 			return result.ToString();
 		}
 
-		public void Write(IMemoryApi memory, int address, string value) => throw new NotSupportedException();
+		public void Write(IMemoryApi memory, uint address, string value) => throw new NotSupportedException();
 	}
 }

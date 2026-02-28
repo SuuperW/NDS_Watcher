@@ -22,8 +22,8 @@ namespace NDS_Watcher
 		public Dictionary<string, Field> Fields => _fields;
 
 		internal Field? defaultReadField;
-		public string Read(IMemoryApi memoryApi, int address) => defaultReadField?.type.Read(memoryApi, address) ?? $"{Name} at {address:X8}";
-		public void Write(IMemoryApi memoryApi, int address, string value) => throw new NotSupportedException();
+		public string Read(IMemoryApi memoryApi, uint address) => defaultReadField?.type.Read(memoryApi, address) ?? $"{Name} at {address:X8}";
+		public void Write(IMemoryApi memoryApi, uint address, string value) => throw new NotSupportedException();
 
 		internal UserType(string name, int size)
 		{

@@ -265,7 +265,7 @@ namespace NDS_Watcher
 			return maxAlign;
 		}
 
-		private List<Field> Lift(FieldType type, int baseOffset)
+		private List<Field> Lift(FieldType type, uint baseOffset)
 		{
 			List<Field> ret = new();
 			foreach (var kvp in type.Fields)
@@ -303,7 +303,7 @@ namespace NDS_Watcher
 			{
 				UserType definedType = new(type.Name, type.Size);
 
-				int offset = 0;
+				uint offset = 0;
 				int bitsOffset = 0;
 				bool lastWasBits = false;
 				foreach (List<Field> lineFields in phtype.FieldsByLine)
@@ -363,7 +363,7 @@ namespace NDS_Watcher
 					}
 					else
 					{
-						offset += lineFields.Select(f => f.type.Size).Max();
+						offset += (uint)lineFields.Select(f => f.type.Size).Max();
 					}
 				}
 
@@ -456,8 +456,8 @@ namespace NDS_Watcher
 			public bool SupportsWrite => false;
 
 			public Dictionary<string, Field> Fields => throw new NotImplementedException();
-			public string Read(IMemoryApi memoryApi, int address) => throw new NotImplementedException();
-			public void Write(IMemoryApi memoryApi, int address, string value) => throw new NotImplementedException();
+			public string Read(IMemoryApi memoryApi, uint address) => throw new NotImplementedException();
+			public void Write(IMemoryApi memoryApi, uint address, string value) => throw new NotImplementedException();
 
 			public ForwardUserType(string name) { Name = name; }
 		}
@@ -483,8 +483,8 @@ namespace NDS_Watcher
 
 			public Dictionary<string, Field> Fields => throw new NotImplementedException();
 
-			public string Read(IMemoryApi memoryApi, int address) => throw new NotImplementedException();
-			public void Write(IMemoryApi memoryApi, int address, string value) => throw new NotImplementedException();
+			public string Read(IMemoryApi memoryApi, uint address) => throw new NotImplementedException();
+			public void Write(IMemoryApi memoryApi, uint address, string value) => throw new NotImplementedException();
 		}
 	}
 }

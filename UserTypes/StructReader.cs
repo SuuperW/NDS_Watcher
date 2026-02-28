@@ -12,13 +12,37 @@ using BizHawk.Emulation.Common;
 
 namespace NDS_Watcher
 {
+	public class ReadInfo
+	{
+		public FieldType type;
+		public uint address;
+		public string? error;
+
+		private IMemoryApi? _memoryApi;
+
+		public ReadInfo(FieldType type, uint address, IMemoryApi memory)
+		{
+			this.address = address;
+			this.type = type;
+			_memoryApi = memory;
+		}
+
+		public ReadInfo(string error)
+		{
+			this.error = error;
+			this.type = Primitive_Void.Instance;
+		}
+
+		public string Read() => error ?? type.Read(_memoryApi!, address);
+	}
+
 	internal static class StructReader
 	{
-		public static string Read(string path, IMemoryApi memoryApi, int address, FieldType type)
+		public static ReadInfo Get(string path, IMemoryApi memoryApi, uint address, FieldType type)
 		{
 			if (path == "")
 			{
-				return type.Read(memoryApi, address);
+				return new(type, address, memoryApi);
 			}
 
 			string fieldName;
@@ -27,105 +51,45 @@ namespace NDS_Watcher
 
 			if (type is ArrayType atype)
 			{
-				if (int.TryParse(fieldName, out int arrIndex))
+				if (uint.TryParse(fieldName, out uint arrIndex))
 				{
 					if (atype.ArrayLength > 0 && arrIndex >= atype.ArrayLength)
-						return $"INVALID ARRAY INDEX {fieldName}, greater than array size {atype.ArrayLength}";
-					return Read(remainingPath, memoryApi, address + atype.BaseType.Size * arrIndex, atype.BaseType);
+						return new($"INVALID ARRAY INDEX {fieldName}, greater than array size {atype.ArrayLength}");
+					return Get(remainingPath, memoryApi, address + (uint)atype.BaseType.Size * arrIndex, atype.BaseType);
 				}
 				else
-					return "INVALID ARRAY INDEX " + fieldName;
+					return new("INVALID ARRAY INDEX " + fieldName);
 			}
 			else if (type is Pointer ptype)
 			{
-				int arrIndex = 0;
-				bool isIndexing = int.TryParse(fieldName, out arrIndex);
-				int pointedAddress = ptype.ReadPointedAddress(memoryApi, address);
-				if (pointedAddress == 0) return "NULL POINTER";
+				uint arrIndex = 0;
+				bool isIndexing = uint.TryParse(fieldName, out arrIndex);
+				uint pointedAddress = ptype.ReadPointedAddress(memoryApi, address);
+				if (pointedAddress == 0) return new("NULL POINTER");
 				if (isIndexing)
-					return Read(remainingPath, memoryApi, pointedAddress + ptype.Pointee.Size * arrIndex, ptype.Pointee);
+					return Get(remainingPath, memoryApi, pointedAddress + (uint)ptype.Pointee.Size * arrIndex, ptype.Pointee);
 				else
-					return Read(path, memoryApi, pointedAddress + ptype.Pointee.Size * arrIndex, ptype.Pointee);
+					return Get(path, memoryApi, pointedAddress + (uint)ptype.Pointee.Size * arrIndex, ptype.Pointee);
 			}
 
 			if (type.Fields.TryGetValue(fieldName, out Field firstField))
 			{
-				return Read(remainingPath, memoryApi, address + firstField.offset, firstField.type);
+				return Get(remainingPath, memoryApi, address + firstField.offset, firstField.type);
 			}
 			else
 			{
-				return "INVALID FIELD NAME " + fieldName;
+				return new("INVALID FIELD NAME " + fieldName);
 			}
 		}
 
-		public static string Read(string path, IMemoryApi memoryApi, SymbolSet symbols)
+		public static ReadInfo Get(string path, IMemoryApi memoryApi, SymbolSet symbols)
 		{
 			(string symbolName, string readPath) = GetFirstPathPartAndRemaining(path);
-			Field? gfield = symbols!.Get(symbolName);
+			Field? gfield = symbols.Get(symbolName);
 			if (gfield == null)
-				return $"Unknown symbol {symbolName}";
+				return new($"Unknown symbol {symbolName}");
 			else
-				return Read(readPath, memoryApi, gfield.offset, gfield.type);
-		}
-
-		public static int GetAddress(string path, IMemoryApi memoryApi, int address, FieldType type)
-		{
-			if (path == "")
-			{
-				return address;
-			}
-
-			string fieldName;
-			string remainingPath;
-			(fieldName, remainingPath) = GetFirstPathPartAndRemaining(path);
-
-			if (type is ArrayType atype)
-			{
-				if (int.TryParse(fieldName, out int arrIndex))
-				{
-					if (atype.ArrayLength > 0 && arrIndex >= atype.ArrayLength)
-						return -1;
-					return GetAddress(remainingPath, memoryApi, address + atype.BaseType.Size * arrIndex, atype.BaseType);
-				}
-				else
-					return -1;
-			}
-			else if (type is Pointer ptype)
-			{
-				int arrIndex = 0;
-				bool isIndexing = int.TryParse(fieldName, out arrIndex);
-				int pointedAddress = ptype.ReadPointedAddress(memoryApi, address);
-				if (pointedAddress == 0)
-				{
-					if (remainingPath == "")
-						return 0;
-					else
-						return -1;
-				}
-				if (isIndexing)
-					return GetAddress(remainingPath, memoryApi, pointedAddress + ptype.Pointee.Size * arrIndex, ptype.Pointee);
-				else
-					return GetAddress(path, memoryApi, pointedAddress + ptype.Pointee.Size * arrIndex, ptype.Pointee);
-			}
-
-			if (type.Fields.TryGetValue(fieldName, out Field firstField))
-			{
-				return GetAddress(remainingPath, memoryApi, address + firstField.offset, firstField.type);
-			}
-			else
-			{
-				return -1;
-			}
-		}
-
-		public static int GetAddress(string path, IMemoryApi memoryApi, SymbolSet symbols)
-		{
-			(string symbolName, string readPath) = GetFirstPathPartAndRemaining(path);
-			Field? gfield = symbols!.Get(symbolName);
-			if (gfield == null)
-				return -1;
-			else
-				return GetAddress(readPath, memoryApi, gfield.offset, gfield.type);
+				return Get(readPath, memoryApi, gfield.offset, gfield.type);
 		}
 
 		public static (FieldType type, string nextPathSegment) GetLastValidType(string path, FieldType baseType)

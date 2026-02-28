@@ -15,6 +15,8 @@ namespace NDS_Watcher.Layout
 		private ContextMenu _rightClickMenu;
 		private MenuItem _rcAddressItem;
 
+		private ContextMenu _formRightClickMenu;
+
 		private List<IContainer> _topLevelWatchContainers = new();
 		private IContainer? _rightClickedContainer;
 
@@ -46,12 +48,15 @@ namespace NDS_Watcher.Layout
 
 			ToolStripMenuItem watchesMenu = new("&Watches");
 			_mainToolStrip.Items.Add(watchesMenu);
-			ToolStripMenuItem newWatchItem = new("&New Pathed Watch");
+			ToolStripMenuItem newWatchItem = new("&New Watch...");
 			watchesMenu.DropDownItems.Add(newWatchItem);
 			newWatchItem.Click += NewWatchItem_Click;
-			ToolStripMenuItem newAllocWatchItem = new("New &Allocation Watch");
-			watchesMenu.DropDownItems.Add(newAllocWatchItem);
+			ToolStripMenuItem newAllocWatchItem = new("New &Allocation Watch...");
+			//watchesMenu.DropDownItems.Add(newAllocWatchItem);
 			newAllocWatchItem.Click += NewAllocWatchItem_Click;
+			ToolStripMenuItem newWatchGroupItem = new("New &Group...");
+			watchesMenu.DropDownItems.Add(newWatchGroupItem);
+			newWatchGroupItem.Click += NewGroup_Click;
 
 			_rightClickMenu = new();
 			_rightClickMenu.Popup += _rightClickMenu_Popup;
@@ -63,7 +68,7 @@ namespace NDS_Watcher.Layout
 			_rightClickMenu.MenuItems.Add(deleteWatchItem);
 			deleteWatchItem.Click += DeleteWatch_Click;
 
-			MenuItem editWatchItem = new("&Edit");
+			MenuItem editWatchItem = new("&Edit...");
 			_rightClickMenu.MenuItems.Add(editWatchItem);
 			editWatchItem.Click += EditWatch_Click;
 
@@ -71,7 +76,52 @@ namespace NDS_Watcher.Layout
 			_rightClickMenu.MenuItems.Add(moveWatchItem);
 			moveWatchItem.Click += MoveWatch_Click;
 
+			MenuItem resizeItem = new("&Re&size");
+			_rightClickMenu.MenuItems.Add(resizeItem);
+			resizeItem.Click += ResizeItem_Click;
+
+			_formRightClickMenu = new();
+			MenuItem newBasicWatchItem_rc = new("&New Watch...");
+			_formRightClickMenu.MenuItems.Add(newBasicWatchItem_rc);
+			newBasicWatchItem_rc.Click += NewWatchItem_Click;
+			MenuItem newWatchGroupItem_rc = new("New &Group...");
+			_formRightClickMenu.MenuItems.Add(newWatchGroupItem_rc);
+			newWatchGroupItem_rc.Click += NewGroup_Click;
+
+			MenuItem _groupNewBasicWatchItem = newBasicWatchItem_rc.CloneMenu();
+			MenuItem _groupNewGroupWatchItem = newWatchGroupItem_rc.CloneMenu();
+			_rightClickMenu.MenuItems.Add(_groupNewBasicWatchItem);
+			_rightClickMenu.MenuItems.Add(_groupNewGroupWatchItem);
+
+			_rightClickMenu.Popup += (s, e) =>
+			{
+				resizeItem.Visible
+					= _groupNewBasicWatchItem.Visible
+					= _groupNewGroupWatchItem.Visible
+					= _rightClickedContainer is WatchGroupContainer;
+			};
+			_formRightClickMenu.Popup += (_,_) => ClearRightClickContainer();
+			watchesMenu.DropDownOpened += (_,_) => ClearRightClickContainer();
+
+			this.ContextMenu = _formRightClickMenu;
+
 			ResumeLayout();
+		}
+
+		private void ClearRightClickContainer() => _rightClickedContainer = null;
+
+		public IContainer Clone()
+		{
+			// ??? Not sure if this is a thing that'll ever get used.
+			UserLayoutForm form = new(_parent);
+			MemoryStream ms = new();
+			BinaryWriter writeStream = new(ms);
+			this.Save(writeStream);
+			ms.Seek(0, SeekOrigin.Begin);
+			BinaryReader readStream = new(ms);
+			form.LoadLayout(readStream);
+
+			return form;
 		}
 
 		private void _rightClickMenu_Popup(object sender, EventArgs e)
@@ -95,7 +145,15 @@ namespace NDS_Watcher.Layout
 		private void EditWatch_Click(object sender, EventArgs e)
 		{
 			if (_rightClickedContainer is BasicWatchContainer bc)
-				EditBasicWatch(bc);
+				EditWatch(bc.watch);
+			else if (_rightClickedContainer is WatchGroupContainer gc)
+				EditWatch(gc);
+		}
+
+		private void ResizeItem_Click(object sender, EventArgs e)
+		{
+			if (_rightClickedContainer is WatchGroupContainer gc)
+				BeginResize(gc);
 		}
 
 		private void MoveWatch_Click(object sender, EventArgs e)
@@ -106,8 +164,13 @@ namespace NDS_Watcher.Layout
 
 		private void _rcAddressItem_Click(object sender, EventArgs e)
 		{
-			if (_rightClickedContainer is IAddressableContainer ac)
-				Clipboard.SetText(ac.GetAddress().ToString("X8"));
+			IWatch? watch = null;
+			if (_rightClickedContainer is BasicWatchContainer bc)
+				watch = bc.watch;
+			else if (_rightClickedContainer is WatchGroupContainer gc)
+				watch = gc;
+			if (watch != null)
+				Clipboard.SetText(watch.LastRead.error == null ? watch.LastRead.address.ToString("X8") : "null");
 		}
 
 		private void NewAllocWatchItem_Click(object sender, EventArgs e)
@@ -135,9 +198,31 @@ namespace NDS_Watcher.Layout
 			LoadLayout(ofd.FileName);
 		}
 
+		public static IContainer LoadContainer(BinaryReader stream, IContainer parent, DepsForLoad deps)
+		{
+			int containerType = stream.ReadInt32();
+			IContainer? container = null;
+			if (containerType == BasicWatchContainer.CONTAINER_TYPE)
+				container = BasicWatchContainer.Load(stream, parent, deps);
+			else if (containerType == WatchGroupContainer.CONTAINER_TYPE)
+				container = WatchGroupContainer.Load(stream, parent, deps);
+
+			if (container == null)
+				throw new InvalidDataException("Unknown watch type");
+
+			return container;
+		}
+
 		private void LoadLayout(string path)
 		{
 			using BinaryReader stream = new(File.OpenRead(path));
+			LoadLayout(stream);
+			_parent.Settings.RecentUserLayouts.Add(path);
+			filename = path;
+		}
+
+		private void LoadLayout(BinaryReader stream)
+		{
 			int version = stream.ReadByte();
 			if (version < 2 && version > 2)
 				throw new InvalidDataException();
@@ -151,19 +236,11 @@ namespace NDS_Watcher.Layout
 			int count = stream.ReadInt32();
 			for (int i = 0; i < count; i++)
 			{
-				int containerType = stream.ReadInt32();
-				IContainer? container = null;
-				if (containerType == BasicWatchContainer.CONTAINER_TYPE)
-					container = BasicWatchContainer.Load(stream, this, _parent.typeLibrary, _parent.symbols);
-
-				if (container == null)
-					throw new InvalidDataException("Unknown watch type");
-
-				_topLevelWatchContainers.Add(container);
-				Controls.Add(container.TopControl);
+				IContainer container = LoadContainer(stream, this, new() { symbols = _parent.symbols, typeLibrary = _parent.typeLibrary });
+				AddChild(container);
 			}
 
-			_parent.Settings.RecentUserLayouts.Add(path);
+			UpdateWatches();
 		}
 
 		private void Save(string path)
@@ -209,80 +286,95 @@ namespace NDS_Watcher.Layout
 			ActiveControl = null;
 		}
 
-		private BasicWatchContainer MakeLabel(NW_Watch watch)
+		private IContainer GetContainerParent()
 		{
-			BasicWatchContainer label = new(watch, this) { Text = "UNREAD" };
-			_topLevelWatchContainers.Add(label);
-			Controls.Add(label);
+			IContainer parent = this;
+			if (_rightClickedContainer is WatchGroupContainer groupContainer)
+				parent = groupContainer;
+			return parent;
+		}
+
+		private BasicWatchContainer MakeLabel(NW_Watch watch, IContainer parent)
+		{
+			BasicWatchContainer label = new(watch, parent) { Text = "UNREAD" };
 			label.Location = new(10, 30);
 
-			label.MouseDown += Label_MouseDown;
-			label.MouseUp += Label_MouseUp;
-			label.MouseMove += Label_MouseMove;
-			label.DoubleClick += Label_DoubleClick;
-
-			label.ContextMenu = _rightClickMenu;
+			AddChild(label, parent);
 
 			return label;
 		}
 
 		private void NewWatchItem_Click(object sender, EventArgs e)
 		{
-			NW_WatchEditor editor = new(_parent.typeLibrary, _parent.symbols, [ new NW_Watch("", _parent.symbols) ]);
-			if (editor.ShowDialog() == DialogResult.OK && editor.Watches.Count == 1)
-			{
-				BeginDrag(MakeLabel(editor.Watches[0]));
-
-				UpdateWatches();
-			}
-		}
-
-		private void EditBasicWatch(BasicWatchContainer container)
-		{
-			NW_WatchEditor editor = new(_parent.typeLibrary, _parent.symbols, [ container.watch ]);
+			IContainer cparent = GetContainerParent();
+			NW_WatchEditor editor = new(
+				_parent.typeLibrary,
+				_parent.symbols,
+				new NW_Watch("", _parent.symbols, cparent as IWatch));
 			if (editor.ShowDialog() == DialogResult.OK)
 			{
-				if (editor.Watches.Count == 0)
-				{
-					Controls.Remove(container);
-					IContainer lc = container;
-					if (lc.Parent != null)
-						lc.Parent.RemoveChild(container);
-					else
-						_topLevelWatchContainers.Remove(container);
-				}
+				BasicWatchContainer label = MakeLabel((NW_Watch)editor.Watch, cparent);
+				BeginDrag(label);
 
 				UpdateWatches();
 			}
-
 		}
 
-		private void Label_DoubleClick(object sender, EventArgs e)
+		private void NewGroup_Click(object sender, EventArgs e)
 		{
-			BasicWatchContainer label = (sender as BasicWatchContainer)!;
-			EditBasicWatch(label);
+			IContainer parent = GetContainerParent();
+			NW_WatchEditor editor = new(
+				_parent.typeLibrary,
+				_parent.symbols,
+				new WatchGroupContainer(parent, _parent.symbols));
+			if (editor.ShowDialog() == DialogResult.OK)
+			{
+				WatchGroupContainer newGroup = (WatchGroupContainer)editor.Watch;
+				AddChild(newGroup, parent);
+				BeginDrag(newGroup);
+
+				UpdateWatches();
+			}
+		}
+
+		private void EditWatch(IWatch watch)
+		{
+			NW_WatchEditor editor = new(_parent.typeLibrary, _parent.symbols, watch);
+			if (editor.ShowDialog() == DialogResult.OK)
+				UpdateWatches();
+		}
+
+		private void Container_DoubleClick(object sender, EventArgs e)
+		{
+			IContainer container = (IContainer)sender;
+			if (container is BasicWatchContainer basicContainer)
+				EditWatch(basicContainer.watch);
+			else if (container is WatchGroupContainer groupContainer)
+				EditWatch(groupContainer);
 		}
 
 		private IContainer? _draggedContainer;
-		private void Label_MouseUp(object sender, MouseEventArgs e) => EndDrag();
-		private void Label_MouseDown(object sender, MouseEventArgs e)
+		private Point _lastMouse;
+		private Action<Point>? _mouseMoveAction;
+
+		private void Container_MouseUp(object sender, MouseEventArgs e) => EndMosueMoveAction();
+		private void Container_MouseDown(object sender, MouseEventArgs e)
 		{
-			BasicWatchContainer label = (sender as BasicWatchContainer)!;
+			IContainer container = (IContainer)sender;
 
 			if (ModifierKeys == Keys.Alt)
-				BeginDrag(label);
+				BeginDrag(container);
 			else if (e.Button == MouseButtons.Right)
-				_rightClickedContainer = label;
+				_rightClickedContainer = container;
 		}
-		private void Label_MouseMove(object sender, MouseEventArgs e)
+		private void Container_MouseMove(object sender, MouseEventArgs e)
 		{
-			SelectableLabel c = (sender as SelectableLabel)!;
-			Point x = new(e.Location.X + c.Location.X, e.Location.Y + c.Location.Y);
-			DoDrag(x);
+			Control control = (Control)sender;
+			Point x = new(e.Location.X + control.Location.X, e.Location.Y + control.Location.Y);
+			_mouseMoveAction?.Invoke(x);
 			_lastMouse = x;
 		}
 
-		Point _lastMouse;
 		private void DoDrag(Point newPosition)
 		{
 			if (_draggedContainer == null) return;
@@ -301,24 +393,44 @@ namespace NDS_Watcher.Layout
 		private void BeginDrag(IContainer container)
 		{
 			_draggedContainer = container;
+			_mouseMoveAction = DoDrag;
 			Cursor = Cursors.SizeAll;
 		}
-		private void EndDrag()
+		private void EndMosueMoveAction()
 		{
 			_draggedContainer = null;
+			_mouseMoveAction = null;
 			Cursor = Cursors.Default;
 		}
 		protected override void OnMouseMove(MouseEventArgs e)
 		{
 			base.OnMouseMove(e);
-			DoDrag(e.Location);
+			_mouseMoveAction?.Invoke(e.Location);
 
 			_lastMouse = e.Location;
 		}
 		protected override void OnMouseUp(MouseEventArgs e)
 		{
 			base.OnMouseUp(e);
-			EndDrag();
+			EndMosueMoveAction();
+		}
+
+		private void BeginResize(IContainer container)
+		{
+			Control control = container.TopControl;
+			Cursor.Position = control.PointToScreen(new(control.Width, control.Height));
+			_draggedContainer = container;
+			_mouseMoveAction = DoResize;
+			Cursor = Cursors.SizeAll;
+		}
+		private void DoResize(Point newPosition)
+		{
+			if (_draggedContainer == null) return;
+			Control draggedControl = _draggedContainer.TopControl;
+			if (draggedControl.Left < newPosition.X)
+				draggedControl.Width = newPosition.X - draggedControl.Left;
+			if (draggedControl.Top < newPosition.Y)
+				draggedControl.Height = newPosition.Y - draggedControl.Top;
 		}
 	}
 }

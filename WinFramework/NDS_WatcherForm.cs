@@ -128,7 +128,7 @@ namespace NDS_Watcher
 				if (parts.Length != 3) throw new Exception($"Invalid symbol line: {trimmed}");
 
 				if (parts[0].StartsWith("0x")) parts[0] = parts[0].Substring(2);
-				int address = (int)Convert.ToUInt32(parts[0], 16);
+				uint address = Convert.ToUInt32(parts[0], 16);
 
 				FieldType type = typeLibrary.GetType(parts[2]) ?? throw new Exception($"Unknown type {parts[2]}");
 				symbols.Add(parts[1], new Field() {
@@ -206,11 +206,15 @@ namespace NDS_Watcher
 		// for Lua access
 		public string ReadPath(string path)
 		{
-			return StructReader.Read(path, memoryApi, symbols);
+			return StructReader.Get(path, memoryApi, symbols).Read();
 		}
-		public int GetAddress(string path)
+		public uint GetAddress(string path)
 		{
-			return StructReader.GetAddress(path, memoryApi, symbols);
+			ReadInfo info = StructReader.Get(path, memoryApi, symbols);
+			if (info.error != null)
+				return uint.MaxValue;
+			else
+				return info.address;
 		}
 
 		public void SetVisible(bool value)

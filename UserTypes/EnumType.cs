@@ -23,8 +23,8 @@ namespace NDS_Watcher
 		public Dictionary<string, Field> Fields => _fields;
 
 
-		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU32(address, ARM9.Bus).ToString();
-		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU32(address, uint.Parse(value), ARM9.Bus);
+		public string Read(IMemoryApi memoryApi, uint address) => memoryApi.ReadU32(address, ARM9.Bus).ToString();
+		public void Write(IMemoryApi memoryApi, uint address, string value) => memoryApi.WriteU32(address, uint.Parse(value), ARM9.Bus);
 
 		public EnumType(string name)
 		{

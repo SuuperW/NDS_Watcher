@@ -17,16 +17,16 @@ namespace NDS_Watcher
 
 		Dictionary<string, Field> Fields { get; }
 
-		string Read(IMemoryApi memoryApi, int address);
-		void Write(IMemoryApi memoryApi, int address, string value);
+		string Read(IMemoryApi memoryApi, uint address);
+		void Write(IMemoryApi memoryApi, uint address, string value);
 
 		bool SupportsWrite { get; }
 	}
 
 	public class Field
 	{
-		public required int offset;
-		public required string name;
+		public required uint offset;
+		public string name = "";
 		
 		public required FieldType type;
 
@@ -44,7 +44,7 @@ namespace NDS_Watcher
 
 		public static Field Load(BinaryReader stream, ITypeLibrary library)
 		{
-			int offset = stream.ReadInt32();
+			uint offset = stream.ReadUInt32();
 			string name = stream.ReadString();
 			string typeName = stream.ReadString();
 			FieldType? type = library.GetType(typeName);

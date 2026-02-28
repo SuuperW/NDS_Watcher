@@ -21,17 +21,17 @@ namespace NDS_Watcher
 		private Dictionary<string, Field> _fields = [ ];
 		public Dictionary<string, Field> Fields => _fields;
 
-		public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU32(address, ARM9.Bus).ToString("X8");
-		public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU32(address, uint.Parse(value, NumberStyles.HexNumber), ARM9.Bus);
+		public string Read(IMemoryApi memoryApi, uint address) => memoryApi.ReadU32(address, ARM9.Bus).ToString("X8");
+		public void Write(IMemoryApi memoryApi, uint address, string value) => memoryApi.WriteU32(address, uint.Parse(value, NumberStyles.HexNumber), ARM9.Bus);
 
 		private Pointer(FieldType pointee)
 		{
 			Pointee = pointee;
 		}
 
-		public int ReadPointedAddress(IMemoryApi m, int a)
+		public uint ReadPointedAddress(IMemoryApi m, uint a)
 		{
-			return m.ReadS32(a, ARM9.Bus);
+			return m.ReadU32(a, ARM9.Bus);
 		}
 
 		private static Dictionary<FieldType, Pointer> instances = new();
@@ -61,8 +61,8 @@ namespace NDS_Watcher
 			private Dictionary<string, Field> _fields = [ ];
 			public Dictionary<string, Field> Fields => _fields;
 
-			public string Read(IMemoryApi memoryApi, int address) => memoryApi.ReadU32(address, ARM9.Bus).ToString("X8");
-			public void Write(IMemoryApi memoryApi, int address, string value) => memoryApi.WriteU32(address, uint.Parse(value, NumberStyles.HexNumber), ARM9.Bus);
+			public string Read(IMemoryApi memoryApi, uint address) => memoryApi.ReadU32(address, ARM9.Bus).ToString("X8");
+			public void Write(IMemoryApi memoryApi, uint address, string value) => memoryApi.WriteU32(address, uint.Parse(value, NumberStyles.HexNumber), ARM9.Bus);
 
 			private VoidPointer() { }
 

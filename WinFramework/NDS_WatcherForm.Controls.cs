@@ -130,18 +130,18 @@ namespace NDS_Watcher
 			text = column.Name switch
 			{
 				"Notes" => PrimaryWatches[index].Notes,
-				"Value" => PrimaryWatches[index].Read(memoryApi),
-				"Path" => PrimaryWatches[index].path,
+				"Value" => PrimaryWatches[index].Update(memoryApi).Read(),
+				"Path" => PrimaryWatches[index].Path,
 				_ => "",
 			};
 		}
 
 		private void NewWatch_Click(object sender, EventArgs e)
 		{
-			NW_WatchEditor editor = new(typeLibrary, symbols, [ new NW_Watch("", symbols) ]);
+			NW_WatchEditor editor = new(typeLibrary, symbols, new NW_Watch("", symbols));
 			if (editor.ShowDialog() == DialogResult.Cancel) return;
 
-			PrimaryWatches.AddRange(editor.Watches);
+			PrimaryWatches.Add((NW_Watch)editor.Watch);
 			WatchesRoll.RowCount = PrimaryWatches.Count;
 		}
 

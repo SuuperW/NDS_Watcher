@@ -20,42 +20,27 @@ namespace NDS_Watcher
 				return null;
 		}
 
-		public string[] GetSuggestions(string path)
+		public string[] GetSuggestions(string path, FieldType? type)
 		{
-			if (!path.Contains('.'))
-				return symbols.Keys.ToArray();
-
-			(string symbolName, string remainingPath) = StructReader.GetFirstPathPartAndRemaining(path);
-
-			if (symbols.TryGetValue(symbolName, out Field gfield))
+			if (type == null)
 			{
-				(FieldType type, string invalidRemainder) = StructReader.GetLastValidType(remainingPath, gfield.type);
-				if (invalidRemainder.Contains('.'))
+				if (!path.Contains('.'))
+					return symbols.Keys.ToArray();
+
+				// Get the first type
+				(string symbolName, path) = StructReader.GetFirstPathPartAndRemaining(path);
+				if (symbols.TryGetValue(symbolName, out Field gfield))
+					type = gfield.type;
+				else
 					return [];
-				if (type is ArrayType atype)
-				{
-					string[] ret = new string[atype.ArrayLength];
-					for (int i = 0; i < ret.Length; i++)
-						ret[i] = i.ToString();
-					return ret;
-				}
-				else if (type is Pointer ptype)
-				{
-					return ptype.Pointee.Fields.Keys.Concat([ "#" ]).ToArray();
-				}
-				return type.Fields.Keys.ToArray();
 			}
-			else
-				return [];
-		}
 
-		public string[] GetSuggestions(string path, Field? globalField)
-		{
-			if (globalField == null) return GetSuggestions(path);
-
-			(FieldType type, string invalidRemainder) = StructReader.GetLastValidType(path, globalField.type);
+			// Get the last type
+			(type, string invalidRemainder) = StructReader.GetLastValidType(path, type);
 			if (invalidRemainder.Contains('.'))
 				return [];
+
+			// Inspect
 			if (type is ArrayType atype)
 			{
 				string[] ret = new string[atype.ArrayLength];
@@ -70,5 +55,24 @@ namespace NDS_Watcher
 			return type.Fields.Keys.ToArray();
 		}
 
+		public FieldType GetExpectedType(string path, FieldType? baseType = null)
+		{
+			if (baseType == null)
+			{
+				// Get the first type
+				(string symbolName, path) = StructReader.GetFirstPathPartAndRemaining(path);
+				if (symbols.TryGetValue(symbolName, out Field gfield))
+					baseType = gfield.type;
+				else
+					return Primitive_Void.Instance;
+			}
+
+			// Get the last type
+			(FieldType type, string invalidRemainder) = StructReader.GetLastValidType(path, baseType);
+			if (invalidRemainder.Contains('.'))
+				return Primitive_Void.Instance;
+			else
+				return type;
+		}
 	}
 }

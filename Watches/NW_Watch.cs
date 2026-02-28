@@ -5,91 +5,83 @@ namespace NDS_Watcher
 {
 	public class NW_Watch : IWatch
 	{
-		public string path;
+		public static int WATCH_TYPE = 1;
+
+		private FieldType _expectedType = Primitive_Void.Instance;
+		public FieldType ExpectedType => _expectedType;
+
+		private string _path = "";
+		public string Path
+		{
+			get => _path;
+			set
+			{
+				_path = value;
+				_expectedType = _symbols.GetExpectedType(_path, Parent?.ExpectedType);
+			}
+		}
+
 		public string Notes { get; set; } = "";
 
-		public Field? globalBase;
+		public IWatch? Parent { get; }
 
-		public SymbolSet? symbols;
+		private SymbolSet _symbols;
 
-		public NW_Watch(string path, Field staticField)
+		public ReadInfo LastRead { get; private set; } = new("unread");
+
+		public NW_Watch(string path, SymbolSet symbols, IWatch? watchBase = null)
 		{
-			globalBase = staticField;
-			this.path = path;
+			_symbols = symbols;
+			Parent = watchBase;
+			// Settings Path reads Parent and _symbols
+			Path = path;
 		}
 
-		public NW_Watch(string path, SymbolSet symbols)
+		public ReadInfo Update(IMemoryApi memoryApi)
 		{
-			this.symbols = symbols;
-			this.path = path;
-		}
+			if (Parent == null)
+				return StructReader.Get(_path, memoryApi, _symbols);
 
-		public string Read(IMemoryApi memoryApi)
-		{
-			if (globalBase == null)
-				return StructReader.Read(path, memoryApi, symbols!);
-			else
-				return StructReader.Read(path, memoryApi, globalBase.offset, globalBase.type);
-		}
-
-		public int GetAddress(IMemoryApi memoryApi)
-		{
-			if (globalBase == null)
-				return StructReader.GetAddress(path, memoryApi, symbols!);
-			else
-				return StructReader.GetAddress(path, memoryApi, globalBase.offset, globalBase.type);
+			ReadInfo parentRead = Parent.LastRead;
+			if (parentRead.error != null)
+				return parentRead;
+			
+			LastRead = StructReader.Get(_path, memoryApi, parentRead.address, parentRead.type);
+			return LastRead;
 		}
 
 		public void Save(BinaryWriter stream)
 		{
+			stream.Write(WATCH_TYPE);
 			// version
-			stream.Write((byte)1);
+			stream.Write((byte)2);
 
-			stream.Write(path);
+			stream.Write(_path);
 			stream.Write(Notes);
-			if (globalBase == null)
-				stream.Write(false);
-			else
-			{
-				stream.Write(true);
-				globalBase.Save(stream);
-			}
 		}
 
-		public static NW_Watch Load(BinaryReader stream, ITypeLibrary library, SymbolSet symbols)
+		public static NW_Watch Load(BinaryReader stream, IWatch? parent, SymbolSet symbols)
 		{
 			int version = stream.ReadByte();
-			if (version == 1)
+			if (version == 2)
 			{
 				string path = stream.ReadString();
 				string notes = stream.ReadString();
-				if (stream.ReadBoolean())
-				{
-					NW_Watch watch = new(path, Field.Load(stream, library));
-					watch.Notes = notes;
-					return watch;
-				}
-				else
-				{
-					NW_Watch watch = new(path, symbols);
-					watch.Notes = notes;
-					return watch;
-				}
+				NW_Watch watch = new(path, symbols, parent);
+				watch.Notes = notes;
+				return watch;
 			}
 			else
 				throw new InvalidDataException();
 		}
 
-		public NW_Watch Clone()
+		public IWatch Clone()
 		{
-			if (globalBase != null)
+			return new NW_Watch(_path, _symbols, Parent)
 			{
-				return new NW_Watch(path, globalBase) { Notes = Notes };
-			}
-			else
-			{
-				return new NW_Watch(path, symbols!) { Notes = Notes };
-			}
+				Notes = Notes,
+				LastRead = LastRead,
+			};
 		}
 	}
 }

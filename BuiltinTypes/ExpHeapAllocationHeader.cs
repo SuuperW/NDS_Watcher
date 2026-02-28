@@ -29,12 +29,12 @@ namespace NDS_Watcher
 
 		public static ExpHeapAllocationHeader Instance = new();
 
-		public string Read(IMemoryApi memoryApi, int address)
+		public string Read(IMemoryApi memoryApi, uint address)
 		{
 			return $"ExpHeapAllocationHeader at {address:X8}, size {memoryApi.ReadU32(address + 4)}";
 		}
 
-		public void Write(IMemoryApi memoryApi, int address, string value)
+		public void Write(IMemoryApi memoryApi, uint address, string value)
 		{
 			throw new NotSupportedException();
 		}

@@ -6,11 +6,17 @@ namespace NDS_Watcher
 {
 	public interface IWatch
 	{
-		string Notes { get; }
+		FieldType ExpectedType { get; }
 
-		string Read(IMemoryApi memoryApi);
+		ReadInfo LastRead { get; }
 
-		int GetAddress(IMemoryApi memoryApi);
+		string Notes { get; set; }
+
+		IWatch? Parent { get; }
+
+		IWatch Clone();
+
+		ReadInfo Update(IMemoryApi memoryApi);
 
 		void Save(BinaryWriter stream);
 	}

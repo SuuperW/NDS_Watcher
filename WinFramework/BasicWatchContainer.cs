@@ -18,18 +18,27 @@ namespace NDS_Watcher.Layout
 		private IMemoryApi _memory;
 		public IMemoryApi Memory => _memory;
 
-		public NW_Watch watch;
+		public IWatch watch;
 
-		public BasicWatchContainer(NW_Watch watch, IContainer parent) : base()
+		public BasicWatchContainer(IWatch watch, IContainer parent) : base()
 		{
 			this.watch = watch;
 			_memory = parent.Memory;
 			_parent = parent;
 		}
 
+		public IContainer Clone()
+		{
+			return new BasicWatchContainer(watch.Clone(), _parent)
+			{
+				Width = Width,
+				Height = Height,
+			};
+		}
+
 		public void UpdateWatches()
 		{
-			Text = $"{watch.Notes}: {watch.Read(_memory)}";
+			Text = $"{watch.Notes}: {watch.Update(_memory).Read()}";
 		}
 
 		public void Save(BinaryWriter stream)
@@ -42,12 +51,12 @@ namespace NDS_Watcher.Layout
 			stream.Write(Left);
 		}
 
-		public static BasicWatchContainer Load(BinaryReader stream, IContainer parent, ITypeLibrary typeLibrary, SymbolSet symbols)
+		public static BasicWatchContainer Load(BinaryReader stream, IContainer parent, DepsForLoad deps)
 		{
 			int version = stream.ReadByte();
 			if (version != 1) throw new InvalidDataException("Incorrect version for basic watch container.");
 
-			NW_Watch watch = NW_Watch.Load(stream, typeLibrary, symbols);
+			IWatch watch = WatchLoader.Load(stream, parent as IWatch, deps.typeLibrary, deps.symbols);
 			int top = stream.ReadInt32();
 			int left = stream.ReadInt32();
 			return new(watch, parent)
@@ -57,6 +66,7 @@ namespace NDS_Watcher.Layout
 			};
 		}
 
+		void IContainer.AddChild(IContainer child) => throw new InvalidOperationException("Basic watch container cannot have children");
 		void IContainer.RemoveChild(IContainer child) => throw new InvalidOperationException("Basic watch container cannot have children");
 	}
 }

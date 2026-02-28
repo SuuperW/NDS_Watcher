@@ -6,18 +6,26 @@ namespace NDS_Watcher
 {
 	internal class AllocationWatch : IWatch
 	{
+		public static int WATCH_TYPE = 3;
+
 		public int memoryBlockAddress;
 
 		public int AllocationHeader => memoryBlockAddress - 16;
 
+		public FieldType ExpectedType => Primitive_Void.Instance; // eh
+
+		public IWatch? Parent => null;
+
 		public string Notes { get; set; } = "";
+
+		public ReadInfo LastRead { get; private set; } = new("unread");
 
 		public AllocationWatch(int address)
 		{
 			memoryBlockAddress = address;
 		}
 
-		public string Read(IMemoryApi memoryApi)
+		public ReadInfo Update(IMemoryApi memoryApi)
 		{
 			// read the previous pointer (or the next, if prev is null)
 			int otherAlloc = memoryApi.ReadS32(AllocationHeader + 8, ARM9.Bus);
@@ -28,7 +36,7 @@ namespace NDS_Watcher
 				otherAlloc = memoryApi.ReadS32(AllocationHeader + 12, ARM9.Bus);
 			}
 			// (if both null, we cannot verify)
-			if (otherAlloc == 0) return $"Block at {memoryBlockAddress:X8} (unverified)";
+			if (otherAlloc == 0) return LastRead = new($"Block at {memoryBlockAddress:X8} (unverified)");
 
 			// Go to that allocation
 			int addressOfPointer = otherAlloc + (useNext ? 12 : 8);
@@ -36,9 +44,9 @@ namespace NDS_Watcher
 			int thisAlloc = memoryApi.ReadS32(addressOfPointer, ARM9.Bus);
 			// Check it matches us
 			if (thisAlloc == AllocationHeader)
-				return $"Allocated block at {memoryBlockAddress:X8}";
+				return LastRead = new($"Allocated block at {memoryBlockAddress:X8}");
 			else
-				return $"De-allocated block at {memoryBlockAddress:X8}";
+				return LastRead = new($"De-allocated block at {memoryBlockAddress:X8}");
 		}
 
 		public int GetAddress(IMemoryApi memoryApi) => memoryBlockAddress;
@@ -46,7 +54,7 @@ namespace NDS_Watcher
 		public void Save(BinaryWriter stream)
 		{
 			// type
-			stream.Write((byte)2);
+			stream.Write(WATCH_TYPE);
 			// version
 			stream.Write((byte)1);
 			// data
@@ -63,6 +71,11 @@ namespace NDS_Watcher
 			}
 			else
 				throw new InvalidDataException();
+		}
+
+		public IWatch Clone()
+		{
+			return new AllocationWatch(memoryBlockAddress);
 		}
 	}
 }

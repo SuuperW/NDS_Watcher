@@ -13,6 +13,10 @@ namespace NDS_Watcher.Layout
 
 		IMemoryApi Memory { get; }
 		
+		void AddChild(IContainer child);
+
+		IContainer Clone();
+
 		void UpdateWatches();
 
 		void RemoveChild(IContainer child);

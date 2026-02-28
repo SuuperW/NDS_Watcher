@@ -9,6 +9,7 @@ using BizHawk.Client.EmuHawk;
 using BizHawk.Common.CollectionExtensions;
 using BizHawk.WinForms.Controls;
 using NDS_Watcher;
+using NDS_Watcher.Layout;
 using Emu = BizHawk.Emulation.Common;
 
 namespace NDS_Watcher
@@ -23,50 +24,43 @@ namespace NDS_Watcher
 
 		private Mode _mode = Mode.Edit;
 
-		public List<NW_Watch> Watches { get; } = new List<NW_Watch>();
+		public IWatch Watch { get; private set; }
 
 		public Point InitialLocation { get; set;  } = new Point(0, 0);
 
 		private readonly PathTextBox PathBox;
 		private readonly TextBox NotesBox;
-		private readonly HexTextBox AddressBox;
-		private readonly TextBox TypeBox;
+		private readonly HexTextBox? AddressBox;
+		private readonly TextBox? TypeBox;
 
 		private MultiTypeLibrary _library;
 		private SymbolSet _symbols;
 
-		private Field? _field;
-		private Field? Field
-		{
-			get => _field;
-			set
-			{
-				_field = value;
-				PathBox.SetField(value);
-			}
-		}
 		private FieldType? _type;
-		private int? _offset;
+		private uint? _offset;
 
-		public NW_WatchEditor(MultiTypeLibrary library, SymbolSet symbols, IEnumerable<NW_Watch> watches, Mode mode = Mode.Edit) : base()
+		public NW_WatchEditor(MultiTypeLibrary library, SymbolSet symbols, IWatch watch, Mode mode = Mode.Edit) : base()
 		{
 			SuspendLayout();
 
 			_library = library;
 			_symbols = symbols;
-			Watches.AddRange(watches);
+			Watch = watch;
 
-			ClientSize = new(320, 150);
+			int rows = 2; // NW_Watch
+			if (watch is WatchGroupContainer) rows = 4;
+
+			ClientSize = new(320, 30 + rows * 30);
 			TableLayoutPanel tlpMain = new()
 			{
 				ColumnStyles = { new(), new() },
 				Location = new(this.Padding.Left, this.Padding.Top),
-				RowStyles = { new(), new(), new(), new(), new() },
 				Size = new(
 					this.ClientSize.Width - this.Padding.Horizontal - 6,
 					this.ClientSize.Height - this.Padding.Bottom - 30),
 				Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
 			};
+			for (int i = 0; i < rows + 1; i++) tlpMain.RowStyles.Add(new());
 			Controls.Add(tlpMain);
 			int row = 0;
 
@@ -77,6 +71,7 @@ namespace NDS_Watcher
 				Size = new(220, 20),
 				Anchor = AnchorStyles.Left | AnchorStyles.Right
 			};
+			PathBox.SetType(watch.Parent?.ExpectedType);
 			tlpMain.Controls.Add(label1, row: row, column: 0);
 			tlpMain.Controls.Add(PathBox, row: row, column: 1);
 			row++;
@@ -91,26 +86,29 @@ namespace NDS_Watcher
 			tlpMain.Controls.Add(NotesBox, row: row, column: 1);
 			row++;
 
-			Label label3 = new()  { Anchor = AnchorStyles.Left, Text = "Address:", AutoSize = true };
-			AddressBox = new() {
-				MaxLength = 8,
-				Nullable = true,
-				Size = new(220, 20),
-				Anchor = AnchorStyles.Left | AnchorStyles.Right
-			};
-			tlpMain.Controls.Add(label3, row: row, column: 0);
-			tlpMain.Controls.Add(AddressBox, row: row, column: 1);
-			row++;
+			if (watch is WatchGroupContainer)
+			{
+				Label label3 = new()  { Anchor = AnchorStyles.Left, Text = "Address:", AutoSize = true };
+				AddressBox = new() {
+					MaxLength = 8,
+					Nullable = true,
+					Size = new(220, 20),
+					Anchor = AnchorStyles.Left | AnchorStyles.Right
+				};
+				tlpMain.Controls.Add(label3, row: row, column: 0);
+				tlpMain.Controls.Add(AddressBox, row: row, column: 1);
+				row++;
 
-			Label label4 = new()  { Anchor = AnchorStyles.Left, Text = "Type:", AutoSize = true };
-			TypeBox = new() {
-				MaxLength = 256,
-				Size = new(220, 20),
-				Anchor = AnchorStyles.Left | AnchorStyles.Right
-			};
-			tlpMain.Controls.Add(label4, row: row, column: 0);
-			tlpMain.Controls.Add(TypeBox, row: row, column: 1);
-			row++;
+				Label label4 = new()  { Anchor = AnchorStyles.Left, Text = "Type:", AutoSize = true };
+				TypeBox = new() {
+					MaxLength = 256,
+					Size = new(220, 20),
+					Anchor = AnchorStyles.Left | AnchorStyles.Right
+				};
+				tlpMain.Controls.Add(label4, row: row, column: 0);
+				tlpMain.Controls.Add(TypeBox, row: row, column: 1);
+				row++;
+			}
 
 			// Add an invisible control to an extra bottom row, to make the size of the real bottom row be nice.
 			tlpMain.Controls.Add(new Label() { Text = "", AutoSize = true }, row: row, column: 0);
@@ -125,17 +123,6 @@ namespace NDS_Watcher
 			OK.Location = new(12, ClientSize.Height - Padding.Bottom - OK.Margin.Bottom - OK.Height);
 			OK.Click += Ok_Click;
 			Controls.Add(OK);
-
-			//Button deleteBtn = new()
-			//{
-			//	Anchor = AnchorStyles.Bottom | AnchorStyles.Left,
-			//	Size = new(75, 23),
-			//	Text = "Delete",
-			//	UseVisualStyleBackColor = true,
-			//};
-			//deleteBtn.Location = new(OK.Right + Math.Max(OK.Margin.Right, deleteBtn.Margin.Left), ClientSize.Height - Padding.Bottom - deleteBtn.Margin.Bottom - deleteBtn.Height);
-			//deleteBtn.Click += DeleteBtn_Click;
-			//Controls.Add(deleteBtn);
 
 			Button Cancel = new()
 			{
@@ -168,13 +155,6 @@ namespace NDS_Watcher
 			SetTitle();
 		}
 
-		private void DeleteBtn_Click(object sender, EventArgs e)
-		{
-			DialogResult = DialogResult.OK;
-			Watches.Clear();
-			Close();
-		}
-
 		private void NWWatchNewWatch_Load(object sender, EventArgs e)
 		{
 			if (InitialLocation.X > 0 || InitialLocation.Y > 0)
@@ -182,44 +162,25 @@ namespace NDS_Watcher
 				Location = InitialLocation;
 			}
 
-			if (Watches.Count > 1)
-			{
-				NotesBox.Enabled = false;
-				NotesBox.Text = "";
 
-				PathBox.Enabled = false;
-				PathBox.Text = Watches.Select(a => a.path).Aggregate((p, nextStr) => $"{p},{nextStr}");
-			}
-			else
-			{
-				NotesBox.Text = Watches[0].Notes;
-				PathBox.Select();
-				PathBox.Text = Watches[0].path;
-			}
+			NotesBox.Text = Watch.Notes;
+			PathBox.Select();
 
-			if (Watches.Select(static w => w.globalBase?.offset).Distinct().CountIsAtLeast(2))
+			if (Watch is NW_Watch basicWatch)
 			{
-				AddressBox.Enabled = false;
-				AddressBox.Text = "";
+				PathBox.Text = basicWatch.Path;
 			}
-			else
+			else if (Watch is WatchGroupContainer groupWatch)
 			{
-				AddressBox.Text = Watches[0].globalBase == null ? "" : Watches[0].globalBase!.offset.ToString("X");
-			}
+				PathBox.Text = groupWatch.Path;
+				if (groupWatch.Type != null)
+				{
+					uint CS1690_IsStupid = groupWatch.address;
+					AddressBox!.Text = CS1690_IsStupid.ToString("X");
+					TypeBox!.Text = groupWatch.Type.Name;
+				}
 
-			if (Watches.Select(static w => w.globalBase?.type).Distinct().CountIsAtLeast(2))
-			{
-				TypeBox.Enabled = false;
-				TypeBox.Text = "";
-			}
-			else
-			{
-				TypeBox.Text = Watches[0].globalBase == null ? "" : Watches[0].globalBase!.type.Name;
-			}
-
-			if (TypeBox.Enabled)
-			{
-				TypeBox.AutoCompleteMode = AutoCompleteMode.Suggest;
+				TypeBox!.AutoCompleteMode = AutoCompleteMode.Suggest;
 				TypeBox.AutoCompleteSource = AutoCompleteSource.CustomSource;
 				TypeBox.AutoCompleteCustomSource.AddRange(_library.EnumerateTypeNames().ToArray());
 
@@ -227,22 +188,12 @@ namespace NDS_Watcher
 				{
 					if (TypeBox.AutoCompleteCustomSource.Contains(TypeBox.Text))
 					{
-						TypeBox.BackColor = AddressBox.BackColor;
+						TypeBox.BackColor = AddressBox!.BackColor;
 						_type = _library.GetType(TypeBox.Text)!;
-						if (_offset != null)
-						{
-							Field = new Field()
-							{
-								name = "base",
-								offset = _offset.Value,
-								type = _type,
-							};
-						}
 					}
 					else
 					{
 						_type = null;
-						Field = null;
 					}
 				};
 				TypeBox.Leave += (s, e) =>
@@ -251,45 +202,21 @@ namespace NDS_Watcher
 						TypeBox.BackColor = Color.Red;
 				};
 
-			}
-
-			AddressBox.TextChanged += (s, e) =>
-			{
-				_offset = AddressBox.ToRawInt();
-				if (_offset != null && _type != null)
+				AddressBox!.TextChanged += (s, e) =>
 				{
-					Field = new Field()
-					{
-						name = "base",
-						offset = _offset.Value,
-						type = _type,
-					};
-				}
-				else
-				{
-					Field = null;
-				}
-			};
-
-			_offset = AddressBox.ToRawInt();
-			_type = _library.GetType(TypeBox.Text);
-			if (_offset != null && _type != null)
-			{
-				Field = new Field()
-				{
-					name = "base",
-					offset = _offset.Value,
-					type = _type,
+					_offset = (uint?)AddressBox.ToLong();
 				};
+
+				_offset = (uint?)AddressBox.ToLong();
+				_type = _library.GetType(TypeBox.Text);
 			}
-			PathBox.SetField(Field);
 		}
 
 		private void SetTitle()
 		{
 			Text = _mode switch
 			{
-				Mode.Edit => $"Edit {(Watches.Count == 1 ? "Watch" : "Watches")}",
+				Mode.Edit => "Edit Watch",
 				Mode.Duplicate => "Duplicate Watch",
 				_ => "??? Watch",
 			};
@@ -306,13 +233,7 @@ namespace NDS_Watcher
 			switch (_mode)
 			{
 				case Mode.Duplicate:
-					List<NW_Watch> tempWatchList = new();
-					tempWatchList.AddRange(Watches);
-					Watches.Clear();
-					foreach (NW_Watch watch in tempWatchList)
-					{
-						Watches.Add(watch.Clone());
-					}
+					Watch = Watch.Clone();
 
 					break;
 				default:
@@ -333,42 +254,39 @@ namespace NDS_Watcher
 
 		private bool DoEdit()
 		{
-			if (Watches.Count == 1)
+			Watch.Notes = NotesBox.Text;
+
+			if (Watch is NW_Watch basicWatch)
 			{
-				Watches[0].Notes = NotesBox.Text;
-				Watches[0].path = PathBox.Text;
+				basicWatch.Path = PathBox.Text;
 			}
-
-			int address = 0;
-			bool useBase = true;
-			if (AddressBox.ToRawInt() == null)
-				useBase = false;
-			else
-				address = AddressBox.ToRawInt()!.Value;
-
-			string typeName = TypeBox.Text;
-
-			Field? gf = null;
-			if (useBase && !string.IsNullOrEmpty(typeName))
+			else if (Watch is WatchGroupContainer groupWatch)
 			{
-				FieldType? baseType = _library.GetType(typeName);
-				if (baseType != null)
+				groupWatch.Path = PathBox.Text;
+
+				bool useBase = true;
+				if (AddressBox!.ToRawInt() == null)
 				{
-					gf = new()
-					{
-						name = "base",
-						offset = address,
-						type = baseType,
-					};
+					groupWatch.address = 0;
+					useBase = false;
+				}
+				else
+					groupWatch.address = (uint)AddressBox.ToLong()!.Value;
+
+				string typeName = TypeBox!.Text;
+				if (useBase && !string.IsNullOrEmpty(typeName))
+				{
+					FieldType? baseType = _library.GetType(typeName);
+					if (baseType != null)
+						groupWatch.Type = baseType;
+					else
+						return false;
 				}
 				else
 				{
-					return false;
+					groupWatch.Type = null;
 				}
 			}
-
-			foreach (NW_Watch w in Watches)
-				w.globalBase = gf;
 
 			return true;
 		}
