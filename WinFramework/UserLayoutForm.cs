@@ -209,7 +209,7 @@ namespace NDS_Watcher.Layout
 
 			if (container == null)
 				throw new InvalidDataException("Unknown watch type");
-
+			
 			return container;
 		}
 
@@ -237,7 +237,7 @@ namespace NDS_Watcher.Layout
 			for (int i = 0; i < count; i++)
 			{
 				IContainer container = LoadContainer(stream, this, new() { symbols = _parent.symbols, typeLibrary = _parent.typeLibrary });
-				AddChild(container);
+				AddChild(container, true);
 			}
 
 			UpdateWatches();
@@ -370,7 +370,12 @@ namespace NDS_Watcher.Layout
 		private void Container_MouseMove(object sender, MouseEventArgs e)
 		{
 			Control control = (Control)sender;
-			Point x = new(e.Location.X + control.Location.X, e.Location.Y + control.Location.Y);
+			Point x = e.Location;
+			while (control != this)
+			{
+				x = new(e.Location.X + control.Location.X, e.Location.Y + control.Location.Y);
+				control = control.Parent;
+			}
 			_mouseMoveAction?.Invoke(x);
 			_lastMouse = x;
 		}

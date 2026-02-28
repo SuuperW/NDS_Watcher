@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System.Collections.Generic;
+using System.IO;
 using System.Windows.Forms;
 
 namespace NDS_Watcher.Layout
@@ -19,7 +20,8 @@ namespace NDS_Watcher.Layout
 			control.ContextMenu = _rightClickMenu;
 		}
 
-		public void AddChild(IContainer container)
+		void IContainer.AddChild(IContainer container) => AddChild(container);
+		public void AddChild(IContainer container, bool recursive = false)
 		{
 			_topLevelWatchContainers.Add(container);
 
@@ -27,6 +29,17 @@ namespace NDS_Watcher.Layout
 			Controls.Add(control);
 
 			SetContainerPropertys(control);
+			if (!recursive) return;
+
+			void SetContainerPropertysRecursive(IContainer container)
+			{
+				foreach (IContainer child in container)
+				{
+					SetContainerPropertys(child.TopControl);
+					SetContainerPropertysRecursive(child);
+				}
+			}
+			SetContainerPropertysRecursive(container);
 		}
 
 		public void AddChild(IContainer container, IContainer toParent)
@@ -34,6 +47,8 @@ namespace NDS_Watcher.Layout
 			toParent.AddChild(container);
 			SetContainerPropertys(container.TopControl);
 		}
+
+		public IEnumerator<IContainer> GetEnumerator() => _topLevelWatchContainers.GetEnumerator();
 
 		public void UpdateWatches()
 		{

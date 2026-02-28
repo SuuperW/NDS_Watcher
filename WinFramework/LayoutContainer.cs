@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System.Collections.Generic;
+using System.IO;
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
@@ -17,11 +18,13 @@ namespace NDS_Watcher.Layout
 
 		IContainer Clone();
 
-		void UpdateWatches();
+		IEnumerator<IContainer> GetEnumerator();
 
 		void RemoveChild(IContainer child);
 
 		void Save(BinaryWriter stream);
+
+		void UpdateWatches();
 	}
 
 	internal interface IAddressableContainer : IContainer

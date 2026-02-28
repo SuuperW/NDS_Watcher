@@ -103,6 +103,8 @@ namespace NDS_Watcher.Layout
 		IWatch IWatch.Clone() => Clone();
 		IContainer IContainer.Clone() => Clone();
 
+		public IEnumerator<IContainer> GetEnumerator() => _children.GetEnumerator();
+
 		public static WatchGroupContainer Load(BinaryReader stream, IContainer parent, DepsForLoad deps)
 		{
 			int version = stream.ReadByte();

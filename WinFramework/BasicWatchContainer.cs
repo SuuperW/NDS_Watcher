@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Windows.Forms;
 
@@ -35,6 +36,9 @@ namespace NDS_Watcher.Layout
 				Height = Height,
 			};
 		}
+
+		private List<IContainer> _children = new();
+		public IEnumerator<IContainer> GetEnumerator() => _children.GetEnumerator();
 
 		public void UpdateWatches()
 		{
