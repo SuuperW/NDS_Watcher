@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Windows.Forms;
+
 using BizHawk.Client.Common;
+
 using NDS_Watcher.WinFramework;
 
 namespace NDS_Watcher.Layout
@@ -144,10 +146,8 @@ namespace NDS_Watcher.Layout
 		}
 		private void EditWatch_Click(object sender, EventArgs e)
 		{
-			if (_rightClickedContainer is BasicWatchContainer bc)
-				EditWatch(bc.watch);
-			else if (_rightClickedContainer is WatchGroupContainer gc)
-				EditWatch(gc);
+			if (_rightClickedContainer?.Watch != null)
+				EditWatch(_rightClickedContainer.Watch);
 		}
 
 		private void ResizeItem_Click(object sender, EventArgs e)
@@ -164,11 +164,7 @@ namespace NDS_Watcher.Layout
 
 		private void _rcAddressItem_Click(object sender, EventArgs e)
 		{
-			IWatch? watch = null;
-			if (_rightClickedContainer is BasicWatchContainer bc)
-				watch = bc.watch;
-			else if (_rightClickedContainer is WatchGroupContainer gc)
-				watch = gc;
+			IWatch? watch = _rightClickedContainer?.Watch;
 			if (watch != null)
 				Clipboard.SetText(watch.LastRead.error == null ? watch.LastRead.address.ToString("X8") : "null");
 		}
@@ -215,7 +211,8 @@ namespace NDS_Watcher.Layout
 
 		private void LoadLayout(string path)
 		{
-			using BinaryReader stream = new(File.OpenRead(path));
+			using FileStream fs = File.OpenRead(path);
+			using BinaryReader stream = new(fs);
 			LoadLayout(stream);
 			_parent.Settings.RecentUserLayouts.Add(path);
 			filename = path;
@@ -326,10 +323,10 @@ namespace NDS_Watcher.Layout
 			NW_WatchEditor editor = new(
 				_parent.typeLibrary,
 				_parent.symbols,
-				new WatchGroupContainer(parent, _parent.symbols));
+				new TypeOverrideWatch(parent.Watch, _parent.symbols));
 			if (editor.ShowDialog() == DialogResult.OK)
 			{
-				WatchGroupContainer newGroup = (WatchGroupContainer)editor.Watch;
+				WatchGroupContainer newGroup = new(parent, editor.Watch);
 				AddChild(newGroup, parent);
 				BeginDrag(newGroup);
 
@@ -347,10 +344,7 @@ namespace NDS_Watcher.Layout
 		private void Container_DoubleClick(object sender, EventArgs e)
 		{
 			IContainer container = (IContainer)sender;
-			if (container is BasicWatchContainer basicContainer)
-				EditWatch(basicContainer.watch);
-			else if (container is WatchGroupContainer groupContainer)
-				EditWatch(groupContainer);
+			EditWatch(container.Watch!);
 		}
 
 		private IContainer? _draggedContainer;

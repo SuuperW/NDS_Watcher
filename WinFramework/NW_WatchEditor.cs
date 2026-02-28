@@ -4,13 +4,9 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
-using BizHawk.Client.Common;
 using BizHawk.Client.EmuHawk;
-using BizHawk.Common.CollectionExtensions;
-using BizHawk.WinForms.Controls;
-using NDS_Watcher;
+
 using NDS_Watcher.Layout;
-using Emu = BizHawk.Emulation.Common;
 
 namespace NDS_Watcher
 {
@@ -170,14 +166,14 @@ namespace NDS_Watcher
 			{
 				PathBox.Text = basicWatch.Path;
 			}
-			else if (Watch is WatchGroupContainer groupWatch)
+			else if (Watch is TypeOverrideWatch overrideWatch)
 			{
-				PathBox.Text = groupWatch.Path;
-				if (groupWatch.Type != null)
+				PathBox.Text = overrideWatch.Path;
+				if (overrideWatch.Type != null)
 				{
-					uint CS1690_IsStupid = groupWatch.address;
+					uint CS1690_IsStupid = overrideWatch.address;
 					AddressBox!.Text = CS1690_IsStupid.ToString("X");
-					TypeBox!.Text = groupWatch.Type.Name;
+					TypeBox!.Text = overrideWatch.Type.Name;
 				}
 
 				TypeBox!.AutoCompleteMode = AutoCompleteMode.Suggest;
@@ -260,31 +256,31 @@ namespace NDS_Watcher
 			{
 				basicWatch.Path = PathBox.Text;
 			}
-			else if (Watch is WatchGroupContainer groupWatch)
+			else if (Watch is TypeOverrideWatch overrideWatch)
 			{
-				groupWatch.Path = PathBox.Text;
+				overrideWatch.Path = PathBox.Text;
 
 				bool useBase = true;
 				if (AddressBox!.ToRawInt() == null)
 				{
-					groupWatch.address = 0;
+					overrideWatch.address = 0;
 					useBase = false;
 				}
 				else
-					groupWatch.address = (uint)AddressBox.ToLong()!.Value;
+					overrideWatch.address = (uint)AddressBox.ToLong()!.Value;
 
 				string typeName = TypeBox!.Text;
 				if (useBase && !string.IsNullOrEmpty(typeName))
 				{
 					FieldType? baseType = _library.GetType(typeName);
 					if (baseType != null)
-						groupWatch.Type = baseType;
+						overrideWatch.Type = baseType;
 					else
 						return false;
 				}
 				else
 				{
-					groupWatch.Type = null;
+					overrideWatch.Type = null;
 				}
 			}
 

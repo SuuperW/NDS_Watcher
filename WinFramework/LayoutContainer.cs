@@ -8,12 +8,14 @@ namespace NDS_Watcher.Layout
 {
 	internal interface IContainer
 	{
-		Control TopControl { get; }
-
-		IContainer? Parent { get; }
-
 		IMemoryApi Memory { get; }
 		
+		IContainer? Parent { get; }
+
+		Control TopControl { get; }
+
+		IWatch? Watch { get; }
+
 		void AddChild(IContainer child);
 
 		IContainer Clone();

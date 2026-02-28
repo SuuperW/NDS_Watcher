@@ -1,4 +1,5 @@
 ﻿using System.IO;
+
 using BizHawk.Client.Common;
 
 namespace NDS_Watcher

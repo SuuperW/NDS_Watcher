@@ -19,18 +19,18 @@ namespace NDS_Watcher.Layout
 		private IMemoryApi _memory;
 		public IMemoryApi Memory => _memory;
 
-		public IWatch watch;
+		public IWatch Watch { get; }
 
 		public BasicWatchContainer(IWatch watch, IContainer parent) : base()
 		{
-			this.watch = watch;
+			Watch = watch;
 			_memory = parent.Memory;
 			_parent = parent;
 		}
 
 		public IContainer Clone()
 		{
-			return new BasicWatchContainer(watch.Clone(), _parent)
+			return new BasicWatchContainer(Watch.Clone(), _parent)
 			{
 				Width = Width,
 				Height = Height,
@@ -42,7 +42,7 @@ namespace NDS_Watcher.Layout
 
 		public void UpdateWatches()
 		{
-			Text = $"{watch.Notes}: {watch.Update(_memory).Read()}";
+			Text = $"{Watch.Notes}: {Watch.Update(_memory).Read()}";
 		}
 
 		public void Save(BinaryWriter stream)
@@ -50,7 +50,7 @@ namespace NDS_Watcher.Layout
 			stream.Write(CONTAINER_TYPE);
 			stream.Write((byte)1); // version
 
-			watch.Save(stream);
+			Watch.Save(stream);
 			stream.Write(Top);
 			stream.Write(Left);
 		}
@@ -60,7 +60,7 @@ namespace NDS_Watcher.Layout
 			int version = stream.ReadByte();
 			if (version != 1) throw new InvalidDataException("Incorrect version for basic watch container.");
 
-			IWatch watch = WatchLoader.Load(stream, parent as IWatch, deps.typeLibrary, deps.symbols);
+			IWatch watch = WatchLoader.Load(stream, parent.Watch, deps);
 			int top = stream.ReadInt32();
 			int left = stream.ReadInt32();
 			return new(watch, parent)

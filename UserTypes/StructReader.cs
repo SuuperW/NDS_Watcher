@@ -1,13 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Security.Principal;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using BizHawk.Client.Common;
+﻿using BizHawk.Client.Common;
 using BizHawk.Emulation.Common;
 
 namespace NDS_Watcher

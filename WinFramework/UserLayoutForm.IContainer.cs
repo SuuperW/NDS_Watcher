@@ -10,6 +10,8 @@ namespace NDS_Watcher.Layout
 
 		IContainer? IContainer.Parent => null;
 
+		IWatch? IContainer.Watch => null;
+
 		private void SetContainerPropertys(Control control)
 		{
 			control.MouseDown += Container_MouseDown;
