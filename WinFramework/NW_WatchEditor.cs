@@ -44,7 +44,7 @@ namespace NDS_Watcher
 			Watch = watch;
 
 			int rows = 2; // NW_Watch
-			if (watch is WatchGroupContainer) rows = 4;
+			if (watch is TypeOverrideWatch) rows = 4;
 
 			ClientSize = new(320, 30 + rows * 30);
 			TableLayoutPanel tlpMain = new()
@@ -82,12 +82,12 @@ namespace NDS_Watcher
 			tlpMain.Controls.Add(NotesBox, row: row, column: 1);
 			row++;
 
-			if (watch is WatchGroupContainer)
+			if (watch is TypeOverrideWatch)
 			{
 				Label label3 = new()  { Anchor = AnchorStyles.Left, Text = "Address:", AutoSize = true };
 				AddressBox = new() {
 					MaxLength = 8,
-					Nullable = true,
+					Nullable = false,
 					Size = new(220, 20),
 					Anchor = AnchorStyles.Left | AnchorStyles.Right
 				};
@@ -259,18 +259,10 @@ namespace NDS_Watcher
 			else if (Watch is TypeOverrideWatch overrideWatch)
 			{
 				overrideWatch.Path = PathBox.Text;
-
-				bool useBase = true;
-				if (AddressBox!.ToRawInt() == null)
-				{
-					overrideWatch.address = 0;
-					useBase = false;
-				}
-				else
-					overrideWatch.address = (uint)AddressBox.ToLong()!.Value;
+				overrideWatch.address = (uint)AddressBox.ToLong()!.Value;
 
 				string typeName = TypeBox!.Text;
-				if (useBase && !string.IsNullOrEmpty(typeName))
+				if (!string.IsNullOrEmpty(typeName))
 				{
 					FieldType? baseType = _library.GetType(typeName);
 					if (baseType != null)

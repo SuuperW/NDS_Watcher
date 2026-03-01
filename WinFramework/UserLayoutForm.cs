@@ -307,7 +307,7 @@ namespace NDS_Watcher.Layout
 			NW_WatchEditor editor = new(
 				_parent.typeLibrary,
 				_parent.symbols,
-				new NW_Watch("", _parent.symbols, cparent as IWatch));
+				new NW_Watch("", _parent.symbols, cparent.Watch));
 			if (editor.ShowDialog() == DialogResult.OK)
 			{
 				BasicWatchContainer label = MakeLabel((NW_Watch)editor.Watch, cparent);

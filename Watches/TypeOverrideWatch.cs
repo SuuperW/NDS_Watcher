@@ -98,16 +98,18 @@ namespace NDS_Watcher
 
 		public ReadInfo Update(IMemoryApi memoryApi)
 		{
-			if (_type != null)
-				LastRead = StructReader.Get(_path, memoryApi, address, _type);
-			else if (_parentWatch != null)
+			if (_parentWatch != null)
 			{
 				ReadInfo info = _parentWatch.LastRead;
 				if (info.error != null)
 					LastRead = info;
+				else if (_type != null)
+					LastRead = StructReader.Get(_path, memoryApi, info.address + address, _type);
 				else
 					LastRead = StructReader.Get(_path, memoryApi, info.address, info.type);
 			}
+			else if (_type != null)
+				LastRead = StructReader.Get(_path, memoryApi, address, _type);
 			else
 				LastRead = StructReader.Get(_path, memoryApi, _symbols);
 
