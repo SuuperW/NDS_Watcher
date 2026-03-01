@@ -2,6 +2,8 @@
 using System.IO;
 using System.Windows.Forms;
 
+using BizHawk.Client.Common;
+
 namespace NDS_Watcher.Layout
 {
 	internal partial class UserLayoutForm
@@ -52,11 +54,11 @@ namespace NDS_Watcher.Layout
 
 		public IEnumerator<IContainer> GetEnumerator() => _topLevelWatchContainers.GetEnumerator();
 
-		public void UpdateWatches()
+		public void UpdateWatches(IMemoryApi memory)
 		{
 			for (int i = 0; i < _topLevelWatchContainers.Count; i++)
 			{
-				_topLevelWatchContainers[i].UpdateWatches();
+				_topLevelWatchContainers[i].UpdateWatches(memory);
 			}
 
 		}

@@ -16,15 +16,11 @@ namespace NDS_Watcher.Layout
 		private IContainer _parent;
 		IContainer? IContainer.Parent => _parent;
 
-		private IMemoryApi _memory;
-		public IMemoryApi Memory => _memory;
-
 		public IWatch Watch { get; }
 
 		public BasicWatchContainer(IWatch watch, IContainer parent) : base()
 		{
 			Watch = watch;
-			_memory = parent.Memory;
 			_parent = parent;
 		}
 
@@ -40,9 +36,9 @@ namespace NDS_Watcher.Layout
 		private List<IContainer> _children = new();
 		public IEnumerator<IContainer> GetEnumerator() => _children.GetEnumerator();
 
-		public void UpdateWatches()
+		public void UpdateWatches(IMemoryApi memory)
 		{
-			Text = $"{Watch.Notes}: {Watch.Update(_memory).Read()}";
+			Text = $"{Watch.Notes}: {Watch.Update(memory).Read()}";
 		}
 
 		public void Save(BinaryWriter stream)

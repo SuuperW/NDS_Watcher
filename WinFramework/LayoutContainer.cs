@@ -7,9 +7,7 @@ using BizHawk.Client.Common;
 namespace NDS_Watcher.Layout
 {
 	internal interface IContainer
-	{
-		IMemoryApi Memory { get; }
-		
+	{	
 		IContainer? Parent { get; }
 
 		Control TopControl { get; }
@@ -26,7 +24,7 @@ namespace NDS_Watcher.Layout
 
 		void Save(BinaryWriter stream);
 
-		void UpdateWatches();
+		void UpdateWatches(IMemoryApi memory);
 	}
 
 	internal interface IAddressableContainer : IContainer

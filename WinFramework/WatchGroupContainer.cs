@@ -18,15 +18,11 @@ namespace NDS_Watcher.Layout
 		private IContainer _parent;
 		IContainer? IContainer.Parent => _parent;
 
-		private IMemoryApi _memory;
-		IMemoryApi IContainer.Memory => _memory;
-
 		public IWatch Watch { get; private set; }
 
 		public WatchGroupContainer(IContainer parent, IWatch watch)
 		{
 			_parent = parent;
-			_memory = parent.Memory;
 			Watch = watch;
 
 			Width = 200;
@@ -128,12 +124,12 @@ namespace NDS_Watcher.Layout
 				child.Save(stream);
 		}
 
-		public void UpdateWatches()
+		public void UpdateWatches(IMemoryApi memory)
 		{
-			Watch.Update(_memory);
+			Watch.Update(memory);
 			if (Text != Watch.Notes) Text = Watch.Notes;
 			foreach (IContainer c in _children)
-				c.UpdateWatches();
+				c.UpdateWatches(memory);
 		}
 	}
 }

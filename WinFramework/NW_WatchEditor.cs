@@ -259,7 +259,7 @@ namespace NDS_Watcher
 			else if (Watch is TypeOverrideWatch overrideWatch)
 			{
 				overrideWatch.Path = PathBox.Text;
-				overrideWatch.address = (uint)AddressBox.ToLong()!.Value;
+				overrideWatch.address = (uint)AddressBox!.ToLong()!.Value;
 
 				string typeName = TypeBox!.Text;
 				if (!string.IsNullOrEmpty(typeName))

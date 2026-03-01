@@ -24,8 +24,6 @@ namespace NDS_Watcher.Layout
 
 		private string? filename;
 
-		public IMemoryApi Memory => _parent.memoryApi;
-
 		public UserLayoutForm(NDS_WatcherForm parent)
 		{
 			_parent = parent;
@@ -237,7 +235,7 @@ namespace NDS_Watcher.Layout
 				AddChild(container, true);
 			}
 
-			UpdateWatches();
+			UpdateWatches(_parent.memoryApi);
 		}
 
 		private void Save(string path)
@@ -313,7 +311,7 @@ namespace NDS_Watcher.Layout
 				BasicWatchContainer label = MakeLabel((NW_Watch)editor.Watch, cparent);
 				BeginDrag(label);
 
-				UpdateWatches();
+				UpdateWatches(_parent.memoryApi);
 			}
 		}
 
@@ -330,7 +328,7 @@ namespace NDS_Watcher.Layout
 				AddChild(newGroup, parent);
 				BeginDrag(newGroup);
 
-				UpdateWatches();
+				UpdateWatches(_parent.memoryApi);
 			}
 		}
 
@@ -338,7 +336,7 @@ namespace NDS_Watcher.Layout
 		{
 			NW_WatchEditor editor = new(_parent.typeLibrary, _parent.symbols, watch);
 			if (editor.ShowDialog() == DialogResult.OK)
-				UpdateWatches();
+				UpdateWatches(_parent.memoryApi);
 		}
 
 		private void Container_DoubleClick(object sender, EventArgs e)
