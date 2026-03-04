@@ -26,9 +26,4 @@ namespace NDS_Watcher.Layout
 
 		void UpdateWatches(IMemoryApi memory);
 	}
-
-	internal interface IAddressableContainer : IContainer
-	{
-		int GetAddress();
-	}
 }

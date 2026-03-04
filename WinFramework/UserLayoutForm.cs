@@ -126,9 +126,9 @@ namespace NDS_Watcher.Layout
 
 		private void _rightClickMenu_Popup(object sender, EventArgs e)
 		{
-			if (_rightClickedContainer is IAddressableContainer ac)
+			if (_rightClickedContainer?.Watch is IWatch watch)
 			{
-				_rcAddressItem.Text = $"Copy &Address: {ac.GetAddress():X8}";
+				_rcAddressItem.Text = $"Copy &Address: {watch.LastRead.address:X8}";
 				_rcAddressItem.Visible = true;
 			}
 			else
@@ -348,6 +348,11 @@ namespace NDS_Watcher.Layout
 		private IContainer? _draggedContainer;
 		private Point _lastMouse;
 		private Action<Point>? _mouseMoveAction;
+		/// <summary>
+		/// Mouse position isn't tracked while mousing over the context menu.
+		/// So skip the first move after closing, to avoid weird jumps.
+		/// </summary>
+		private bool _firstMove;
 
 		private void Container_MouseUp(object sender, MouseEventArgs e) => EndMosueMoveAction();
 		private void Container_MouseDown(object sender, MouseEventArgs e)
@@ -365,7 +370,7 @@ namespace NDS_Watcher.Layout
 			Point x = e.Location;
 			while (control != this)
 			{
-				x = new(e.Location.X + control.Location.X, e.Location.Y + control.Location.Y);
+				x = new(x.X + control.Location.X, x.Y + control.Location.Y);
 				control = control.Parent;
 			}
 			_mouseMoveAction?.Invoke(x);
@@ -375,6 +380,11 @@ namespace NDS_Watcher.Layout
 		private void DoDrag(Point newPosition)
 		{
 			if (_draggedContainer == null) return;
+			if (_firstMove)
+			{
+				_firstMove = false;
+				return;
+			}
 
 			Point delta = new(newPosition.X - _lastMouse.X, newPosition.Y - _lastMouse.Y);
 			Control draggedControl = _draggedContainer.TopControl;
@@ -391,6 +401,8 @@ namespace NDS_Watcher.Layout
 		{
 			_draggedContainer = container;
 			_mouseMoveAction = DoDrag;
+			_firstMove = true;
+			
 			Cursor = Cursors.SizeAll;
 		}
 		private void EndMosueMoveAction()
@@ -418,11 +430,19 @@ namespace NDS_Watcher.Layout
 			Cursor.Position = control.PointToScreen(new(control.Width, control.Height));
 			_draggedContainer = container;
 			_mouseMoveAction = DoResize;
+			_firstMove = true;
+
 			Cursor = Cursors.SizeAll;
 		}
 		private void DoResize(Point newPosition)
 		{
 			if (_draggedContainer == null) return;
+			if (_firstMove)
+			{
+				_firstMove = false;
+				return;
+			}
+
 			Control draggedControl = _draggedContainer.TopControl;
 			if (draggedControl.Left < newPosition.X)
 				draggedControl.Width = newPosition.X - draggedControl.Left;

@@ -49,7 +49,8 @@ namespace NDS_Watcher.Layout
 		public void AddChild(IContainer container, IContainer toParent)
 		{
 			toParent.AddChild(container);
-			SetContainerPropertys(container.TopControl);
+			if (toParent != this)
+				SetContainerPropertys(container.TopControl);
 		}
 
 		public IEnumerator<IContainer> GetEnumerator() => _topLevelWatchContainers.GetEnumerator();

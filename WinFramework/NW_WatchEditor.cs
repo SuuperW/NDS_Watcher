@@ -235,29 +235,28 @@ namespace NDS_Watcher
 				default:
 					break;
 			}
-			bool good = DoEdit();
+			string? error = DoEdit();
 
-			if (good)
+			if (error == null)
 			{
 				DialogResult = DialogResult.OK;
 				Close();
 			}
 			else
 			{
-				MessageBox.Show("Invalid type.");
+				MessageBox.Show(error);
 			}
 		}
 
-		private bool DoEdit()
+		private string? DoEdit()
 		{
-			Watch.Notes = NotesBox.Text;
-
 			if (Watch is NW_Watch basicWatch)
 			{
 				basicWatch.Path = PathBox.Text;
 			}
 			else if (Watch is TypeOverrideWatch overrideWatch)
 			{
+				TypeOverrideWatch backup = (overrideWatch.Clone() as TypeOverrideWatch)!;
 				overrideWatch.Path = PathBox.Text;
 				overrideWatch.address = (uint)AddressBox!.ToLong()!.Value;
 
@@ -268,15 +267,25 @@ namespace NDS_Watcher
 					if (baseType != null)
 						overrideWatch.Type = baseType;
 					else
-						return false;
+						return "Invalid type.";
 				}
 				else
 				{
 					overrideWatch.Type = null;
 				}
+
+				if (overrideWatch.ExpectedType == Primitive_Void.Instance)
+				{
+					overrideWatch.Path = backup.Path;
+					overrideWatch.address = backup.address;
+					overrideWatch.Type = backup.Type;
+					return "Group cannot have void type.";
+				}
 			}
 
-			return true;
+			Watch.Notes = NotesBox.Text;
+
+			return null;
 		}
 	}
 }
