@@ -72,10 +72,16 @@ namespace NDS_Watcher.Layout
 			HideCaret(Handle);
 		}
 
+		protected override void OnGotFocus(EventArgs e)
+		{
+			base.OnGotFocus(e);
+			HideCaret(Handle);
+		}
 		protected override void OnLostFocus(EventArgs e)
 		{
 			base.OnLostFocus(e);
 			DeselectAll();
+			HideCaret(Handle);
 		}
 
 		protected override void OnMouseDown(MouseEventArgs e)

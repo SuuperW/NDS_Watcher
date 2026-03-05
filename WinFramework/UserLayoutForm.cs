@@ -128,6 +128,8 @@ namespace NDS_Watcher.Layout
 			AddChild(container);
 			BeginDrag(container);
 			UpdateWatches(_parent.memoryApi);
+			container.TopControl.Location = new(20, 20);
+			container.TopControl.BringToFront();
 		}
 
 		private string GetWatchAddress(IWatch watch)
@@ -228,7 +230,7 @@ namespace NDS_Watcher.Layout
 			draggedControl.Top += delta.Y;
 			draggedControl.Left += delta.X;
 
-			if (draggedControl.Top < 0) draggedControl.Top = 0;
+			if (draggedControl.Top < _mainToolStrip.Bottom) draggedControl.Top = _mainToolStrip.Bottom;
 			if (draggedControl.Left < 0) draggedControl.Left = 0;
 			Size clientSize = _draggedContainer.Parent!.TopControl.ClientSize;
 			if (draggedControl.Bottom > clientSize.Height) draggedControl.Top = clientSize.Height - draggedControl.Height;

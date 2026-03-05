@@ -195,5 +195,46 @@ namespace NDS_Watcher.Layout
 			base.OnMouseUp(e);
 			EndMosueMoveAction();
 		}
+
+		protected override void OnMouseLeave(EventArgs e)
+		{
+			base.OnMouseLeave(e);
+			_firstMove = true; // don't move when we re-enter somewhere else
+		}
+
+		protected override void OnKeyDown(KeyEventArgs e)
+		{
+			base.OnKeyDown(e);
+			if (_draggedContainer == null) return;
+
+			if (_mouseMoveAction == DoDrag)
+			{
+				if (e.KeyCode == Keys.Left)
+					_draggedContainer.TopControl.Left--;
+				else if (e.KeyCode == Keys.Right)
+					_draggedContainer.TopControl.Left++;
+				else if (e.KeyCode == Keys.Up)
+					_draggedContainer.TopControl.Top--;
+				else if (e.KeyCode == Keys.Down)
+					_draggedContainer.TopControl.Top++;
+			}
+			else if (_mouseMoveAction == DoResize)
+			{
+				if (e.KeyCode == Keys.Left)
+					_draggedContainer.TopControl.Width--;
+				else if (e.KeyCode == Keys.Right)
+					_draggedContainer.TopControl.Width++;
+				else if (e.KeyCode == Keys.Up)
+					_draggedContainer.TopControl.Height--;
+				else if (e.KeyCode == Keys.Down)
+					_draggedContainer.TopControl.Height++;
+			}
+		}
+
+		protected override void OnPreviewKeyDown(PreviewKeyDownEventArgs e)
+		{
+			base.OnPreviewKeyDown(e);
+			e.IsInputKey = true; // prevent stupid text selection
+		}
 	}
 }
