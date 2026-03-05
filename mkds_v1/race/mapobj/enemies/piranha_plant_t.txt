@@ -1,4 +1,4 @@
-pakkun_t 0x200
+piranha_plant_t 0x200
 fields 22
 mobj_inst_t mobj
 u16 polygonId
@@ -6,7 +6,7 @@ s32 nsbcaFrame
 s32 fieldA8
 s32 fieldAC
 s32 fieldB0
-PakkunState state
+Piranha_plantState state
 pw_pathwalker_t[7] pathwalkers
 s32 counter
 u16 curPath

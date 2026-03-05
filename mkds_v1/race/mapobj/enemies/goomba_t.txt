@@ -1,4 +1,4 @@
-kuribo_t 0x108
+goomba_t 0x108
 fields 14
 mobj_inst_t mobj
 fx32 fieldA0

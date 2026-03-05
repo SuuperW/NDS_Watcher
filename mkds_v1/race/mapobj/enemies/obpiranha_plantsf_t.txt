@@ -1,4 +1,4 @@
-obpakkunsf_t 0xbc
+obpiranha_plantsf_t 0xbc
 fields 2
 rotdiemobj_t rotDieMObj
 u16 counter

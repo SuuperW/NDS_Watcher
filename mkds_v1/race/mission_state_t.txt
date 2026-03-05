@@ -1,0 +1,14 @@
+mission_state_t 0x68
+fields 12
+s32 unk00
+s16 missionProgress
+s16 unk06
+s16 coinsBeingCollected
+s16 cooldown
+s16 unk0c
+s16 unk0e
+s16 unk10
+s16 unk12
+u8[52] unk14
+boss_t*[3] bossParts
+u8[20] unk54

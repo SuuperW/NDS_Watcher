@@ -1,12 +1,12 @@
-dossun_t 0x10c
+thwomp_t 0x10c
 fields 20
 mobj_inst_t mobj
-DossunState state
+ThwompState state
 s32 stateCounter
 fx32 someSpeed
 fx32 floorY
 bool32 isSmashing
-DossunStarHitAnimState starHitAnimState
+ThwompStarHitAnimState starHitAnimState
 s16 rotYDelta
 s16 rotY
 u32 lastStarHitFrame

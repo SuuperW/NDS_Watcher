@@ -1,4 +1,4 @@
-sanbo_part_t 0x48
+pokey_part_t 0x48
 fields 7
 VecFx32 dieingPosition
 VecFx32 dieingVelocity

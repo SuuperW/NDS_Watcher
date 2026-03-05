@@ -14,7 +14,7 @@ u16 field7A
 light_t light
 light_t* lightPtr
 Orientation4D mtx
-u8[12] gapC4
+VecFx32 VectorC4
 VecFx32* fieldD0
 u32 visibilityFlags
 s16 alpha

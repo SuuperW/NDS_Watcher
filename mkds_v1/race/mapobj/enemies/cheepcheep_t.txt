@@ -1,4 +1,4 @@
-pukupuku_t 0x10c
+cheepcheep_t 0x10c
 fields 8
 rotdiemobj_t rdmobj
 VecFx32 fieldB8

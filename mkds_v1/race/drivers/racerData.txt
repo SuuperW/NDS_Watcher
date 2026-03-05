@@ -135,8 +135,8 @@ DriverCollisionType floorDriverColType
 u32 floorColType
 s32 floorColVariant
 s16 pitchMomentum
-u32 yRotSpeedTarget
-u32 yRotSpeed
+s32 yRotSpeedTarget
+s32 yRotSpeed
 fx32 field3F4
 fx32 airSpeed
 u16 field3FC
@@ -150,11 +150,11 @@ fx32 field414
 fx32 field418
 VecFx32 growBackScale
 VecFx32 thunderScale
-fx32 dossunYScale
+fx32 thwompYScale
 mobj_inst_t*[2] mobjHitList
 u16[2] mobjHitSfxTimeout
 bool32[2] mobjHitEmittedSfx
-mobj_inst_t* smashDossun
+mobj_inst_t* smashThwomp
 driver_field450_t field450
 fx32 field4BC
 u32 colFlagsMap2DShadow

@@ -1,4 +1,4 @@
-bound_t 0x140
+podoboo_t 0x140
 fields 12
 mobj_inst_t mobj
 u16 nsbtpFrame
@@ -10,5 +10,5 @@ u32 width
 sinthing_t scaleXZSinThing
 sinthing_t scaleYSinThing
 pw_pathwalker_t pathwalker
-BoundState state
+PodobooState state
 u32[8] driverHitTimeouts

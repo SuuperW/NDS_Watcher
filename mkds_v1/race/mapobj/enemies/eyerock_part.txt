@@ -1,0 +1,4 @@
+eyerock_part 0x340
+fields 2
+boss_t base
+u8[52] unk30c

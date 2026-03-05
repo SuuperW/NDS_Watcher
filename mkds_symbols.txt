@@ -43,5 +43,6 @@
 027e00c8 itemStatus it_driver_item_status_t*
 021759ac SceneState scene_state_t*
 0217a9fc raceResults race_results_t*
+021a9b70 missionState mission_state_t*
 
 0217b590 someObjectCount s16

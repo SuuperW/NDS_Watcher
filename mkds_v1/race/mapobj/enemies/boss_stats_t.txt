@@ -1,0 +1,13 @@
+boss_stats_t 0x244
+fields 11
+u8[16] unk000
+fx32 groundVelocityMultiplier
+fx32 airVelocityMultiplier
+u8[216] unk018
+s32 chargeDelay
+s32 unk0f4
+s32 unk0f8
+fx32 chargingSpeed
+fx32 chargingAcceleration
+s32 chargeDuration
+u8[316] unk108

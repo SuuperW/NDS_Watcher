@@ -1,4 +1,4 @@
-enum ChoropuState 0x4
+enum MoleState 0x4
 values 8
 CHORO_STATE_0 0
 CHORO_STATE_1 1

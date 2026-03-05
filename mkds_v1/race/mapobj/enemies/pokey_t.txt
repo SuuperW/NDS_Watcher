@@ -1,12 +1,12 @@
-sanbo_t 0x200
+pokey_t 0x200
 fields 10
 mobj_inst_t mobj
 s32 pwWaitCounter
 s32 hitTimeout
 s32 resurrectionWaitCounter
 s32 sfxTimeout
-sanbo_part_t[4] bodyParts
+pokey_part_t[4] bodyParts
 u16 bodyPartCount
 fx32 pwSpeed
 pw_pathwalker_t pathwalker
-SanboState state
+PokeyState state

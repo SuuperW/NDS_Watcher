@@ -1,4 +1,4 @@
-choropu_t 0xf0
+mole_t 0xf0
 fields 9
 mobj_inst_t mobj
 u32 setting1
