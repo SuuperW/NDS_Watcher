@@ -20,6 +20,7 @@ namespace NDS_Watcher.Layout
 			graphics = CreateGraphics();
 			Text = "label";
 			HideSelection = true;
+			TextAlign = HorizontalAlignment.Center; // Default alignment crops a couple pixels on the left
 			ContextMenu = new(); // sad that null doesn't work
 
 			base.AutoSize = false;
