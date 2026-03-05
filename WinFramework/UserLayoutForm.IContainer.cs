@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Windows.Forms;
 
@@ -24,16 +25,21 @@ namespace NDS_Watcher.Layout
 			control.ContextMenu = _rightClickMenu;
 		}
 
-		void IContainer.AddChild(IContainer container) => AddChild(container);
-		public void AddChild(IContainer container, bool recursive = false)
+		public void AddChild(IContainer container)
 		{
-			_topLevelWatchContainers.Add(container);
-
 			Control control = container.TopControl;
-			Controls.Add(control);
+			if (container.Parent == this)
+			{
+				if (_topLevelWatchContainers.Contains(container)) throw new Exception("Don't re-add containers!");
+				_topLevelWatchContainers.Add(container);
+				Controls.Add(control);
+			}
+			else if (container.Parent == null)
+				throw new Exception("Attempted to add a container with no parent.");
+			else
+				container.Parent.AddChild(container);
 
 			SetContainerPropertys(control);
-			if (!recursive) return;
 
 			void SetContainerPropertysRecursive(IContainer container)
 			{
@@ -44,13 +50,6 @@ namespace NDS_Watcher.Layout
 				}
 			}
 			SetContainerPropertysRecursive(container);
-		}
-
-		public void AddChild(IContainer container, IContainer toParent)
-		{
-			toParent.AddChild(container);
-			if (toParent != this)
-				SetContainerPropertys(container.TopControl);
 		}
 
 		public IEnumerator<IContainer> GetEnumerator() => _topLevelWatchContainers.GetEnumerator();
