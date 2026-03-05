@@ -37,13 +37,21 @@ namespace NDS_Watcher.Layout
 
 		public WatchGroupContainer Clone()
 		{
+			// Should update the parents of all children!
 			WatchGroupContainer newContainer = new(_parent, Watch.Clone());
 			newContainer.Width = Width;
 			newContainer.Height = Height;
+			newContainer.Top = Top;
+			newContainer.Left = Left;
 			newContainer.Text = Text;
 
 			foreach (IContainer child in _children)
-				newContainer.AddChild(child.Clone());
+			{
+				IContainer cloned = child.Clone();
+				newContainer.AddChild(cloned);
+				if (cloned.Watch != null)
+					cloned.Watch.Parent = newContainer.Watch;
+			}
 
 			return newContainer;
 		}

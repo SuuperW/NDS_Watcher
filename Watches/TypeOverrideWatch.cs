@@ -11,57 +11,42 @@ namespace NDS_Watcher
 	{
 		public static int WATCH_TYPE = 2;
 
-		private FieldType _expectedType = Primitive_Void.Instance;
-		public FieldType ExpectedType => _expectedType;
-
 		public ReadInfo LastRead { get; private set; } = new("unread");
 
 		public string Notes { get ; set; } = "";
 
-		private IWatch? _parentWatch;
-		IWatch? IWatch.Parent => _parentWatch;
+		public IWatch? Parent { get; set; }
 
-		private string _path = "";
-		public string Path
-		{
-			get => _path;
-			set
-			{
-				_path = value;
-				UpdateExpectedType();
-			}
-		}
+		public string Path { get; set; } = "";
 
-		private FieldType? _type;
-		public FieldType? Type
-		{
-			get => _type;
-			set
-			{
-				_type = value;
-				UpdateExpectedType();
-			}
-		}
+		public FieldType? Type { get; set; }
 
 		public uint address;
 		private SymbolSet _symbols;
 
 		public TypeOverrideWatch(IWatch? parent, SymbolSet symbols)
 		{
-			_parentWatch = parent;
+			Parent = parent;
 			_symbols = symbols;
 		}
 
 		public IWatch Clone()
 		{
-			TypeOverrideWatch watch = new(_parentWatch, _symbols);
-			watch._type = _type;
+			TypeOverrideWatch watch = new(Parent, _symbols);
+			watch.Type = Type;
 			watch.address = address;
 			watch.Notes = Notes;
-			watch._path = _path;
-			watch.UpdateExpectedType();
+			watch.Path = Path;
 
 			return watch;
+		}
+
+		public FieldType GetExpectedType()
+		{
+			if (Type == null)
+				return _symbols.GetExpectedType(Path, Parent?.GetExpectedType());
+			else
+				return _symbols.GetExpectedType(Path, Type);
 		}
 
 		public static TypeOverrideWatch Load(BinaryReader stream, IWatch? parent, DepsForLoad deps)
@@ -77,10 +62,9 @@ namespace NDS_Watcher
 			TypeOverrideWatch watch = new(parent, deps.symbols);
 			watch.Notes = notes;
 			watch.address = address;
-			watch._path = path;
+			watch.Path = path;
 			if (typeName.Length != 0)
-				watch._type = deps.typeLibrary.GetType(typeName) ?? throw new InvalidDataException();
-			watch.UpdateExpectedType();
+				watch.Type = deps.typeLibrary.GetType(typeName) ?? throw new InvalidDataException();
 
 			return watch;
 		}
@@ -92,36 +76,28 @@ namespace NDS_Watcher
 
 			stream.Write(Notes);
 			stream.Write(address);
-			stream.Write(_type?.Name ?? "");
-			stream.Write(_path);
+			stream.Write(Type?.Name ?? "");
+			stream.Write(Path);
 		}
 
 		public ReadInfo Update(IMemoryApi memoryApi)
 		{
-			if (_parentWatch != null)
+			if (Parent != null)
 			{
-				ReadInfo info = _parentWatch.LastRead;
+				ReadInfo info = Parent.LastRead;
 				if (info.error != null)
 					LastRead = info;
-				else if (_type != null)
-					LastRead = StructReader.Get(_path, memoryApi, info.address + address, _type);
+				else if (Type != null)
+					LastRead = StructReader.Get(Path, memoryApi, info.address + address, Type);
 				else
-					LastRead = StructReader.Get(_path, memoryApi, info.address, info.type);
+					LastRead = StructReader.Get(Path, memoryApi, info.address, info.type);
 			}
-			else if (_type != null)
-				LastRead = StructReader.Get(_path, memoryApi, address, _type);
+			else if (Type != null)
+				LastRead = StructReader.Get(Path, memoryApi, address, Type);
 			else
-				LastRead = StructReader.Get(_path, memoryApi, _symbols);
+				LastRead = StructReader.Get(Path, memoryApi, _symbols);
 
 			return LastRead;
-		}
-
-		private void UpdateExpectedType()
-		{
-			if (_type == null)
-				_expectedType = _symbols.GetExpectedType(_path, _parentWatch?.ExpectedType);
-			else
-				_expectedType = _symbols.GetExpectedType(_path, _type);
 		}
 	}
 }

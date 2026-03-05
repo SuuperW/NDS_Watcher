@@ -67,7 +67,7 @@ namespace NDS_Watcher
 				Size = new(220, 20),
 				Anchor = AnchorStyles.Left | AnchorStyles.Right
 			};
-			PathBox.SetType(watch.Parent?.ExpectedType);
+			PathBox.SetType(watch.Parent?.GetExpectedType());
 			tlpMain.Controls.Add(label1, row: row, column: 0);
 			tlpMain.Controls.Add(PathBox, row: row, column: 1);
 			row++;
@@ -274,7 +274,7 @@ namespace NDS_Watcher
 					overrideWatch.Type = null;
 				}
 
-				if (overrideWatch.ExpectedType == Primitive_Void.Instance)
+				if (overrideWatch.GetExpectedType() == Primitive_Void.Instance)
 				{
 					overrideWatch.Path = backup.Path;
 					overrideWatch.address = backup.address;

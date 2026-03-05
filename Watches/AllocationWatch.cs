@@ -12,9 +12,7 @@ namespace NDS_Watcher
 
 		public int AllocationHeader => memoryBlockAddress - 16;
 
-		public FieldType ExpectedType => Primitive_Void.Instance; // eh
-
-		public IWatch? Parent => null;
+		public IWatch? Parent { get => null; set { } }
 
 		public string Notes { get; set; } = "";
 
@@ -50,6 +48,8 @@ namespace NDS_Watcher
 		}
 
 		public int GetAddress(IMemoryApi memoryApi) => memoryBlockAddress;
+
+		public FieldType GetExpectedType() => Primitive_Void.Instance; // eh
 
 		public void Save(BinaryWriter stream)
 		{

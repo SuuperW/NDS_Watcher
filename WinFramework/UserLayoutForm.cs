@@ -76,9 +76,13 @@ namespace NDS_Watcher.Layout
 			_rightClickMenu.MenuItems.Add(moveWatchItem);
 			moveWatchItem.Click += MoveWatch_Click;
 
-			MenuItem resizeItem = new("&Re&size");
+			MenuItem resizeItem = new("Re&size");
 			_rightClickMenu.MenuItems.Add(resizeItem);
 			resizeItem.Click += ResizeItem_Click;
+			
+			MenuItem duplicateGroupItem = new("Duplicate...");
+			_rightClickMenu.MenuItems.Add(duplicateGroupItem);
+			duplicateGroupItem.Click += DuplicateGroup_Click;
 
 			_formRightClickMenu = new();
 			MenuItem newBasicWatchItem_rc = new("&New Watch...");
@@ -190,6 +194,17 @@ namespace NDS_Watcher.Layout
 				return;
 
 			LoadLayout(ofd.FileName);
+		}
+
+		private void DuplicateGroup_Click(object sender, EventArgs e)
+		{
+			if (_rightClickedContainer is WatchGroupContainer gc)
+			{
+				WatchGroupContainer newContainer = gc.Clone();
+				AddChild(newContainer, true);
+				UpdateWatches(_parent.memoryApi);
+				BeginDrag(newContainer);
+			}
 		}
 
 		public static IContainer LoadContainer(BinaryReader stream, IContainer parent, DepsForLoad deps)

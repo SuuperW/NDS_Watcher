@@ -30,6 +30,8 @@ namespace NDS_Watcher.Layout
 			{
 				Width = Width,
 				Height = Height,
+				Top = Top,
+				Left = Left,
 			};
 		}
 

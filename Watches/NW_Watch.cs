@@ -8,23 +8,11 @@ namespace NDS_Watcher
 	{
 		public static int WATCH_TYPE = 1;
 
-		private FieldType _expectedType = Primitive_Void.Instance;
-		public FieldType ExpectedType => _expectedType;
-
-		private string _path = "";
-		public string Path
-		{
-			get => _path;
-			set
-			{
-				_path = value;
-				_expectedType = _symbols.GetExpectedType(_path, Parent?.ExpectedType);
-			}
-		}
+		public string Path { get; set; } = "";
 
 		public string Notes { get; set; } = "";
 
-		public IWatch? Parent { get; }
+		public IWatch? Parent { get; set; }
 
 		private SymbolSet _symbols;
 
@@ -38,16 +26,18 @@ namespace NDS_Watcher
 			Path = path;
 		}
 
+		public FieldType GetExpectedType() => _symbols.GetExpectedType(Path, Parent?.GetExpectedType());
+
 		public ReadInfo Update(IMemoryApi memoryApi)
 		{
 			if (Parent == null)
-				return StructReader.Get(_path, memoryApi, _symbols);
+				return StructReader.Get(Path, memoryApi, _symbols);
 
 			ReadInfo parentRead = Parent.LastRead;
 			if (parentRead.error != null)
 				return parentRead;
 			
-			LastRead = StructReader.Get(_path, memoryApi, parentRead.address, parentRead.type);
+			LastRead = StructReader.Get(Path, memoryApi, parentRead.address, parentRead.type);
 			return LastRead;
 		}
 
@@ -57,7 +47,7 @@ namespace NDS_Watcher
 			// version
 			stream.Write((byte)2);
 
-			stream.Write(_path);
+			stream.Write(Path);
 			stream.Write(Notes);
 		}
 
@@ -78,7 +68,7 @@ namespace NDS_Watcher
 
 		public IWatch Clone()
 		{
-			return new NW_Watch(_path, _symbols, Parent)
+			return new NW_Watch(Path, _symbols, Parent)
 			{
 				Notes = Notes,
 				LastRead = LastRead,

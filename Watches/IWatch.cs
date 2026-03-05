@@ -6,15 +6,15 @@ namespace NDS_Watcher
 {
 	public interface IWatch
 	{
-		FieldType ExpectedType { get; }
-
 		ReadInfo LastRead { get; }
 
 		string Notes { get; set; }
 
-		IWatch? Parent { get; }
+		IWatch? Parent { get; set; }
 
 		IWatch Clone();
+
+		FieldType GetExpectedType();
 
 		ReadInfo Update(IMemoryApi memoryApi);
 
