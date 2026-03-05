@@ -16,7 +16,7 @@ namespace NDS_Watcher.Layout
 
 		void AddChild(IContainer child);
 
-		IContainer Clone();
+		IContainer Clone(IContainer newParent);
 
 		IEnumerator<IContainer> GetEnumerator();
 

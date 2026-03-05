@@ -109,7 +109,7 @@ namespace NDS_Watcher.Layout
 
 		private void ClearRightClickContainer() => _rightClickedContainer = null;
 
-		public IContainer Clone()
+		public IContainer Clone(IContainer newParent)
 		{
 			// ??? Not sure if this is a thing that'll ever get used.
 			UserLayoutForm form = new(_parent);
@@ -128,7 +128,8 @@ namespace NDS_Watcher.Layout
 			AddChild(container);
 			BeginDrag(container);
 			UpdateWatches(_parent.memoryApi);
-			container.TopControl.Location = new(20, 20);
+			if (container.TopControl.Top == 0)
+				container.TopControl.Location = new(20, 20);
 			container.TopControl.BringToFront();
 		}
 

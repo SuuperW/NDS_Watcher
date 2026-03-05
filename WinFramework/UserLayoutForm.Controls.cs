@@ -60,8 +60,8 @@ namespace NDS_Watcher.Layout
 
 		private void DuplicateGroup_Click(object sender, EventArgs e)
 		{
-			if (_rightClickedContainer is WatchGroupContainer gc)
-				ContainerCreatedManually(gc.Clone());
+			if (_rightClickedContainer == null) return;
+			ContainerCreatedManually(_rightClickedContainer.Clone(_rightClickedContainer.Parent!));
 		}
 		#endregion
 

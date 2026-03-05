@@ -24,9 +24,11 @@ namespace NDS_Watcher.Layout
 			_parent = parent;
 		}
 
-		public IContainer Clone()
+		public IContainer Clone(IContainer newParent)
 		{
-			return new BasicWatchContainer(Watch.Clone(), _parent)
+			IWatch newWatch = Watch.Clone();
+			newWatch.Parent = newParent.Watch;
+			return new BasicWatchContainer(newWatch, newParent)
 			{
 				Width = Width,
 				Height = Height,

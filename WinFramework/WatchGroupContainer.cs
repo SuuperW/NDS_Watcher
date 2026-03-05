@@ -35,27 +35,25 @@ namespace NDS_Watcher.Layout
 			Controls.Add(child.TopControl);
 		}
 
-		public WatchGroupContainer Clone()
+		public WatchGroupContainer Clone(IContainer newParent)
 		{
-			// Should update the parents of all children!
-			WatchGroupContainer newContainer = new(_parent, Watch.Clone());
+			WatchGroupContainer newContainer = new(newParent, Watch.Clone());
 			newContainer.Width = Width;
 			newContainer.Height = Height;
 			newContainer.Top = Top;
 			newContainer.Left = Left;
 			newContainer.Text = Text;
+			newContainer.Watch.Parent = newParent.Watch;
 
 			foreach (IContainer child in _children)
 			{
-				IContainer cloned = child.Clone();
+				IContainer cloned = child.Clone(newContainer);
 				newContainer.AddChild(cloned);
-				if (cloned.Watch != null)
-					cloned.Watch.Parent = newContainer.Watch;
 			}
 
 			return newContainer;
 		}
-		IContainer IContainer.Clone() => Clone();
+		IContainer IContainer.Clone(IContainer newParent) => Clone(newParent);
 
 		public IEnumerator<IContainer> GetEnumerator() => _children.GetEnumerator();
 
