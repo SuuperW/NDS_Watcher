@@ -28,7 +28,7 @@ namespace NDS_Watcher
 
 		public FieldType GetExpectedType() => _symbols.GetExpectedType(Path, Parent?.GetExpectedType());
 
-		public ReadInfo Update(IMemoryApi memoryApi)
+		private ReadInfo GetUpdatedInfo(IMemoryApi memoryApi)
 		{
 			if (Parent == null)
 				return StructReader.Get(Path, memoryApi, _symbols);
@@ -37,7 +37,12 @@ namespace NDS_Watcher
 			if (parentRead.error != null)
 				return parentRead;
 			
-			LastRead = StructReader.Get(Path, memoryApi, parentRead.address, parentRead.type);
+			return StructReader.Get(Path, memoryApi, parentRead.address, parentRead.type);
+		}
+
+		public ReadInfo Update(IMemoryApi memoryApi)
+		{
+			LastRead = GetUpdatedInfo(memoryApi);
 			return LastRead;
 		}
 
