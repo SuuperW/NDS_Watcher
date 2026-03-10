@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.Json.Nodes;
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
@@ -9,7 +10,7 @@ namespace NDS_Watcher.Layout
 {
 	internal class WatchGroupContainer : GroupBox, IContainer
 	{
-		public static int CONTAINER_TYPE = 2;
+		public const int CONTAINER_TYPE = 2;
 
 		private List<ContainerAction> _menuActions = new();
 		public IReadOnlyList<ContainerAction> MenuActions => _menuActions;
@@ -60,47 +61,22 @@ namespace NDS_Watcher.Layout
 
 		public IEnumerator<IContainer> GetEnumerator() => _children.GetEnumerator();
 
-		public static WatchGroupContainer Load(BinaryReader stream, IContainer parent, WatchDependencys deps)
+		public static WatchGroupContainer Load(JsonObject json, IContainer parent, WatchDependencys deps)
 		{
-			int version = stream.ReadByte();
-			if (version < 1 && version > 2) throw new InvalidDataException();
+			if (json.GetInt("container_type") != CONTAINER_TYPE) throw new InvalidDataException("Incorrect container type.");
+			int version = json.GetInt("version", 3);
 
-			int top = stream.ReadInt32();
-			int left = stream.ReadInt32();
-			int width = stream.ReadInt32();
-			int height = stream.ReadInt32();
-
-			IWatch watch;
-			if (version == 1)
-			{
-				string notes = stream.ReadString();
-				uint address = stream.ReadUInt32();
-				string typeName = stream.ReadString();
-				string path = stream.ReadString();
-				watch = new TypeOverrideWatch(parent.Watch, deps.symbols)
-				{
-					address = address,
-					Notes = notes,
-					Path = path,
-				};
-				if (typeName.Length != 0)
-					(watch as TypeOverrideWatch)!.Type = deps.typeLibrary.GetType(typeName) ?? throw new InvalidDataException();
-			}
-			else //if (version == 2)
-			{
-				watch = WatchLoader.Load(stream, parent.Watch, deps);
-			}
-
+			IWatch watch = WatchLoader.Load(json.GetObject("watch"), parent.Watch, deps);
 			WatchGroupContainer container = new(parent, watch);
-			container.Top = top;
-			container.Left = left;
-			container.Width = width;
-			container.Height = height;
+			container.Left = json.GetInt("x", 0);
+			container.Top = json.GetInt("y", 0);
+			container.Width = json.GetInt("width", container.Width);
+			container.Height = json.GetInt("height", container.Height);
 
-			int childrenCount = stream.ReadInt32();
-			for (int i = 0; i < childrenCount; i++)
+			JsonArray jChildren = json.GetArray("children");
+			for (int i = 0; i < jChildren.Count; i++)
 			{
-				IContainer child = UserLayoutForm.LoadContainer(stream, container, deps);
+				IContainer child = UserLayoutForm.LoadContainer(jChildren[i]!.EnsureObject(), container, deps);
 				container.AddChild(child);
 			}
 
@@ -113,24 +89,23 @@ namespace NDS_Watcher.Layout
 			Controls.Remove(child.TopControl);
 		}
 
-		public void Save(BinaryWriter stream)
+		public JsonObject ToJson()
 		{
-			stream.Write(CONTAINER_TYPE);
-			stream.Write((byte)2); // version
+			JsonObject j = new();
+			j["container_type"] = CONTAINER_TYPE;
+			j["version"] = 3;
+			j["x"] = Left;
+			j["y"] = Top;
+			j["width"] = Width;
+			j["height"] = Height;
+			j["watch"] = Watch.ToJson();
 
-			// box
-			stream.Write(Top);
-			stream.Write(Left);
-			stream.Write(Width);
-			stream.Write(Height);
-
-			// watch
-			Watch.Save(stream);
-
-			// children
-			stream.Write(_children.Count);
+			JsonArray jChildren = new();
 			foreach (IContainer child in _children)
-				child.Save(stream);
+				jChildren.Add(child.ToJson());
+			j["children"] = jChildren;
+
+			return j;
 		}
 
 		public void UpdateWatches(IMemoryApi memory)

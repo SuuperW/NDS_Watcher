@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using System.Text.Json.Nodes;
 
 using BizHawk.Client.Common;
 
@@ -51,6 +52,16 @@ namespace NDS_Watcher
 
 		public FieldType GetExpectedType() => Primitive_Void.Instance; // eh
 
+		public JsonObject ToJson()
+		{
+			JsonObject j = new();
+			j["version"] = 2;
+			j["watch_type"] = WATCH_TYPE;
+			j["address"] = memoryBlockAddress;
+
+			return j;
+		}
+
 		public void Save(BinaryWriter stream)
 		{
 			// type
@@ -71,6 +82,14 @@ namespace NDS_Watcher
 			}
 			else
 				throw new InvalidDataException();
+		}
+
+		public static AllocationWatch Load(JsonObject json)
+		{
+			if (json.GetInt("watch_type") != WATCH_TYPE) throw new InvalidDataException("Incorrect watch type.");
+			int version = json.GetInt("version", 2);
+			int address = json.GetInt("address");
+			return new(address);
 		}
 
 		public IWatch Clone()

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.Json.Nodes;
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
@@ -11,6 +12,8 @@ namespace NDS_Watcher.Layout
 {
 	internal class WatchListContainer : InputRoll, IContainer
 	{
+		public const int CONTAINER_TYPE = 3;
+
 		private List<ContainerAction> _menuActions = new();
 		public IReadOnlyList<ContainerAction> MenuActions => _menuActions;
 
@@ -95,9 +98,43 @@ namespace NDS_Watcher.Layout
 			}
 		}
 
-		public void Save(BinaryWriter stream)
+		public static WatchListContainer Load(JsonObject json, IContainer parent, WatchDependencys deps)
 		{
-			throw new NotImplementedException();
+			if (json.GetInt("container_type") != CONTAINER_TYPE) throw new InvalidDataException("Incorrect container type.");
+			int version = json.GetInt("version", 1);
+
+			WatchListContainer container = new(parent, deps);
+			container.Left = json.GetInt("x", 0);
+			container.Top = json.GetInt("y", 0);
+			container.Width = json.GetInt("width", container.Width);
+			container.Height = json.GetInt("height", container.Height);
+
+			JsonArray jChildren = json.GetArray("children");
+			for (int i = 0; i < jChildren.Count; i++)
+			{
+				IWatch child = WatchLoader.Load(jChildren[i]!.EnsureObject(), null, deps);
+				container._watches.Add(child);
+			}
+
+			return container;
+		}
+
+		public JsonObject ToJson()
+		{
+			JsonObject j = new();
+			j["container_type"] = CONTAINER_TYPE;
+			j["version"] = 1;
+			j["x"] = Left;
+			j["y"] = Top;
+			j["width"] = Width;
+			j["height"] = Height;
+
+			JsonArray jWatches = new();
+			foreach (IWatch watch in _watches)
+				jWatches.Add(watch.ToJson());
+			j["watches"] = jWatches;
+
+			return j;
 		}
 
 		public void UpdateWatches(IMemoryApi memory)
@@ -106,7 +143,6 @@ namespace NDS_Watcher.Layout
 				watch.Update(memory);
 			RowCount = _watches.Count; // Does refresh
 		}
-
 
 		protected override void OnDoubleClick(EventArgs e)
 		{

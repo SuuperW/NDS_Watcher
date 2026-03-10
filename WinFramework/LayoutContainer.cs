@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.Json.Nodes;
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
@@ -25,7 +26,7 @@ namespace NDS_Watcher.Layout
 
 		void RemoveChild(IContainer child);
 
-		void Save(BinaryWriter stream);
+		JsonObject ToJson();
 
 		void UpdateWatches(IMemoryApi memory);
 	}

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.Json.Nodes;
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
@@ -9,7 +10,7 @@ namespace NDS_Watcher.Layout
 {
 	internal class BasicWatchContainer : SelectableLabel, IContainer
 	{
-		public static int CONTAINER_TYPE = 1;
+		public const int CONTAINER_TYPE = 1;
 
 		private List<ContainerAction> _menuActions = new();
 		public IReadOnlyList<ContainerAction> MenuActions => _menuActions;
@@ -48,28 +49,28 @@ namespace NDS_Watcher.Layout
 			Text = $"{Watch.Notes}: {Watch.Update(memory).Read()}";
 		}
 
-		public void Save(BinaryWriter stream)
+		public JsonObject ToJson()
 		{
-			stream.Write(CONTAINER_TYPE);
-			stream.Write((byte)1); // version
+			JsonObject j = new();
+			j["container_type"] = CONTAINER_TYPE;
+			j["version"] = 2;
+			j["x"] = Left;
+			j["y"] = Top;
+			j["watch"] = Watch.ToJson();
 
-			Watch.Save(stream);
-			stream.Write(Top);
-			stream.Write(Left);
+			return j;
 		}
 
-		public static BasicWatchContainer Load(BinaryReader stream, IContainer parent, WatchDependencys deps)
+		public static BasicWatchContainer Load(JsonObject json, IContainer parent, WatchDependencys deps)
 		{
-			int version = stream.ReadByte();
-			if (version != 1) throw new InvalidDataException("Incorrect version for basic watch container.");
+			if (json.GetInt("container_type") != CONTAINER_TYPE) throw new InvalidDataException("Incorrect container type.");
+			int version = json.GetInt("version", 2);
 
-			IWatch watch = WatchLoader.Load(stream, parent.Watch, deps);
-			int top = stream.ReadInt32();
-			int left = stream.ReadInt32();
+			IWatch watch = WatchLoader.Load(json.GetObject("watch"), parent.Watch, deps);
 			return new(watch, parent)
 			{
-				Top = top,
-				Left = left,
+				Left = json.GetInt("x"),
+				Top = json.GetInt("y"),
 			};
 		}
 

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.Json.Nodes;
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
@@ -9,6 +10,8 @@ namespace NDS_Watcher.Layout
 {
 	internal partial class UserLayoutForm
 	{
+		public const int CONTAINER_TYPE = 4;
+
 		private List<ContainerAction> _menuActions = new();
 		public IReadOnlyList<ContainerAction> MenuActions => _menuActions;
 
@@ -71,18 +74,21 @@ namespace NDS_Watcher.Layout
 			_topLevelWatchContainers.Remove(child);
 		}
 
-		public void Save(BinaryWriter stream)
+		public JsonObject ToJson()
 		{
-			// version
-			stream.Write((byte)2);
+			JsonObject j = new();
+			j["container_type"] = CONTAINER_TYPE;
+			j["version"] = 3;
+			j["width"] = ClientSize.Width;
+			j["height"] = ClientSize.Height;
 
-			stream.Write(ClientSize.Width);
-			stream.Write(ClientSize.Height);
-			stream.Write(_topLevelWatchContainers.Count);
-			for (int i = 0; i < _topLevelWatchContainers.Count; i++)
-			{
-				_topLevelWatchContainers[i].Save(stream);
-			}
+			JsonArray jChildren = new();
+			foreach (IContainer child in _topLevelWatchContainers)
+				jChildren.Add(child.ToJson());
+			j["children"] = jChildren;
+
+			return j;
 		}
+
 	}
 }

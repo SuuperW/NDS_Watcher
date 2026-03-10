@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
@@ -18,6 +20,14 @@ namespace NDS_Watcher.Layout
 		private IContainer? _rightClickedContainer;
 
 		private string? filename;
+
+		private JsonSerializerOptions jsonOptions = new()
+		{
+			AllowTrailingCommas = true,
+			IndentCharacter = '\t',
+			IndentSize = 1,
+			WriteIndented = true,
+		};
 
 		public UserLayoutForm(NDS_WatcherForm parent)
 		{
@@ -110,12 +120,8 @@ namespace NDS_Watcher.Layout
 		{
 			// ??? Not sure if this is a thing that'll ever get used.
 			UserLayoutForm form = new(_parent);
-			MemoryStream ms = new();
-			BinaryWriter writeStream = new(ms);
-			this.Save(writeStream);
-			ms.Seek(0, SeekOrigin.Begin);
-			BinaryReader readStream = new(ms);
-			form.LoadLayout(readStream);
+			JsonObject json = ToJson();
+			form.LoadLayout(json);
 
 			return form;
 		}
@@ -135,56 +141,54 @@ namespace NDS_Watcher.Layout
 			return watch.LastRead.error == null ? watch.LastRead.address.ToString("X8") : "null";
 		}
 
-		public static IContainer LoadContainer(BinaryReader stream, IContainer parent, WatchDependencys deps)
+		public static IContainer LoadContainer(JsonObject json, IContainer parent, WatchDependencys deps)
 		{
-			int containerType = stream.ReadInt32();
+			int containerType = json.GetInt("container_type");
 			IContainer? container = null;
 			if (containerType == BasicWatchContainer.CONTAINER_TYPE)
-				container = BasicWatchContainer.Load(stream, parent, deps);
+				container = BasicWatchContainer.Load(json, parent, deps);
 			else if (containerType == WatchGroupContainer.CONTAINER_TYPE)
-				container = WatchGroupContainer.Load(stream, parent, deps);
+				container = WatchGroupContainer.Load(json, parent, deps);
+			else if (containerType == WatchListContainer.CONTAINER_TYPE)
+				container = WatchListContainer.Load(json, parent, deps);
 
 			if (container == null)
-				throw new InvalidDataException("Unknown watch type");
+				throw new InvalidDataException("Unknown container type");
 			
 			return container;
 		}
 
 		private void LoadLayout(string path)
 		{
-			using FileStream fs = File.OpenRead(path);
-			using BinaryReader stream = new(fs);
-			LoadLayout(stream);
+			string jsonStr = File.ReadAllText(path);
+			JsonObject json = JsonNode.Parse(jsonStr)?.AsObject() ?? throw new Exception("Invalid json");
+			LoadLayout(json);
+
 			_parent.Settings.RecentUserLayouts.Add(path);
 			filename = path;
 		}
 
-		private void LoadLayout(BinaryReader stream)
+		private void LoadLayout(JsonObject json)
 		{
-			int version = stream.ReadByte();
-			if (version < 2 && version > 2)
-				throw new InvalidDataException();
+			if (json.GetInt("container_type") != CONTAINER_TYPE) throw new InvalidDataException("Incorrect container type.");
+			int version = json.GetInt("version", 3);
 
 			while (_topLevelWatchContainers.Count > 0)
 				RemoveChild(_topLevelWatchContainers[_topLevelWatchContainers.Count - 1]);
 
-			int width = stream.ReadInt32();
-			int h = stream.ReadInt32();
-			ClientSize = new(width, h);
-			int count = stream.ReadInt32();
-			for (int i = 0; i < count; i++)
+			ClientSize = new(json.GetInt("width", ClientSize.Width), json.GetInt("height", ClientSize.Height));
+			JsonArray jChildren = json.GetArray("children");
+			for (int i = 0; i < jChildren.Count; i++)
 			{
-				IContainer container = LoadContainer(stream, this, _parent.Deps);
-				AddChild(container);
+				IContainer child = LoadContainer(jChildren[i]!.EnsureObject(), this, _parent.Deps);
+				AddChild(child);
 			}
-
-			UpdateWatches(_parent.memoryApi);
 		}
 
 		private void Save(string path)
 		{
-			BinaryWriter stream = new(File.OpenWrite(path));
-			Save(stream);
+			JsonObject json = ToJson();
+			File.WriteAllText(path, json.ToJsonString(jsonOptions));
 
 			filename = path;
 			_parent.Settings.RecentUserLayouts.Add(path);

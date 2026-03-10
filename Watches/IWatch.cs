@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using System.Text.Json.Nodes;
 
 using BizHawk.Client.Common;
 
@@ -15,6 +16,8 @@ namespace NDS_Watcher
 		IWatch Clone();
 
 		FieldType GetExpectedType();
+
+		JsonObject ToJson();
 
 		ReadInfo Update(IMemoryApi memoryApi);
 

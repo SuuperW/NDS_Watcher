@@ -1,5 +1,5 @@
 ﻿using System.IO;
-
+using System.Text.Json.Nodes;
 using BizHawk.Client.Common;
 
 namespace NDS_Watcher
@@ -40,6 +40,17 @@ namespace NDS_Watcher
 			return StructReader.Get(Path, memoryApi, parentRead.address, parentRead.type);
 		}
 
+		public JsonObject ToJson()
+		{
+			JsonObject j = new();
+			j["version"] = 3;
+			j["watch_type"] = WATCH_TYPE;
+			j["path"] = Path;
+			j["notes"] = Notes;
+
+			return j;
+		}
+
 		public ReadInfo Update(IMemoryApi memoryApi)
 		{
 			LastRead = GetUpdatedInfo(memoryApi);
@@ -69,6 +80,17 @@ namespace NDS_Watcher
 			}
 			else
 				throw new InvalidDataException();
+		}
+
+		public static NW_Watch Load(JsonObject json, IWatch? parent, SymbolSet symbols)
+		{
+			if (json.GetInt("watch_type") != WATCH_TYPE) throw new InvalidDataException("Incorrect watch type.");
+			int version = json.GetInt("version", 3);
+			string path = json.GetString("path", "");
+
+			NW_Watch watch = new(path, symbols, parent);
+			watch.Notes = json.GetString("notes", "");
+			return watch;
 		}
 
 		public IWatch Clone()

@@ -1,6 +1,6 @@
 ﻿using System;
 using System.IO;
-
+using System.Text.Json.Nodes;
 using BizHawk.Client.Common;
 
 using NDS_Watcher.Layout;
@@ -67,6 +67,34 @@ namespace NDS_Watcher
 				watch.Type = deps.typeLibrary.GetType(typeName) ?? throw new InvalidDataException();
 
 			return watch;
+		}
+
+		public static TypeOverrideWatch Load(JsonObject json, IWatch? parent, WatchDependencys deps)
+		{
+			if (json.GetInt("watch_type") != WATCH_TYPE) throw new InvalidDataException("Incorrect watch type.");
+			int version = (int?)json["version"] ?? 2;
+			string typeName = json.GetString("type", "");
+
+			TypeOverrideWatch watch = new(parent, deps.symbols);
+			watch.Path = json.GetString("path", "");
+			watch.Notes = json.GetString("notes", "");
+			watch.address = json.GetUInt("address", 0);
+			if (typeName.Length != 0)
+				watch.Type = deps.typeLibrary.GetType(typeName) ?? throw new InvalidDataException();
+			return watch;
+		}
+
+		public JsonObject ToJson()
+		{
+			JsonObject j = new();
+			j["version"] = 2;
+			j["watch_type"] = WATCH_TYPE;
+			j["path"] = Path;
+			j["notes"] = Notes;
+			if (Type != null) j["type"] = Type.Name;
+			if (address != 0) j["address"] = address;
+
+			return j;
 		}
 
 		public void Save(BinaryWriter stream)

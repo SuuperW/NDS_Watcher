@@ -125,7 +125,7 @@ namespace NDS_Watcher.Layout
 			OpenFileDialog ofd = new()
 			{
 				InitialDirectory = initialPath,
-				Filter = "Layout files|*.nwl",
+				Filter = "JSON files|*.json",
 			};
 			if (ofd.ShowDialog() == DialogResult.Cancel)
 				return;
