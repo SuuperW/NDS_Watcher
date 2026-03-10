@@ -9,14 +9,18 @@ namespace NDS_Watcher.Layout
 {
 	internal partial class UserLayoutForm
 	{
+		private List<ContainerAction> _menuActions = new();
+		public IReadOnlyList<ContainerAction> MenuActions => _menuActions;
+
 		public Control TopControl => this;
 
 		IContainer? IContainer.Parent => null;
 
 		IWatch? IContainer.Watch => null;
 
-		private void SetContainerPropertys(Control control)
+		private void SetContainerPropertys(IContainer container)
 		{
+			Control control = container.TopControl;
 			control.MouseDown += Container_MouseDown;
 			control.MouseUp += Container_MouseUp;
 			control.MouseMove += Container_MouseMove;
@@ -27,25 +31,24 @@ namespace NDS_Watcher.Layout
 
 		public void AddChild(IContainer container)
 		{
-			Control control = container.TopControl;
 			if (container.Parent == this)
 			{
 				if (_topLevelWatchContainers.Contains(container)) throw new Exception("Don't re-add containers!");
 				_topLevelWatchContainers.Add(container);
-				Controls.Add(control);
+				Controls.Add(container.TopControl);
 			}
 			else if (container.Parent == null)
 				throw new Exception("Attempted to add a container with no parent.");
 			else
 				container.Parent.AddChild(container);
 
-			SetContainerPropertys(control);
+			SetContainerPropertys(container);
 
 			void SetContainerPropertysRecursive(IContainer container)
 			{
 				foreach (IContainer child in container)
 				{
-					SetContainerPropertys(child.TopControl);
+					SetContainerPropertys(child);
 					SetContainerPropertysRecursive(child);
 				}
 			}
@@ -60,7 +63,6 @@ namespace NDS_Watcher.Layout
 			{
 				_topLevelWatchContainers[i].UpdateWatches(memory);
 			}
-
 		}
 
 		public void RemoveChild(IContainer child)

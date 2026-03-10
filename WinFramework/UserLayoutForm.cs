@@ -52,6 +52,9 @@ namespace NDS_Watcher.Layout
 			ToolStripMenuItem newWatchGroupItem = new("New &Group...");
 			watchesMenu.DropDownItems.Add(newWatchGroupItem);
 			newWatchGroupItem.Click += NewGroup_Click;
+			ToolStripMenuItem newWatchListItem = new("New &List");
+			watchesMenu.DropDownItems.Add(newWatchListItem);
+			newWatchListItem.Click += NewList_Click;
 
 			_rightClickMenu = new();
 			_rightClickMenu.Popup += _rightClickMenu_Popup;
@@ -71,9 +74,9 @@ namespace NDS_Watcher.Layout
 			_rightClickMenu.MenuItems.Add(moveWatchItem);
 			moveWatchItem.Click += MoveWatch_Click;
 
-			MenuItem resizeItem = new("Re&size");
-			_rightClickMenu.MenuItems.Add(resizeItem);
-			resizeItem.Click += ResizeItem_Click;
+			_resizeItem = new("Re&size");
+			_rightClickMenu.MenuItems.Add(_resizeItem);
+			_resizeItem.Click += ResizeItem_Click;
 			
 			MenuItem duplicateGroupItem = new("Duplicate...");
 			_rightClickMenu.MenuItems.Add(duplicateGroupItem);
@@ -87,18 +90,12 @@ namespace NDS_Watcher.Layout
 			_formRightClickMenu.MenuItems.Add(newWatchGroupItem_rc);
 			newWatchGroupItem_rc.Click += NewGroup_Click;
 
-			MenuItem _groupNewBasicWatchItem = newBasicWatchItem_rc.CloneMenu();
-			MenuItem _groupNewGroupWatchItem = newWatchGroupItem_rc.CloneMenu();
+			_groupNewBasicWatchItem = newBasicWatchItem_rc.CloneMenu();
+			_groupNewGroupWatchItem = newWatchGroupItem_rc.CloneMenu();
 			_rightClickMenu.MenuItems.Add(_groupNewBasicWatchItem);
 			_rightClickMenu.MenuItems.Add(_groupNewGroupWatchItem);
+			_rightClickMenu.MenuItems.Add(_rcSeparator);
 
-			_rightClickMenu.Popup += (s, e) =>
-			{
-				resizeItem.Visible
-					= _groupNewBasicWatchItem.Visible
-					= _groupNewGroupWatchItem.Visible
-					= _rightClickedContainer is WatchGroupContainer;
-			};
 			_formRightClickMenu.Popup += (_,_) => ClearRightClickContainer();
 			watchesMenu.DropDownOpened += (_,_) => ClearRightClickContainer();
 
@@ -177,7 +174,7 @@ namespace NDS_Watcher.Layout
 			int count = stream.ReadInt32();
 			for (int i = 0; i < count; i++)
 			{
-				IContainer container = LoadContainer(stream, this, new() { symbols = _parent.symbols, typeLibrary = _parent.typeLibrary });
+				IContainer container = LoadContainer(stream, this, new() { symbols = _parent.symbols, typeLibrary = _parent.typeLibrary, memory = _parent.memoryApi });
 				AddChild(container);
 			}
 

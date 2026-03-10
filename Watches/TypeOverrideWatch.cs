@@ -7,7 +7,7 @@ using NDS_Watcher.Layout;
 
 namespace NDS_Watcher
 {
-	internal class TypeOverrideWatch : IWatch
+	internal class TypeOverrideWatch : IPathedWatch
 	{
 		public static int WATCH_TYPE = 2;
 

@@ -20,4 +20,9 @@ namespace NDS_Watcher
 
 		void Save(BinaryWriter stream);
 	}
+
+	public interface IPathedWatch : IWatch
+	{
+		string Path { get; }
+	}
 }

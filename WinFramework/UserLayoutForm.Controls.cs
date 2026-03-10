@@ -11,13 +11,30 @@ namespace NDS_Watcher.Layout
 		private MenuStrip _mainToolStrip;
 		private ContextMenu _rightClickMenu;
 		private MenuItem _rcAddressItem;
+		private MenuItem _groupNewBasicWatchItem;
+		private MenuItem _groupNewGroupWatchItem;
+		private MenuItem _resizeItem;
+
+		private MenuItem _rcSeparator = new("-");
+		private List<MenuItem> _rcContainerItems = new();
 
 		private ContextMenu _formRightClickMenu;
 
+
 		#region "Right-click"
+		private void MakeNewRightClickItem()
+		{
+			int index = _rcContainerItems.Count;
+			MenuItem item = new("", (_,_) => _rightClickedContainer!.MenuActions[index].Action());
+			_rcContainerItems.Add(item);
+			_rightClickMenu.MenuItems.Add(item);
+		}
+
 		private void _rightClickMenu_Popup(object sender, EventArgs e)
 		{
-			if (_rightClickedContainer?.Watch is IWatch watch)
+			if (_rightClickedContainer == null) return;
+
+			if (_rightClickedContainer.Watch is IWatch watch)
 			{
 				_rcAddressItem.Text = $"Copy &Address: {GetWatchAddress(watch)}";
 				_rcAddressItem.Visible = true;
@@ -25,6 +42,31 @@ namespace NDS_Watcher.Layout
 			else
 			{
 				_rcAddressItem.Visible = false;
+			}
+
+			_resizeItem.Visible = _rightClickedContainer is WatchGroupContainer or WatchListContainer;
+			_groupNewBasicWatchItem.Visible
+				= _groupNewGroupWatchItem.Visible
+				= _rightClickedContainer is WatchGroupContainer;
+
+			if (_rightClickedContainer.MenuActions.Count == 0)
+			{
+				_rcSeparator.Visible = false;
+				for (int i = 0; i < _rcContainerItems.Count; i++)
+					_rcContainerItems[i].Visible = false;
+			}
+			else
+			{
+				_rcSeparator.Visible = true;
+				while (_rcContainerItems.Count < _rightClickedContainer.MenuActions.Count)
+					MakeNewRightClickItem();
+				for (int i = 0; i < _rightClickedContainer.MenuActions.Count; i++)
+				{
+					_rcContainerItems[i].Visible = true;
+					_rcContainerItems[i].Text = _rightClickedContainer.MenuActions[i].Label;
+				}
+				for (int i = _rightClickedContainer.MenuActions.Count; i < _rcContainerItems.Count; i++)
+					_rcContainerItems[i].Visible = false;
 			}
 		}
 
@@ -146,12 +188,20 @@ namespace NDS_Watcher.Layout
 				ContainerCreatedManually(newGroup);
 			}
 		}
+
+		private void NewList_Click(object sender, EventArgs e)
+		{
+			IContainer parent = GetContainerParent();
+			WatchListContainer container = new(parent, _parent.GetDeps);
+			ContainerCreatedManually(container);
+		}
 		#endregion
 
 		private void Container_DoubleClick(object sender, EventArgs e)
 		{
 			IContainer container = (IContainer)sender;
-			EditWatch(container.Watch!);
+			if (container.Watch != null)
+				EditWatch(container.Watch);
 		}
 
 		private void Container_MouseUp(object sender, MouseEventArgs e) => EndMosueMoveAction();

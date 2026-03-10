@@ -99,6 +99,16 @@ namespace NDS_Watcher
 			 */
 		}
 
+		public DepsForLoad GetDeps()
+		{
+			return new()
+			{
+				memory = memoryApi,
+				symbols = symbols,
+				typeLibrary = typeLibrary,
+			};
+		}
+
 		private void LoadLibrary(string path)
 		{
 			SetStatus("Loading type library...");

@@ -4,7 +4,7 @@ using BizHawk.Client.Common;
 
 namespace NDS_Watcher
 {
-	public class NW_Watch : IWatch
+	public class NW_Watch : IPathedWatch
 	{
 		public static int WATCH_TYPE = 1;
 

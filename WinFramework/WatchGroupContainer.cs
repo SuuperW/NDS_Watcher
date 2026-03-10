@@ -11,6 +11,9 @@ namespace NDS_Watcher.Layout
 	{
 		public static int CONTAINER_TYPE = 2;
 
+		private List<ContainerAction> _menuActions = new();
+		public IReadOnlyList<ContainerAction> MenuActions => _menuActions;
+
 		public Control TopControl => this;
 
 		private List<IContainer> _children = new();

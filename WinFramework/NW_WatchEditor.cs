@@ -29,13 +29,13 @@ namespace NDS_Watcher
 		private readonly HexTextBox? AddressBox;
 		private readonly TextBox? TypeBox;
 
-		private MultiTypeLibrary _library;
+		private ITypeLibrary _library;
 		private SymbolSet _symbols;
 
 		private FieldType? _type;
 		private uint? _offset;
 
-		public NW_WatchEditor(MultiTypeLibrary library, SymbolSet symbols, IWatch watch, Mode mode = Mode.Edit) : base()
+		public NW_WatchEditor(ITypeLibrary library, SymbolSet symbols, IWatch watch, Mode mode = Mode.Edit) : base()
 		{
 			SuspendLayout();
 
