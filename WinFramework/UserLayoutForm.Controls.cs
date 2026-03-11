@@ -164,10 +164,7 @@ namespace NDS_Watcher.Layout
 		private void NewWatchItem_Click(object sender, EventArgs e)
 		{
 			IContainer cparent = GetContainerParent();
-			NW_WatchEditor editor = new(
-				_parent.typeLibrary,
-				_parent.symbols,
-				new NW_Watch("", _parent.symbols, cparent.Watch));
+			NW_WatchEditor editor = new(_parent.Deps, new NW_Watch("", _parent.Deps.symbols, cparent.Watch));
 			if (editor.ShowDialog() == DialogResult.OK)
 			{
 				BasicWatchContainer label = new((NW_Watch)editor.Watch, cparent) { Text = "UNREAD" };
@@ -178,10 +175,7 @@ namespace NDS_Watcher.Layout
 		private void NewGroup_Click(object sender, EventArgs e)
 		{
 			IContainer parent = GetContainerParent();
-			NW_WatchEditor editor = new(
-				_parent.typeLibrary,
-				_parent.symbols,
-				new TypeOverrideWatch(parent.Watch, _parent.symbols));
+			NW_WatchEditor editor = new(_parent.Deps, new TypeOverrideWatch(parent.Watch, _parent.Deps.symbols));
 			if (editor.ShowDialog() == DialogResult.OK)
 			{
 				WatchGroupContainer newGroup = new(parent, editor.Watch);
@@ -192,7 +186,7 @@ namespace NDS_Watcher.Layout
 		private void NewList_Click(object sender, EventArgs e)
 		{
 			IContainer parent = GetContainerParent();
-			WatchListContainer container = new(parent, _parent.GetDeps);
+			WatchListContainer container = new(parent, _parent.Deps);
 			ContainerCreatedManually(container);
 		}
 		#endregion

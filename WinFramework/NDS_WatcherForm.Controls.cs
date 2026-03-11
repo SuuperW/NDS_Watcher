@@ -136,7 +136,7 @@ namespace NDS_Watcher
 
 		private void NewWatch_Click(object sender, EventArgs e)
 		{
-			NW_WatchEditor editor = new(typeLibrary, symbols, new NW_Watch("", symbols));
+			NW_WatchEditor editor = new(Deps, new NW_Watch("", Deps.symbols));
 			if (editor.ShowDialog() == DialogResult.Cancel) return;
 
 			PrimaryWatches.Add((NW_Watch)editor.Watch);
@@ -169,7 +169,7 @@ namespace NDS_Watcher
 
 		private void UnloadSymbolsItem_Click(object sender, EventArgs e)
 		{
-			symbols = new();
+			Deps.symbols = new();
 			CurrentSymbols.Clear();
 			if (Settings.RememberLastSession) Settings.LastSymbolsFiles.Clear();
 		}

@@ -49,7 +49,7 @@ namespace NDS_Watcher
 				return _symbols.GetExpectedType(Path, Type);
 		}
 
-		public static TypeOverrideWatch Load(BinaryReader stream, IWatch? parent, DepsForLoad deps)
+		public static TypeOverrideWatch Load(BinaryReader stream, IWatch? parent, WatchDependencys deps)
 		{
 			int version = stream.ReadByte();
 			if (version != 1) throw new InvalidDataException();

@@ -7,10 +7,10 @@ using BizHawk.Client.Common;
 
 namespace NDS_Watcher
 {
-	internal class DepsForLoad
+	public class WatchDependencys
 	{
 		public required ITypeLibrary typeLibrary;
 		public required SymbolSet symbols;
-		public required IMemoryApi memory; // I guess "for load" is a misnomer now.
+		public required IMemoryApi memory;
 	}
 }

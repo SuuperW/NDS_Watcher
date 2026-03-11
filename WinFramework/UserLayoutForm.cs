@@ -135,7 +135,7 @@ namespace NDS_Watcher.Layout
 			return watch.LastRead.error == null ? watch.LastRead.address.ToString("X8") : "null";
 		}
 
-		public static IContainer LoadContainer(BinaryReader stream, IContainer parent, DepsForLoad deps)
+		public static IContainer LoadContainer(BinaryReader stream, IContainer parent, WatchDependencys deps)
 		{
 			int containerType = stream.ReadInt32();
 			IContainer? container = null;
@@ -174,7 +174,7 @@ namespace NDS_Watcher.Layout
 			int count = stream.ReadInt32();
 			for (int i = 0; i < count; i++)
 			{
-				IContainer container = LoadContainer(stream, this, new() { symbols = _parent.symbols, typeLibrary = _parent.typeLibrary, memory = _parent.memoryApi });
+				IContainer container = LoadContainer(stream, this, _parent.Deps);
 				AddChild(container);
 			}
 
@@ -200,9 +200,9 @@ namespace NDS_Watcher.Layout
 
 		private void EditWatch(IWatch watch)
 		{
-			NW_WatchEditor editor = new(_parent.typeLibrary, _parent.symbols, watch);
+			NW_WatchEditor editor = new(_parent.Deps, watch);
 			if (editor.ShowDialog() == DialogResult.OK)
-				UpdateWatches(_parent.memoryApi);
+				UpdateWatches(_parent.Deps.memory);
 		}
 
 		private IContainer? _draggedContainer;

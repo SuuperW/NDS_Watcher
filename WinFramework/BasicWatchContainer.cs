@@ -58,7 +58,7 @@ namespace NDS_Watcher.Layout
 			stream.Write(Left);
 		}
 
-		public static BasicWatchContainer Load(BinaryReader stream, IContainer parent, DepsForLoad deps)
+		public static BasicWatchContainer Load(BinaryReader stream, IContainer parent, WatchDependencys deps)
 		{
 			int version = stream.ReadByte();
 			if (version != 1) throw new InvalidDataException("Incorrect version for basic watch container.");

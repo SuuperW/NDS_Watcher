@@ -7,7 +7,7 @@ namespace NDS_Watcher
 {
 	internal static class WatchLoader
 	{
-		public static IWatch Load(BinaryReader stream, IWatch? parent, DepsForLoad deps)
+		public static IWatch Load(BinaryReader stream, IWatch? parent, WatchDependencys deps)
 		{
 			int type = stream.ReadInt32();
 			if (type == NW_Watch.WATCH_TYPE)

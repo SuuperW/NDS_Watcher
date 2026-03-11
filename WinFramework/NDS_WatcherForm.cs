@@ -17,11 +17,11 @@ namespace NDS_Watcher
 		[RequiredApi]
 		public IMemoryApi memoryApi { get; set; } = null!; // dumb reflection
 
-		internal MultiTypeLibrary typeLibrary = new();
-
-		internal SymbolSet symbols = new();
+		private MultiTypeLibrary typeLibrary = new();
 
 		private List<NW_Watch> PrimaryWatches = new();
+
+		public WatchDependencys Deps { get; }
 
 		public class NWSettings
 		{
@@ -90,23 +90,18 @@ namespace NDS_Watcher
 
 			this.Shown += NDS_WatcherForm_Shown;
 
-			// TODO:
-			/*
-			 * 1) Load symbols files
-			 * 2) (Perhaps it can auto-load when opening a layout. Or just remember last user-loaded library+symbols files.)
-			 * 3) Load layouts from user-specified file (optionally in new window).
-			 * 4) All the layout logics.
-			 */
-		}
-
-		public DepsForLoad GetDeps()
-		{
-			return new()
+			Deps = new()
 			{
-				memory = memoryApi,
-				symbols = symbols,
+				memory = memoryApi, // will be set for real in Restart
+				symbols = new(),
 				typeLibrary = typeLibrary,
 			};
+		}
+
+		public override void Restart()
+		{
+			base.Restart();
+			Deps.memory = memoryApi; // memoryApi got set by dumb reflection
 		}
 
 		private void LoadLibrary(string path)
@@ -137,7 +132,7 @@ namespace NDS_Watcher
 				uint address = Convert.ToUInt32(parts[0], 16);
 
 				FieldType type = typeLibrary.GetType(parts[2]) ?? throw new Exception($"Unknown type {parts[2]}");
-				symbols.Add(parts[1], new Field() {
+				Deps.symbols.Add(parts[1], new Field() {
 					name = parts[1],
 					offset = address,
 					type = type
@@ -212,11 +207,11 @@ namespace NDS_Watcher
 		// for Lua access
 		public string ReadPath(string path)
 		{
-			return StructReader.Get(path, memoryApi, symbols).Read();
+			return StructReader.Get(path, memoryApi, Deps.symbols).Read();
 		}
 		public uint GetAddress(string path)
 		{
-			ReadInfo info = StructReader.Get(path, memoryApi, symbols);
+			ReadInfo info = StructReader.Get(path, memoryApi, Deps.symbols);
 			if (info.error != null)
 				return uint.MaxValue;
 			else

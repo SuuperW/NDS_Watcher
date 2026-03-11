@@ -21,10 +21,10 @@ namespace NDS_Watcher.Layout
 
 		public IWatch? Watch => null;
 
-		private Func<DepsForLoad> _getDeps;
+		private WatchDependencys _deps;
 		private List<IWatch> _watches = new();
 
-		public WatchListContainer(IContainer parent, Func<DepsForLoad> getDeps) : base()
+		public WatchListContainer(IContainer parent, WatchDependencys deps) : base()
 		{
 			AllColumns.Add(new("Notes", 60, "Notes"));
 			AllColumns.Add(new("Value", 100, "Value"));
@@ -40,7 +40,7 @@ namespace NDS_Watcher.Layout
 			_menuActions.Add(new("Delete Watch", DeleteWatch));
 			_menuActions.Add(new("Edit Watch", EditWatch));
 
-			_getDeps = getDeps;
+			_deps = deps;
 			_parent = parent;
 
 			QueryItemText += QueryText;
@@ -48,21 +48,17 @@ namespace NDS_Watcher.Layout
 
 		private void AddWatch()
 		{
-			DepsForLoad deps = _getDeps();
-			NW_WatchEditor editor = new(
-				deps.typeLibrary,
-				deps.symbols,
-				new NW_Watch("", deps.symbols));
+			NW_WatchEditor editor = new(_deps, new NW_Watch("", _deps.symbols));
 			if (editor.ShowDialog() == DialogResult.OK)
 			{
 				_watches.Add(editor.Watch);
-				UpdateWatches(deps.memory);
+				UpdateWatches(_deps.memory);
 			}
 		}
 
 		public IContainer Clone(IContainer newParent)
 		{
-			WatchListContainer newContainer = new(newParent, _getDeps);
+			WatchListContainer newContainer = new(newParent, _deps);
 			for (int i = 0; i < _watches.Count; i++)
 				newContainer._watches.Add(_watches[i].Clone());
 			return newContainer;
@@ -78,14 +74,14 @@ namespace NDS_Watcher.Layout
 				_watches.Insert(index, _watches[i].Clone());
 				index++;
 			}
-			UpdateWatches(_getDeps().memory);
+			UpdateWatches(_deps.memory);
 		}
 
 		private void DeleteWatch()
 		{
 			foreach (int i in SelectedRows)
 				_watches.RemoveAt(i);
-			UpdateWatches(_getDeps().memory);
+			UpdateWatches(_deps.memory);
 		}
 
 		private void EditWatch()
@@ -93,13 +89,9 @@ namespace NDS_Watcher.Layout
 			int? index = SelectionStartIndex;
 			if (index.HasValue)
 			{
-				DepsForLoad deps = _getDeps();
-				NW_WatchEditor editor = new(
-					deps.typeLibrary,
-					deps.symbols,
-					_watches[index.Value]);
+				NW_WatchEditor editor = new(_deps, _watches[index.Value]);
 				if (editor.ShowDialog() == DialogResult.OK)
-					UpdateWatches(deps.memory);
+					UpdateWatches(_deps.memory);
 			}
 		}
 

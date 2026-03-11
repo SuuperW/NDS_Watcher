@@ -35,12 +35,12 @@ namespace NDS_Watcher
 		private FieldType? _type;
 		private uint? _offset;
 
-		public NW_WatchEditor(ITypeLibrary library, SymbolSet symbols, IWatch watch, Mode mode = Mode.Edit) : base()
+		public NW_WatchEditor(WatchDependencys deps, IWatch watch, Mode mode = Mode.Edit) : base()
 		{
 			SuspendLayout();
 
-			_library = library;
-			_symbols = symbols;
+			_library = deps.typeLibrary;
+			_symbols = deps.symbols;
 			Watch = watch;
 
 			int rows = 2; // NW_Watch
@@ -62,7 +62,7 @@ namespace NDS_Watcher
 
 			// AnchorStyle.Left makes it centered in the row
 			Label label1 = new() { Anchor = AnchorStyles.Left, Text = "Path:", AutoSize = true };
-			PathBox = new(symbols)
+			PathBox = new(_symbols)
 			{
 				Size = new(220, 20),
 				Anchor = AnchorStyles.Left | AnchorStyles.Right

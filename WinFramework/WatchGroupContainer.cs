@@ -60,7 +60,7 @@ namespace NDS_Watcher.Layout
 
 		public IEnumerator<IContainer> GetEnumerator() => _children.GetEnumerator();
 
-		public static WatchGroupContainer Load(BinaryReader stream, IContainer parent, DepsForLoad deps)
+		public static WatchGroupContainer Load(BinaryReader stream, IContainer parent, WatchDependencys deps)
 		{
 			int version = stream.ReadByte();
 			if (version < 1 && version > 2) throw new InvalidDataException();
