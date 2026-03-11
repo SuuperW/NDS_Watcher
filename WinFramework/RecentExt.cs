@@ -4,7 +4,7 @@ using System.Windows.Forms;
 using BizHawk.Client.Common;
 using BizHawk.Client.EmuHawk.ToolExtensions;
 
-namespace NDS_Watcher.WinFramework
+namespace NDS_Watcher
 {
 	internal static class RecentExt
 	{

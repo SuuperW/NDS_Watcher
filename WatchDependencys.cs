@@ -1,9 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BizHawk.Client.Common;
+﻿using BizHawk.Client.Common;
+
+using NDS_Watcher.Layout;
 
 namespace NDS_Watcher
 {
@@ -11,6 +8,13 @@ namespace NDS_Watcher
 	{
 		public required ITypeLibrary typeLibrary;
 		public required SymbolSet symbols;
-		public required IMemoryApi memory;
+
+		private UserLayoutForm _ownerForm;
+		public IMemoryApi Memory => _ownerForm.MemoryApi;
+
+		public WatchDependencys(UserLayoutForm ownerForm)
+		{
+			_ownerForm = ownerForm;
+		}
 	}
 }

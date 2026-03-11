@@ -8,7 +8,7 @@ using BizHawk.Client.Common;
 
 namespace NDS_Watcher.Layout
 {
-	internal partial class UserLayoutForm
+	public partial class UserLayoutForm : IContainer
 	{
 		public const int CONTAINER_TYPE = 4;
 

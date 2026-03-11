@@ -8,7 +8,7 @@ using BizHawk.Client.Common;
 
 namespace NDS_Watcher.Layout
 {
-	internal interface IContainer
+	public interface IContainer
 	{
 		IReadOnlyList<ContainerAction> MenuActions { get; }
 
@@ -31,7 +31,7 @@ namespace NDS_Watcher.Layout
 		void UpdateWatches(IMemoryApi memory);
 	}
 
-	internal class ContainerAction
+	public class ContainerAction
 	{
 		public string Label { get; }
 

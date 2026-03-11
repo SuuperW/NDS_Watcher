@@ -55,7 +55,7 @@ namespace NDS_Watcher.Layout
 			if (editor.ShowDialog() == DialogResult.OK)
 			{
 				_watches.Add(editor.Watch);
-				UpdateWatches(_deps.memory);
+				UpdateWatches(_deps.Memory);
 			}
 		}
 
@@ -77,14 +77,14 @@ namespace NDS_Watcher.Layout
 				_watches.Insert(index, _watches[i].Clone());
 				index++;
 			}
-			UpdateWatches(_deps.memory);
+			UpdateWatches(_deps.Memory);
 		}
 
 		private void DeleteWatch()
 		{
 			foreach (int i in SelectedRows)
 				_watches.RemoveAt(i);
-			UpdateWatches(_deps.memory);
+			UpdateWatches(_deps.Memory);
 		}
 
 		private void EditWatch()
@@ -94,7 +94,7 @@ namespace NDS_Watcher.Layout
 			{
 				NW_WatchEditor editor = new(_deps, _watches[index.Value]);
 				if (editor.ShowDialog() == DialogResult.OK)
-					UpdateWatches(_deps.memory);
+					UpdateWatches(_deps.Memory);
 			}
 		}
 

@@ -8,18 +8,19 @@ using System.Windows.Forms;
 
 using BizHawk.Client.Common;
 
-using NDS_Watcher.WinFramework;
-
 namespace NDS_Watcher.Layout
 {
-	internal partial class UserLayoutForm : Form, IContainer
+	public partial class UserLayoutForm
 	{
-		private NDS_WatcherForm _parent;
+		private WatchDependencys _deps;
 
 		private List<IContainer> _topLevelWatchContainers = new();
 		private IContainer? _rightClickedContainer;
 
 		private string? filename;
+
+		private List<string> _currentLibraries = [];
+		private List<string> _currentSymbols = [];
 
 		private JsonSerializerOptions jsonOptions = new()
 		{
@@ -29,89 +30,22 @@ namespace NDS_Watcher.Layout
 			WriteIndented = true,
 		};
 
-		public UserLayoutForm(NDS_WatcherForm parent)
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
+		public UserLayoutForm(UserLayoutForm primaryWindow, WatchDependencys deps)
+#pragma warning restore CS8618
 		{
-			_parent = parent;
+			_primaryWindow = primaryWindow;
+			_deps = deps;
 
 			SuspendLayout();
-
-			_mainToolStrip = new();
-			Controls.Add(_mainToolStrip);
-
-			ToolStripMenuItem fileMenu = new("&File");
-			_mainToolStrip.Items.Add(fileMenu);
-			ToolStripMenuItem saveItem = new("&Save layout");
-			fileMenu.DropDownItems.Add(saveItem);
-			saveItem.Click += SaveItem_Click;
-			ToolStripMenuItem saveAsItem = new("S&ave layout as...");
-			fileMenu.DropDownItems.Add(saveAsItem);
-			saveAsItem.Click += SaveAsItem_Click;
-			ToolStripMenuItem loadItem = new("&Load layout...");
-			fileMenu.DropDownItems.Add(loadItem);
-			loadItem.Click += LoadItem_Click;
-			RecentExt.MakeItem(parent.Settings.RecentUserLayouts, fileMenu, parent, LoadLayout);
-
-			ToolStripMenuItem watchesMenu = new("&Watches");
-			_mainToolStrip.Items.Add(watchesMenu);
-			ToolStripMenuItem newWatchItem = new("&New Watch...");
-			watchesMenu.DropDownItems.Add(newWatchItem);
-			newWatchItem.Click += NewWatchItem_Click;
-			ToolStripMenuItem newAllocWatchItem = new("New &Allocation Watch...");
-			//watchesMenu.DropDownItems.Add(newAllocWatchItem);
-			newAllocWatchItem.Click += NewAllocWatchItem_Click;
-			ToolStripMenuItem newWatchGroupItem = new("New &Group...");
-			watchesMenu.DropDownItems.Add(newWatchGroupItem);
-			newWatchGroupItem.Click += NewGroup_Click;
-			ToolStripMenuItem newWatchListItem = new("New &List");
-			watchesMenu.DropDownItems.Add(newWatchListItem);
-			newWatchListItem.Click += NewList_Click;
-
-			_rightClickMenu = new();
-			_rightClickMenu.Popup += _rightClickMenu_Popup;
-			_rcAddressItem = new("Copy &Address: x");
-			_rightClickMenu.MenuItems.Add(_rcAddressItem);
-			_rcAddressItem.Click += _rcAddressItem_Click;
-
-			MenuItem deleteWatchItem = new("&Delete");
-			_rightClickMenu.MenuItems.Add(deleteWatchItem);
-			deleteWatchItem.Click += DeleteWatch_Click;
-
-			MenuItem editWatchItem = new("&Edit...");
-			_rightClickMenu.MenuItems.Add(editWatchItem);
-			editWatchItem.Click += EditWatch_Click;
-
-			MenuItem moveWatchItem = new("&Move");
-			_rightClickMenu.MenuItems.Add(moveWatchItem);
-			moveWatchItem.Click += MoveWatch_Click;
-
-			_resizeItem = new("Re&size");
-			_rightClickMenu.MenuItems.Add(_resizeItem);
-			_resizeItem.Click += ResizeItem_Click;
-			
-			MenuItem duplicateGroupItem = new("Duplicate...");
-			_rightClickMenu.MenuItems.Add(duplicateGroupItem);
-			duplicateGroupItem.Click += DuplicateGroup_Click;
-
-			_formRightClickMenu = new();
-			MenuItem newBasicWatchItem_rc = new("&New Watch...");
-			_formRightClickMenu.MenuItems.Add(newBasicWatchItem_rc);
-			newBasicWatchItem_rc.Click += NewWatchItem_Click;
-			MenuItem newWatchGroupItem_rc = new("New &Group...");
-			_formRightClickMenu.MenuItems.Add(newWatchGroupItem_rc);
-			newWatchGroupItem_rc.Click += NewGroup_Click;
-
-			_groupNewBasicWatchItem = newBasicWatchItem_rc.CloneMenu();
-			_groupNewGroupWatchItem = newWatchGroupItem_rc.CloneMenu();
-			_rightClickMenu.MenuItems.Add(_groupNewBasicWatchItem);
-			_rightClickMenu.MenuItems.Add(_groupNewGroupWatchItem);
-			_rightClickMenu.MenuItems.Add(_rcSeparator);
-
-			_formRightClickMenu.Popup += (_,_) => ClearRightClickContainer();
-			watchesMenu.DropDownOpened += (_,_) => ClearRightClickContainer();
-
-			this.ContextMenu = _formRightClickMenu;
-
+			InitializeCommonMenus();
 			ResumeLayout();
+		}
+
+		private void AddWindow(UserLayoutForm ulf)
+		{
+			_ulfs.Add(ulf);
+			ulf.FormClosed += (s, e) => _ulfs.Remove(ulf);
 		}
 
 		private void ClearRightClickContainer() => _rightClickedContainer = null;
@@ -119,9 +53,10 @@ namespace NDS_Watcher.Layout
 		public IContainer Clone(IContainer newParent)
 		{
 			// ??? Not sure if this is a thing that'll ever get used.
-			UserLayoutForm form = new(_parent);
+			UserLayoutForm form = new(_primaryWindow, _deps);
 			JsonObject json = ToJson();
 			form.LoadLayout(json);
+			AddWindow(form);
 
 			return form;
 		}
@@ -130,7 +65,7 @@ namespace NDS_Watcher.Layout
 		{
 			AddChild(container);
 			BeginDrag(container);
-			UpdateWatches(_parent.memoryApi);
+			UpdateWatches(_deps.Memory);
 			if (container.TopControl.Top == 0)
 				container.TopControl.Location = new(20, 20);
 			container.TopControl.BringToFront();
@@ -164,7 +99,7 @@ namespace NDS_Watcher.Layout
 			JsonObject json = JsonNode.Parse(jsonStr)?.AsObject() ?? throw new Exception("Invalid json");
 			LoadLayout(json);
 
-			_parent.Settings.RecentUserLayouts.Add(path);
+			Settings.RecentUserLayouts.Add(path);
 			filename = path;
 		}
 
@@ -180,9 +115,45 @@ namespace NDS_Watcher.Layout
 			JsonArray jChildren = json.GetArray("children");
 			for (int i = 0; i < jChildren.Count; i++)
 			{
-				IContainer child = LoadContainer(jChildren[i]!.EnsureObject(), this, _parent.Deps);
+				IContainer child = LoadContainer(jChildren[i]!.EnsureObject(), this, _deps);
 				AddChild(child);
 			}
+		}
+
+		private void LoadLibrary(string path)
+		{
+			_typeLibrary.libraries.Add(new(path));
+
+			_currentLibraries.Add(path);
+			_primaryWindow.lastOpenedLibraryDir = path;
+		}
+
+		private void LoadSymbols(string path)
+		{
+			// Should be fields on a single UserType for the globals....?
+			// If there are any issues with current system, regarding lack of parsing logic.
+			string[] fileContents = File.ReadAllLines(path);
+			foreach (string line in fileContents)
+			{
+				if (string.IsNullOrWhiteSpace(line)) continue;
+				string trimmed = line.Trim();
+
+				string[] parts = trimmed.Split(' ');
+				if (parts.Length != 3) throw new Exception($"Invalid symbol line: {trimmed}");
+
+				if (parts[0].StartsWith("0x")) parts[0] = parts[0].Substring(2);
+				uint address = Convert.ToUInt32(parts[0], 16);
+
+				FieldType type = _typeLibrary.GetType(parts[2]) ?? throw new Exception($"Unknown type {parts[2]}");
+				_deps.symbols.Add(parts[1], new Field() {
+					name = parts[1],
+					offset = address,
+					type = type
+				});
+			}
+
+			_currentSymbols.Add(path);
+			_primaryWindow.lastOpenedSymbolsFile = path;
 		}
 
 		private void Save(string path)
@@ -191,7 +162,7 @@ namespace NDS_Watcher.Layout
 			File.WriteAllText(path, json.ToJsonString(jsonOptions));
 
 			filename = path;
-			_parent.Settings.RecentUserLayouts.Add(path);
+			Settings.RecentUserLayouts.Add(path);
 		}
 
 		private IContainer GetContainerParent()
@@ -204,9 +175,9 @@ namespace NDS_Watcher.Layout
 
 		private void EditWatch(IWatch watch)
 		{
-			NW_WatchEditor editor = new(_parent.Deps, watch);
+			NW_WatchEditor editor = new(_deps, watch);
 			if (editor.ShowDialog() == DialogResult.OK)
-				UpdateWatches(_parent.Deps.memory);
+				UpdateWatches(_deps.Memory);
 		}
 
 		private IContainer? _draggedContainer;
