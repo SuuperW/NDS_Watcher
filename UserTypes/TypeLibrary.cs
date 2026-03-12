@@ -34,11 +34,13 @@ namespace NDS_Watcher
 			foreach (FieldType t in types)
 				knownTypes.Add(t.Name, t);
 
-			string tdpath = Path.Combine(directoryPath, "typedefs.txt");
+			string typesPath = Path.Combine(directoryPath, "types");
+
+			string tdpath = Path.Combine(typesPath, "typedefs.txt");
 			if (File.Exists(tdpath))
 				LoadTypedefs(tdpath);
 
-			foreach (string path in Directory.GetFiles(directoryPath, "*", SearchOption.AllDirectories))
+			foreach (string path in Directory.GetFiles(typesPath, "*", SearchOption.AllDirectories))
 			{
 				if (!path.EndsWith("typedefs.txt"))
 					LoadPlaceholderTypes(path);

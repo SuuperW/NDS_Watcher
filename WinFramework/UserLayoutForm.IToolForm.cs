@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text.Json.Nodes;
-
+using System.Windows.Forms;
 using BizHawk.Client.Common;
 using BizHawk.Client.EmuHawk;
 
@@ -22,48 +24,67 @@ namespace NDS_Watcher.Layout
 			get
 			{
 				JsonObject j = new();
-				j[nameof(NW_ToolSettings.RememberLastSession)] = Settings.RememberLastSession;
+				j["rememberLastSession"] = Settings.RememberLastSession;
+				j["autoLoadLibrarys"] = Settings.AutoLoadLibrarys;
 
 				JsonObject recentsJObj = new();
-				JsonArray recentsJArr = new();
+				JsonArray recentsJArr = new(); // type RecentFiles doesn't implement IEnumerable<string> ... so we are forced to inline JsonExt.SetArray!
 				for (int i = 0; i < Settings.RecentUserLayouts.Count; i++)
-					recentsJArr.Add(JsonValue.Create(Settings.RecentUserLayouts[i]));
-				recentsJObj.Add("List", recentsJArr);
-				recentsJObj.Add(nameof(NW_ToolSettings.RecentUserLayouts.AutoLoad), Settings.RecentUserLayouts.AutoLoad);
-				recentsJObj.Add(nameof(NW_ToolSettings.RecentUserLayouts.Frozen), Settings.RecentUserLayouts.Frozen);
-				recentsJObj.Add(nameof(NW_ToolSettings.RecentUserLayouts.MAX_RECENT_FILES), Settings.RecentUserLayouts.MAX_RECENT_FILES);
-				j[nameof(NW_ToolSettings.RecentUserLayouts)] = recentsJObj;
+					recentsJArr.Add(Settings.RecentUserLayouts[i]);
+				recentsJObj["list"] = recentsJArr;
+				recentsJObj["frozen"] = Settings.RecentUserLayouts.Frozen;
+				recentsJObj["max"] = Settings.RecentUserLayouts.MAX_RECENT_FILES;
+				j["recentLayouts"] = recentsJObj;
+
+				j.SetArray("lastLibrarys", Settings.LastLibrarySet);
+				j.SetArray("lastLayouts", Settings.LastSessionLayouts);
 
 				return j.ToJsonString(new() { WriteIndented = false });
 			}
 			set
 			{
-				JsonObject j = (JsonObject)JsonNode.Parse(value)!;
-				Settings.RememberLastSession = (bool)j[nameof(NW_ToolSettings.RememberLastSession)]!;
+				JsonObject j = JsonNode.Parse(value)!.EnsureObject();
+				Settings.RememberLastSession = j.GetBool("rememberLastSession", false);
+				Settings.AutoLoadLibrarys = j.GetBool("autoLoadLibrarys", true);
 
-				JsonObject? recentsJObj = j[nameof(NW_ToolSettings.RecentUserLayouts)]?.AsObject();
-				if (recentsJObj == null) return; // old settings
-				JsonArray recentsJArr = recentsJObj["List"]!.AsArray();
-				foreach (var jv in recentsJArr)
+				JsonNode? recents = j["recentLayouts"];
+				if (recents == null || recents.GetValueKind() != System.Text.Json.JsonValueKind.Object)
 				{
-					Settings.RecentUserLayouts.Add((string)jv!.AsValue()!);
+					Settings.RecentUserLayouts = new();
 				}
-				Settings.RecentUserLayouts.AutoLoad = (bool)recentsJObj[nameof(NW_ToolSettings.RecentUserLayouts.AutoLoad)]!;
-				Settings.RecentUserLayouts.Frozen = (bool)recentsJObj[nameof(NW_ToolSettings.RecentUserLayouts.Frozen)]!;
-				Settings.RecentUserLayouts.MAX_RECENT_FILES = (int)recentsJObj[nameof(NW_ToolSettings.RecentUserLayouts.MAX_RECENT_FILES)]!;
+				else
+				{
+					JsonObject recentsJObj = recents.AsObject();
+					JsonArray recentsJArr = recentsJObj.GetArray("list", true);
+					Settings.RecentUserLayouts.Frozen = false;
+					Settings.RecentUserLayouts.Clear();
+					foreach (var jv in recentsJArr)
+						Settings.RecentUserLayouts.Add((string)jv!.AsValue()!);
+					Settings.RecentUserLayouts.Frozen = j.GetBool("frozen", false);
+					Settings.RecentUserLayouts.MAX_RECENT_FILES = j.GetInt("max", Settings.RecentUserLayouts.MAX_RECENT_FILES);
+				}
+
+				Settings.LastLibrarySet = j.GetArray<string>("lastLibrarys", true).ToArray();
+				Settings.LastSessionLayouts = j.GetArray<string>("lastLayouts", true).ToArray();
 			}
 		}
-		private NW_ToolSettings Settings { get; } = new();
+
+		private bool _active = true;
+		private bool _hidden = false;
+		// We still need the original IsActive logic, because somehow FormClosed doesn't happen until after the next UpdateAfter.
+		public override bool IsActive => base.IsActive && _active;
+
+		private bool _userClosing;
+		private const int WM_SYSCOMMAND = 0x0112;
+		private const int SC_CLOSE = 0xF060;
+
+		private NW_ToolSettings _settings = new();
+		private NW_ToolSettings Settings => _primaryWindow._settings;
 
 
 		private MultiTypeLibrary _typeLibrary = new();
 		private List<UserLayoutForm> _ulfs = new();
 		private UserLayoutForm _primaryWindow;
-
-		// TODO: These two should be config persisted.
-		public string? lastOpenedLibraryDir;
-		public string? lastOpenedSymbolsFile;
-
 
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor.
 		public UserLayoutForm()
@@ -72,31 +93,12 @@ namespace NDS_Watcher.Layout
 			_primaryWindow = this;
 
 			SuspendLayout();
-			InitializeCommonMenus();
+			InitializeControls();
 			ResumeLayout();
 
-			if (false /*Settings.AutoLoadLibrary*/)
-			{
-				// todo
-			}
-			else
-			{
-				int clientWidth = ClientSize.Width;
-				int clientHeight = ClientSize.Height - _mainToolStrip!.Height;
-
-				_bigLoadButton = new()
-				{
-					Text = "Load library",
-					Top = 3 + _mainToolStrip.Height,
-					Left = 3,
-					Width = clientWidth - 6,
-					Height = clientHeight - 6,
-				};
-				_bigLoadButton.Click += LoadLibraryItem_Click;
-				Controls.Add(_bigLoadButton);
-			}
-
+			this.FormClosing += PrimaryWindow_FormClosing;
 			this.Shown += PrimaryWindow_Shown;
+			this.VisibleChanged += PrimaryWindow_VisibleChanged;
 
 			_deps = new(_primaryWindow)
 			{
@@ -107,12 +109,78 @@ namespace NDS_Watcher.Layout
 			_ulfs.Add(this);
 		}
 
+		protected override void WndProc(ref Message m)
+		{
+			// The CloseReason given by event args in FormClosing and FormClosed lies.
+			if (m.Msg == WM_SYSCOMMAND && ((int)m.WParam & 0xFFF0) == SC_CLOSE)
+				_userClosing = true;
+			base.WndProc(ref m);
+		}
+
+		private void PrimaryWindow_FormClosing(object sender, FormClosingEventArgs e)
+		{
+			if (_userClosing)
+			{
+				// We can't let our IExternalToolForm be disposed! (if any other windows exist)
+				if (_primaryWindow._ulfs.Count > 1)
+				{
+					e.Cancel = true;
+					this.Hide();
+					_hidden = true;
+					UserLayoutForm_FormClosed(sender, new(e.CloseReason));
+					_userClosing = false;
+				}
+			}
+			else
+			{
+				CloseTool();
+			}
+		}
+
 		private void PrimaryWindow_Shown(object sender, EventArgs e)
 		{
-			if (Settings.RememberLastSession)
+			if (Settings.RememberLastSession && Settings.LastSessionLayouts.Length > 0)
 			{
-				// todo
+				LoadLayout(Settings.LastSessionLayouts[0]);
+				for (int i = 1; i < Settings.LastSessionLayouts.Length; i++)
+				{
+					UserLayoutForm ulf = new(_primaryWindow);
+					ulf.LoadLayout(Settings.LastSessionLayouts[i]);
+					ulf.Show();
+					AddWindow(ulf);
+				}
 			}
+			else if (Settings.AutoLoadLibrarys && Settings.LastLibrarySet.Length > 0)
+			{
+				for (int i = 0; i < Settings.LastLibrarySet.Length; i++)
+				{
+					LoadLibrary(Settings.LastLibrarySet[i]);
+				}
+			}
+			else
+			{
+				_bigLoadButton.Visible = true;
+			}
+		}
+
+		private void PrimaryWindow_VisibleChanged(object sender, EventArgs e)
+		{
+			if (this.Visible && !_ulfs.Contains(this))
+			{
+				// re-opening by telling BizHawk to open the tool when another window was already open
+				this.Hide();
+				_ulfs[0].BringToFront();
+			}
+		}
+
+		private void CloseTool()
+		{
+			if (_primaryWindow != this) throw new Exception("Only the primary window can close the tool!");
+			if (!_active) return; // already closed
+
+			Settings.LastSessionLayouts = _ulfs.Where(static f => f.filename != null).Select(static f => f.filename!).ToArray();
+			Settings.LastLibrarySet = _ulfs[_ulfs.Count - 1]._currentLibraries.ToArray();
+			_active = false;
 		}
 
 		protected override void UpdateAfter()

@@ -20,7 +20,6 @@ namespace NDS_Watcher.Layout
 		private string? filename;
 
 		private List<string> _currentLibraries = [];
-		private List<string> _currentSymbols = [];
 
 		private JsonSerializerOptions jsonOptions = new()
 		{
@@ -31,21 +30,42 @@ namespace NDS_Watcher.Layout
 		};
 
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
-		public UserLayoutForm(UserLayoutForm primaryWindow, WatchDependencys deps)
+		public UserLayoutForm(UserLayoutForm primaryWindow)
 #pragma warning restore CS8618
 		{
 			_primaryWindow = primaryWindow;
-			_deps = deps;
+			_deps = new(_primaryWindow)
+			{
+				symbols = new(),
+				typeLibrary = _typeLibrary
+			};
 
 			SuspendLayout();
-			InitializeCommonMenus();
+			InitializeControls();
 			ResumeLayout();
+
+			this.FormClosed += UserLayoutForm_FormClosed;
+		}
+
+		private void UserLayoutForm_FormClosed(object sender, FormClosedEventArgs e)
+		{
+			if (_primaryWindow.IsDisposed) return;
+			if (!_primaryWindow._ulfs.Contains(this))
+			{
+				if (!_hidden) throw new Exception("???");
+				else return;
+			}
+			
+			// Close before removing, so it can see this form as the last layout.
+			if (_primaryWindow._ulfs.Count == 1)
+				_primaryWindow.CloseTool();
+			_primaryWindow._ulfs.Remove(this);
 		}
 
 		private void AddWindow(UserLayoutForm ulf)
 		{
-			_ulfs.Add(ulf);
-			ulf.FormClosed += (s, e) => _ulfs.Remove(ulf);
+			_primaryWindow._ulfs.Add(ulf);
+			ulf.FormClosed += (s, e) => _primaryWindow._ulfs.Remove(ulf);
 		}
 
 		private void ClearRightClickContainer() => _rightClickedContainer = null;
@@ -53,7 +73,7 @@ namespace NDS_Watcher.Layout
 		public IContainer Clone(IContainer newParent)
 		{
 			// ??? Not sure if this is a thing that'll ever get used.
-			UserLayoutForm form = new(_primaryWindow, _deps);
+			UserLayoutForm form = new(_primaryWindow);
 			JsonObject json = ToJson();
 			form.LoadLayout(json);
 			AddWindow(form);
@@ -112,6 +132,13 @@ namespace NDS_Watcher.Layout
 				RemoveChild(_topLevelWatchContainers[_topLevelWatchContainers.Count - 1]);
 
 			ClientSize = new(json.GetInt("width", ClientSize.Width), json.GetInt("height", ClientSize.Height));
+
+			_typeLibrary.libraries.Clear();
+			_currentLibraries.Clear();
+			_deps.symbols = new();
+			foreach (string library in json.GetArray<string>("librarys", true))
+				LoadLibrary(library);
+
 			JsonArray jChildren = json.GetArray("children");
 			for (int i = 0; i < jChildren.Count; i++)
 			{
@@ -125,13 +152,25 @@ namespace NDS_Watcher.Layout
 			_typeLibrary.libraries.Add(new(path));
 
 			_currentLibraries.Add(path);
-			_primaryWindow.lastOpenedLibraryDir = path;
+
+			string symbolsPath = Path.Combine(path, "symbols.txt");
+			if (File.Exists(symbolsPath))
+				LoadSymbols(symbolsPath);
+			else
+			{
+				symbolsPath = Path.Combine(path, "symbols");
+				if (Directory.Exists(symbolsPath))
+				{
+					foreach (string spath in Directory.GetFiles(symbolsPath, "*", SearchOption.AllDirectories))
+						LoadSymbols(spath);
+				}
+			}
+
+			UpdateUIAfterLibraryLoad();
 		}
 
 		private void LoadSymbols(string path)
 		{
-			// Should be fields on a single UserType for the globals....?
-			// If there are any issues with current system, regarding lack of parsing logic.
 			string[] fileContents = File.ReadAllLines(path);
 			foreach (string line in fileContents)
 			{
@@ -151,9 +190,6 @@ namespace NDS_Watcher.Layout
 					type = type
 				});
 			}
-
-			_currentSymbols.Add(path);
-			_primaryWindow.lastOpenedSymbolsFile = path;
 		}
 
 		private void Save(string path)

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Windows.Forms;
 
 using BizHawk.Client.Common;
@@ -17,6 +18,8 @@ namespace NDS_Watcher.Layout
 
 		private ToolStripMenuItem _saveItem;
 		private ToolStripMenuItem _saveAsItem;
+		private ToolStripMenuItem _newWindowWithLibrarysItem;
+		private ToolStripMenuItem _newWindowItem;
 
 		private MenuItem _rcAddressItem;
 		private MenuItem _groupNewBasicWatchItem;
@@ -24,18 +27,16 @@ namespace NDS_Watcher.Layout
 		private MenuItem _resizeItem;
 
 		private ToolStripMenuItem _rememberSessionMenuItem;
-		private ToolStripMenuItem _loadSymbolsItem;
-		private ToolStripMenuItem _unloadSymbolsItem;
-		private ToolStripMenuItem _newWindowItem;
+		private ToolStripMenuItem _autoLoadLibrarysMenuItem;
 
 		private MenuItem _rcSeparator = new("-");
 		private List<MenuItem> _rcContainerItems = new();
 
 		private ContextMenu _formRightClickMenu;
 
-		private Button? _bigLoadButton;
+		private Button _bigLoadButton;
 
-		private void InitializeCommonMenus()
+		private void InitializeControls()
 		{
 			_mainToolStrip = new();
 			Controls.Add(_mainToolStrip);
@@ -44,6 +45,20 @@ namespace NDS_Watcher.Layout
 			MakeWatchesMenu();
 			MakeSettingsMenu();
 			MakeRightClickMenu();
+
+			int clientWidth = ClientSize.Width;
+			int clientHeight = ClientSize.Height - _mainToolStrip!.Height;
+
+			_bigLoadButton = new()
+			{
+				Text = "Load library",
+				Top = 3 + _mainToolStrip.Height,
+				Left = 3,
+				Width = clientWidth - 6,
+				Height = clientHeight - 6,
+			};
+			_bigLoadButton.Click += LoadLibraryItem_Click;
+			Controls.Add(_bigLoadButton);
 		}
 
 		private void MakeFileMenu()
@@ -57,9 +72,9 @@ namespace NDS_Watcher.Layout
 			_saveAsItem = new("S&ave layout as...");
 			fileMenu.DropDownItems.Add(_saveAsItem);
 			_saveAsItem.Click += SaveAsItem_Click;
-			ToolStripMenuItem loadItem = new("&Load layout...");
-			fileMenu.DropDownItems.Add(loadItem);
-			loadItem.Click += LoadItem_Click;
+			ToolStripMenuItem loadLayoutItem = new("&Load layout...");
+			fileMenu.DropDownItems.Add(loadLayoutItem);
+			loadLayoutItem.Click += LoadLayoutItem_Click;
 			RecentExt.MakeItem(Settings.RecentUserLayouts, fileMenu, this, LoadLayout);
 
 			_saveItem.Enabled = false;
@@ -71,20 +86,16 @@ namespace NDS_Watcher.Layout
 			ToolStripMenuItem loadLibraryItem = new("&Open types library");
 			fileMenu.DropDownItems.Add(loadLibraryItem);
 			loadLibraryItem.Click += LoadLibraryItem_Click;
-			_loadSymbolsItem = new("&Load symbols");
-			fileMenu.DropDownItems.Add(_loadSymbolsItem);
-			_loadSymbolsItem.Enabled = false;
-			_loadSymbolsItem.Click += LoadSymbolsItem_Click;
-			_unloadSymbolsItem = new("&Unload all symbols");
-			fileMenu.DropDownItems.Add(_unloadSymbolsItem);
-			_unloadSymbolsItem.Enabled = false;
-			_unloadSymbolsItem.Click += UnloadSymbolsItem_Click;
 
 			// window
 			_newWindowItem = new("&New Window");
 			fileMenu.DropDownItems.Add(_newWindowItem);
 			_newWindowItem.Click += NewWindowItem_Click;
 			_newWindowItem.Enabled = false;
+			_newWindowWithLibrarysItem = new("New window &with librarys");
+			fileMenu.DropDownItems.Add(_newWindowWithLibrarysItem);
+			_newWindowWithLibrarysItem.Enabled = false;
+			_newWindowWithLibrarysItem.Click += NewWindowWithLibrarysItem_Click;
 		}
 
 		private void MakeWatchesMenu()
@@ -111,11 +122,16 @@ namespace NDS_Watcher.Layout
 		private void MakeSettingsMenu()
 		{
 			ToolStripMenuItem settingsMenu = new("&Settings");
+			_mainToolStrip.Items.Add(settingsMenu);
+			settingsMenu.DropDownOpened += SettingsMenu_DropDownOpened;
+
 			_rememberSessionMenuItem = new("Remember session");
 			_rememberSessionMenuItem.Click += RememberSessionMenuItem_Click;
-			settingsMenu.DropDownOpened += SettingsMenu_DropDownOpened;
 			settingsMenu.DropDownItems.Add(_rememberSessionMenuItem);
-			_mainToolStrip.Items.Add(settingsMenu);
+
+			_autoLoadLibrarysMenuItem = new("&Autoload librarys");
+			_autoLoadLibrarysMenuItem.Click += AutoloadLibrarysMenuItem_Click;
+			settingsMenu.DropDownItems.Add(_autoLoadLibrarysMenuItem);
 
 			// other settings will be set only on the main window, by BizHawk
 		}
@@ -258,14 +274,14 @@ namespace NDS_Watcher.Layout
 			throw new NotImplementedException();
 		}
 
-		private void LoadItem_Click(object sender, EventArgs e)
+		private void LoadLayoutItem_Click(object sender, EventArgs e)
 		{
 			string mostRecent = Settings.RecentUserLayouts.MostRecent;
 			string initialPath;
 			if (mostRecent.Length > 0)
 				initialPath = Path.GetDirectoryName(mostRecent);
 			else
-				initialPath = GetInitialSymbolDirectory();
+				initialPath = Config!.PathEntries.ExternalToolsAbsolutePath();
 
 			OpenFileDialog ofd = new()
 			{
@@ -285,12 +301,12 @@ namespace NDS_Watcher.Layout
 			if (mostRecent.Length > 0)
 				initialPath = Path.GetDirectoryName(mostRecent);
 			else
-				initialPath = GetInitialSymbolDirectory();
+				initialPath = Config!.PathEntries.ExternalToolsAbsolutePath();
 
 			SaveFileDialog sfd = new()
 			{
 				InitialDirectory = initialPath,
-				Filter = "Layout files|*.nwl",
+				Filter = "JSON files|*.json",
 			};
 			if (sfd.ShowDialog() == DialogResult.Cancel)
 				return;
@@ -337,10 +353,7 @@ namespace NDS_Watcher.Layout
 
 		private string GetInitialLibraryDirectory()
 		{
-			if (_currentLibraries.Count != 0)
-				return Directory.GetParent(_currentLibraries[_currentLibraries.Count - 1]).FullName;
-
-			string? last = _primaryWindow.lastOpenedLibraryDir;
+			string? last = _currentLibraries.LastOrDefault() ?? Settings.LastLibrarySet.LastOrDefault();
 			if (last != null)
 				return Directory.GetParent(last).FullName;
 			else
@@ -359,45 +372,20 @@ namespace NDS_Watcher.Layout
 
 			// load library
 			LoadLibrary(dialog.FileName);
-
-			// update UI
-			UpdateUIAfterLibraryLoad();
-		}
-
-		public string GetInitialSymbolDirectory()
-		{
-			if (_currentSymbols.Count != 0)
-				return Directory.GetParent(_currentSymbols[_currentSymbols.Count - 1]).FullName;
-			
-			string? last = _primaryWindow.lastOpenedSymbolsFile;
-			if (last != null)
-				return Directory.GetParent(last).FullName;
-			else
-				return Config!.PathEntries.ExternalToolsAbsolutePath();
-		}
-		private void LoadSymbolsItem_Click(object sender, EventArgs e)
-		{
-			// get file from user
-			Microsoft.WindowsAPICodePack.Dialogs.CommonOpenFileDialog dialog = new()
-			{
-				InitialDirectory = GetInitialSymbolDirectory(),
-			};
-			if (dialog.ShowDialog() == Microsoft.WindowsAPICodePack.Dialogs.CommonFileDialogResult.Cancel)
-				return;
-
-			// load library
-			LoadSymbols(dialog.FileName);
-		}
-
-		private void UnloadSymbolsItem_Click(object sender, EventArgs e)
-		{
-			_deps.symbols = new();
-			_currentSymbols.Clear();
 		}
 
 		private void NewWindowItem_Click(object sender, EventArgs e)
 		{
-			UserLayoutForm ulf = new(_primaryWindow, _deps);
+			UserLayoutForm ulf = new(_primaryWindow);
+			ulf.Show();
+			AddWindow(ulf);
+		}
+
+		private void NewWindowWithLibrarysItem_Click(object sender, EventArgs e)
+		{
+			UserLayoutForm ulf = new(_primaryWindow);
+			foreach (string libraryPath in _currentLibraries)
+				ulf.LoadLibrary(libraryPath);
 			ulf.Show();
 			AddWindow(ulf);
 		}
@@ -405,22 +393,23 @@ namespace NDS_Watcher.Layout
 		private void SettingsMenu_DropDownOpened(object sender, EventArgs e)
 		{
 			_rememberSessionMenuItem.Checked = Settings.RememberLastSession;
+			_autoLoadLibrarysMenuItem.Checked = Settings.AutoLoadLibrarys;
 		}
 
 		private void RememberSessionMenuItem_Click(object sender, EventArgs e)
 		{
 			Settings.RememberLastSession = !Settings.RememberLastSession;
-			if (Settings.RememberLastSession)
-			{
-				// todo
-			}
+		}
+
+		private void AutoloadLibrarysMenuItem_Click(object sender, EventArgs e)
+		{
+			Settings.AutoLoadLibrarys = !Settings.AutoLoadLibrarys;
 		}
 		#endregion
 
 		private void UpdateUIAfterLibraryLoad()
 		{
-			_loadSymbolsItem.Enabled = true;
-			_unloadSymbolsItem.Enabled = true;
+			_newWindowWithLibrarysItem.Enabled = true;
 			_watchesMenu.Enabled = true;
 			_saveAsItem.Enabled = true;
 			_saveItem.Enabled = true;

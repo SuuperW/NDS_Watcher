@@ -81,6 +81,7 @@ namespace NDS_Watcher.Layout
 			j["version"] = 3;
 			j["width"] = ClientSize.Width;
 			j["height"] = ClientSize.Height;
+			j.SetArray("librarys", _currentLibraries);
 
 			JsonArray jChildren = new();
 			foreach (IContainer child in _topLevelWatchContainers)

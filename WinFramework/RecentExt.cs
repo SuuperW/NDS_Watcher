@@ -10,7 +10,7 @@ namespace NDS_Watcher
 	{
 		public static void MakeItem(RecentFiles recents, ToolStripMenuItem parentMenu, IDialogParent dialogParent, Action<string> loadCallback)
 		{
-			ToolStripMenuItem recentItem = new("&Recent fiels");
+			ToolStripMenuItem recentItem = new("&Recent files");
 			parentMenu.DropDownItems.Add(recentItem);
 			void thing()
 			{
@@ -18,7 +18,8 @@ namespace NDS_Watcher
 				recentItem.DropDownItems.Clear();
 				foreach (ToolStripItem item in items)
 				{
-					recentItem.DropDownItems.Add(item);
+					if (!item.Text.Contains("Autoload"))
+						recentItem.DropDownItems.Add(item);
 				}
 			}
 			thing();
