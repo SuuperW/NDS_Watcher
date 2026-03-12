@@ -29,7 +29,7 @@ namespace NDS_Watcher.Layout
 			control.MouseMove += Container_MouseMove;
 			control.DoubleClick += Container_DoubleClick;
 
-			control.ContextMenu = _rightClickMenu;
+			control.ContextMenuStrip = _rightClickMenu;
 		}
 
 		public void AddChild(IContainer container)

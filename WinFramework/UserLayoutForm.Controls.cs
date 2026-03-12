@@ -13,7 +13,8 @@ namespace NDS_Watcher.Layout
 	public partial class UserLayoutForm
 	{
 		private MenuStrip _mainToolStrip;
-		private ContextMenu _rightClickMenu;
+		private ContextMenuStrip _rightClickMenu;
+		private List<ToolStripItem> _rightClickMenuWatchItems;
 		private ToolStripMenuItem _watchesMenu;
 
 		private ToolStripMenuItem _saveItem;
@@ -21,18 +22,16 @@ namespace NDS_Watcher.Layout
 		private ToolStripMenuItem _newWindowWithLibrarysItem;
 		private ToolStripMenuItem _newWindowItem;
 
-		private MenuItem _rcAddressItem;
-		private MenuItem _groupNewBasicWatchItem;
-		private MenuItem _groupNewGroupWatchItem;
-		private MenuItem _resizeItem;
+		private ToolStripMenuItem _rcAddressItem;
+		private ToolStripMenuItem _resizeItem;
 
 		private ToolStripMenuItem _rememberSessionMenuItem;
 		private ToolStripMenuItem _autoLoadLibrarysMenuItem;
 
-		private MenuItem _rcSeparator = new("-");
-		private List<MenuItem> _rcContainerItems = new();
+		private ToolStripItem _rcSeparator = new ToolStripSeparator();
+		private List<ToolStripItem> _rcContainerItems = new();
 
-		private ContextMenu _formRightClickMenu;
+		private ContextMenuStrip _formRightClickMenu;
 
 		private Button _bigLoadButton;
 
@@ -102,21 +101,11 @@ namespace NDS_Watcher.Layout
 		{
 			_watchesMenu = new("&Watches");
 			_mainToolStrip.Items.Add(_watchesMenu);
-			ToolStripMenuItem newWatchItem = new("&New Watch...");
-			_watchesMenu.DropDownItems.Add(newWatchItem);
-			newWatchItem.Click += NewWatchItem_Click;
-			ToolStripMenuItem newAllocWatchItem = new("New &Allocation Watch...");
-			//_watchesMenu.DropDownItems.Add(newAllocWatchItem);
-			newAllocWatchItem.Click += NewAllocWatchItem_Click;
-			ToolStripMenuItem newWatchGroupItem = new("New &Group...");
-			_watchesMenu.DropDownItems.Add(newWatchGroupItem);
-			newWatchGroupItem.Click += NewGroup_Click;
-			ToolStripMenuItem newWatchListItem = new("New &List");
-			_watchesMenu.DropDownItems.Add(newWatchListItem);
-			newWatchListItem.Click += NewList_Click;
-
 			_watchesMenu.DropDownOpened += (_,_) => ClearRightClickContainer();
 			_watchesMenu.Enabled = false;
+
+			foreach (ToolStripItem item in MakeWatchCreationItems())
+				_watchesMenu.DropDownItems.Add(item);
 		}
 
 		private void MakeSettingsMenu()
@@ -139,56 +128,63 @@ namespace NDS_Watcher.Layout
 		private void MakeRightClickMenu()
 		{
 			_rightClickMenu = new();
-			_rightClickMenu.Popup += _rightClickMenu_Popup;
+			_rightClickMenu.Opened += _rightClickMenu_Popup;
 			_rcAddressItem = new("Copy &Address: x");
-			_rightClickMenu.MenuItems.Add(_rcAddressItem);
+			_rightClickMenu.Items.Add(_rcAddressItem);
 			_rcAddressItem.Click += _rcAddressItem_Click;
 
-			MenuItem deleteWatchItem = new("&Delete");
-			_rightClickMenu.MenuItems.Add(deleteWatchItem);
+			ToolStripMenuItem deleteWatchItem = new("&Delete");
+			_rightClickMenu.Items.Add(deleteWatchItem);
 			deleteWatchItem.Click += DeleteWatch_Click;
 
-			MenuItem editWatchItem = new("&Edit...");
-			_rightClickMenu.MenuItems.Add(editWatchItem);
+			ToolStripMenuItem editWatchItem = new("&Edit...");
+			_rightClickMenu.Items.Add(editWatchItem);
 			editWatchItem.Click += EditWatch_Click;
 
-			MenuItem moveWatchItem = new("&Move");
-			_rightClickMenu.MenuItems.Add(moveWatchItem);
+			ToolStripMenuItem moveWatchItem = new("&Move");
+			_rightClickMenu.Items.Add(moveWatchItem);
 			moveWatchItem.Click += MoveWatch_Click;
 
 			_resizeItem = new("Re&size");
-			_rightClickMenu.MenuItems.Add(_resizeItem);
+			_rightClickMenu.Items.Add(_resizeItem);
 			_resizeItem.Click += ResizeItem_Click;
 			
-			MenuItem duplicateGroupItem = new("Duplicate...");
-			_rightClickMenu.MenuItems.Add(duplicateGroupItem);
+			ToolStripMenuItem duplicateGroupItem = new("Duplicate...");
+			_rightClickMenu.Items.Add(duplicateGroupItem);
 			duplicateGroupItem.Click += DuplicateGroup_Click;
 
 			_formRightClickMenu = new();
-			MenuItem newBasicWatchItem_rc = new("&New Watch...");
-			_formRightClickMenu.MenuItems.Add(newBasicWatchItem_rc);
-			newBasicWatchItem_rc.Click += NewWatchItem_Click;
-			MenuItem newWatchGroupItem_rc = new("New &Group...");
-			_formRightClickMenu.MenuItems.Add(newWatchGroupItem_rc);
-			newWatchGroupItem_rc.Click += NewGroup_Click;
+			foreach (ToolStripItem item in MakeWatchCreationItems())
+				_formRightClickMenu.Items.Add(item);
 
-			_groupNewBasicWatchItem = newBasicWatchItem_rc.CloneMenu();
-			_groupNewGroupWatchItem = newWatchGroupItem_rc.CloneMenu();
-			_rightClickMenu.MenuItems.Add(_groupNewBasicWatchItem);
-			_rightClickMenu.MenuItems.Add(_groupNewGroupWatchItem);
-			_rightClickMenu.MenuItems.Add(_rcSeparator);
+			_rightClickMenuWatchItems = MakeWatchCreationItems();
+			_rightClickMenuWatchItems.Insert(0, new ToolStripSeparator());
+			foreach (ToolStripItem item in _rightClickMenuWatchItems)
+				_rightClickMenu.Items.Add(item);
+			_rightClickMenu.Items.Add(_rcSeparator);
 
-			_formRightClickMenu.Popup += (_,_) => ClearRightClickContainer();
-			this.ContextMenu = _formRightClickMenu;
+			_formRightClickMenu.Opened += (_,_) => ClearRightClickContainer();
+			this.ContextMenuStrip = _formRightClickMenu;
+		}
+
+		private List<ToolStripItem> MakeWatchCreationItems()
+		{
+			List<ToolStripItem> list = new();
+			list.Add(new ToolStripMenuItem("&New Watch...", null, NewWatchItem_Click));
+			//list.Add(new ToolStripMenuItem("New &Allocation Watch...", null, NewAllocWatchItem_Click));
+			list.Add(new ToolStripMenuItem("New &Group...", null, NewGroup_Click));
+			list.Add(new ToolStripMenuItem("New &List", null, NewList_Click));
+
+			return list;
 		}
 
 		#region "Right-click"
 		private void MakeNewRightClickItem()
 		{
 			int index = _rcContainerItems.Count;
-			MenuItem item = new("", (_,_) => _rightClickedContainer!.MenuActions[index].Action());
+			ToolStripMenuItem item = new("", null, (_,_) => _rightClickedContainer!.MenuActions[index].Action());
 			_rcContainerItems.Add(item);
-			_rightClickMenu.MenuItems.Add(item);
+			_rightClickMenu.Items.Add(item);
 		}
 
 		private void _rightClickMenu_Popup(object sender, EventArgs e)
@@ -206,9 +202,10 @@ namespace NDS_Watcher.Layout
 			}
 
 			_resizeItem.Visible = _rightClickedContainer is WatchGroupContainer or WatchListContainer;
-			_groupNewBasicWatchItem.Visible
-				= _groupNewGroupWatchItem.Visible
-				= _rightClickedContainer is WatchGroupContainer;
+
+			bool watchItemsVisible = _rightClickedContainer is WatchGroupContainer;
+			foreach (ToolStripItem item in _rightClickMenuWatchItems)
+				item.Visible = watchItemsVisible;
 
 			if (_rightClickedContainer.MenuActions.Count == 0)
 			{
