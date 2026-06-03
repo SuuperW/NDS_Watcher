@@ -152,9 +152,19 @@ namespace NDS_Watcher.Layout
 			}
 			else if (Settings.AutoLoadLibrarys && Settings.LastLibrarySet.Length > 0)
 			{
-				for (int i = 0; i < Settings.LastLibrarySet.Length; i++)
+				try
 				{
-					LoadLibrary(Settings.LastLibrarySet[i]);
+					for (int i = 0; i < Settings.LastLibrarySet.Length; i++)
+					{
+						LoadLibrary(Settings.LastLibrarySet[i]);
+					}
+				}
+				catch (Exception ex)
+				{
+					MessageBox.Show("Failed to auto-load library.\n" + ex.Message, "error");
+					_bigLoadButton.Visible = true;
+					_typeLibrary = new();
+					_currentLibraries = new();
 				}
 			}
 			else
