@@ -1,0 +1,5 @@
+[union] spa_emitter_t/anon_20 0x4
+fields 3
+u32 userWorkU32
+u16[2] userWorkU16
+u8[4] userWorkU8

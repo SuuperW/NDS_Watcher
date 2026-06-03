@@ -1,0 +1,5 @@
+r2d_race_mode_top_hud_state_t 0xc
+fields 3
+r2d_race_mode_top_hud_state_t/anon_37 
+s32 mrTargetValue
+bool32 ghostAvailable

@@ -1,0 +1,3 @@
+colliderType 0x1
+fields 1
+colliderType/anon_33 

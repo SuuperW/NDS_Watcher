@@ -7,7 +7,7 @@ u16 field216
 DWCAccFriendData exchangeToken
 u8[4] unlockBits
 u8:4 field228
-u8:4 _
+u8:4 
 u8 field229
 u8 field22A
 u8 field22B

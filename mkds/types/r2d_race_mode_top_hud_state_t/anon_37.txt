@@ -1,0 +1,6 @@
+[union] r2d_race_mode_top_hud_state_t/anon_37 0x4
+fields 4
+r2d_race_mode_top_hud_state_t/anon_38 
+r2d_race_mode_top_hud_state_t/anon_39 
+s32 place
+s32 mrCurrentValue

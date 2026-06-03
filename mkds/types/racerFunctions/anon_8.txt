@@ -1,0 +1,11 @@
+racerFunctions/anon_8 0x24
+fields 9
+racerFunction func1
+racerFunction oob
+racerFunction eachFrame1
+racerFunction eachFrame2
+racerFunction eachFrame0
+racerFunction func6
+racerFunction func7
+racerFunction func8
+racerFunction func9

@@ -1,0 +1,36 @@
+spa_emitter_t 0x9c
+fields 34
+spa_list_link_t listLink
+spa_list_t mainParticleList
+spa_list_t childParticleList
+spa_emitter_data_t* emitterData
+spa_emitter_t/anon_18 
+VecFx32 position
+VecFx32 velocity
+VecFx32 particleVelocity
+u16 age
+fx16 lastEmissionFraction
+VecFx16 axis
+u16 particleRotation
+fx32 emissionCount
+fx32 radius
+fx32 length
+fx32 particlePosVeloMag
+fx32 particleAxisVeloMag
+fx32 particleScale
+u16 particleLifetime
+GXRgb color
+fx32 collisionPlaneYOverride
+fx16 texS
+fx16 texT
+fx16 childTexS
+fx16 childTexT
+u32:8 emissionInterval
+u32:8 particleAlpha
+u32:3 updateMoment
+u32:13 field80Unk2
+VecFx16 axisRight
+VecFx16 axisUp
+spa_emitter_callback_func_t callbackFunc
+u32 userData
+spa_emitter_t/anon_20 

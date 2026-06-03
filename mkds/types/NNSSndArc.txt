@@ -1,0 +1,9 @@
+NNSSndArc 0x90
+fields 7
+NNSSndArcHeader header
+BOOL file_open
+FSFile file
+FSFileID fileId
+NNSSndArcFat* fat
+NNSSndArcSymbol* symbol
+NNSSndArcInfo* info

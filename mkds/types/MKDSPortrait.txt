@@ -1,4 +1,4 @@
-enum MKDSPortrait 0x4
+[enum] MKDSPortrait 0x4
 values 2
 PORTRAIT_MEDIUM 0
 PORTRAIT_LARGE 1

@@ -1,0 +1,4 @@
+[union] FSDirEntry/anon_14 0xc
+fields 2
+FSFileID file_id
+FSDirPos dir_id

@@ -1,0 +1,10 @@
+FSFile 0x48
+fields 8
+FSFileLink link
+FSArchive* arc
+u32 stat
+FSCommandType command
+FSResult error
+OSThreadQueue[1] queue
+FSFile/anon_10 prop
+FSFile/anon_13 arg

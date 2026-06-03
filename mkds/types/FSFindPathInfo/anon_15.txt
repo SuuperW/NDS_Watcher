@@ -1,0 +1,4 @@
+[union] FSFindPathInfo/anon_15 0x4
+fields 2
+FSFileID* file
+FSDirPos* dir

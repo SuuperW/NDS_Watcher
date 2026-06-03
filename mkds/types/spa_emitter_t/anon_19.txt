@@ -1,0 +1,8 @@
+spa_emitter_t/anon_19 0x4
+fields 6
+u32:1 shouldDie
+u32:1 disableEmission
+u32:1 disableUpdates
+u32:1 disableRendering
+u32:1 startedEmitting
+u32:27 

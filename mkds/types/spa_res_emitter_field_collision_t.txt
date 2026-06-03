@@ -1,0 +1,6 @@
+spa_res_emitter_field_collision_t 0x8
+fields 4
+fx32 collisionPlaneY
+fx16 bounceCoef
+u16:2 behavior
+u16:14 

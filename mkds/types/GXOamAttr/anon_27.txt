@@ -1,0 +1,6 @@
+GXOamAttr/anon_27 0x4
+fields 4
+u32:10 charNo
+u32:2 priority
+u32:4 cParam
+u32:16 _2

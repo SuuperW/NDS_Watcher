@@ -1,4 +1,4 @@
-enum MKDSOverlayRelatedNum 0x4
+[enum] MKDSOverlayRelatedNum 0x4
 values 5
 MKDS_OVERLAYRELATEDNUM_0 0
 MKDS_OVERLAYRELATEDNUM_1 1

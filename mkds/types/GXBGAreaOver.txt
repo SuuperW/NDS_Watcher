@@ -1,0 +1,4 @@
+[enum] GXBGAreaOver 0x4
+values 2
+GX_BG_AREAOVER_XLU 0
+GX_BG_AREAOVER_REPEAT 1

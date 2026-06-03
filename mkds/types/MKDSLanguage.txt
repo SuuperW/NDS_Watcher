@@ -1,4 +1,4 @@
-enum MKDSLanguage 0x4
+[enum] MKDSLanguage 0x4
 values 7
 MKDS_LANGUAGE_JA 0
 MKDS_LANGUAGE_US 1

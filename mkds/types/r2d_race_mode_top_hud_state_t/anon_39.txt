@@ -1,0 +1,3 @@
+r2d_race_mode_top_hud_state_t/anon_39 0x2
+fields 1
+u16 mgShineCount

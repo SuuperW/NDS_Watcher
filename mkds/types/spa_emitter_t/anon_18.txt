@@ -1,0 +1,4 @@
+[union] spa_emitter_t/anon_18 0x4
+fields 2
+u32 flags
+spa_emitter_t/anon_19 

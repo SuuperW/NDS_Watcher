@@ -1,0 +1,6 @@
+[enum] SwoopState 0x4
+values 4
+SWOOP_STATE_0 0
+SWOOP_STATE_1 1
+SWOOP_STATE_2 2
+SWOOP_STATE_3 3

@@ -1,0 +1,4 @@
+[union] racerFunctions/anon_7 0x24
+fields 2
+racerFunction[9] funcs
+racerFunctions/anon_8 

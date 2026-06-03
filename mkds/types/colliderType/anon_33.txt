@@ -1,0 +1,4 @@
+[union] colliderType/anon_33 0x1
+fields 2
+u8 flags
+colliderType/anon_34 

@@ -1,4 +1,4 @@
-enum MKDSArchive 0x4
+[enum] MKDSArchive 0x4
 values 20
 ARC_MAINRACE 0
 ARC_MAIN2D 1

@@ -1,0 +1,4 @@
+[enum] Piranha_plantFireState 0x4
+values 2
+PIRANHA_PLANT_FIRE_STATE_0 0
+PIRANHA_PLANT_FIRE_STATE_1 1

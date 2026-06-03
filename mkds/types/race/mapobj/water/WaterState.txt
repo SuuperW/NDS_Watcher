@@ -1,6 +1,0 @@
-enum WaterState 0x4
-values 4
-WATER_STATE_0 0
-WATER_STATE_1 1
-WATER_STATE_2 2
-WATER_STATE_3 3

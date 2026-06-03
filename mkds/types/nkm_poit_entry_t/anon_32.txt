@@ -1,0 +1,4 @@
+nkm_poit_entry_t/anon_32 0x4
+fields 2
+s16 unknown2_s16
+s16 unknown2_s16_hi

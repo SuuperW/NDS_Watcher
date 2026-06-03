@@ -1,0 +1,6 @@
+FSDirEntry 0x94
+fields 4
+FSDirEntry/anon_14 
+u32 is_directory
+u32 name_len
+s8[128] name

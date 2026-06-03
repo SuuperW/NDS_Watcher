@@ -1,0 +1,6 @@
+FSFile/anon_11 0x10
+fields 4
+u32 own_id
+u32 top
+u32 bottom
+u32 pos

@@ -1,0 +1,12 @@
+spa_res_emitter_alphaanim_t 0x8
+fields 10
+u16:5 initialAlpha
+u16:5 peakAlpha
+u16:5 endingAlpha
+u16:1 
+u16:8 randomness
+u16:1 loop
+u16:7 
+u8 inCompletedTiming
+u8 outStartTiming
+u16 padding

@@ -1,5 +1,0 @@
-enum IballState 0x4
-values 3
-IBALL_STATE_0 0
-IBALL_STATE_1 1
-IBALL_STATE_2 2

@@ -1,0 +1,11 @@
+triangle_collision_data/anon_36 0x2
+fields 9
+u8:1 unknownBit1
+u8:1 shadow
+u8:2 light
+u8:1 unknownBit10
+u8:3 unknownBits
+u8:5 type
+u8:1 unknownBit2000
+u8:1 unknownBit4000
+u8:1 unknownBit8000

@@ -1,0 +1,4 @@
+[enum] NKMAreaShape 0x4
+values 2
+NKM_AREA_SHAPE_BOX 0
+NKM_AREA_SHAPE_CYLINDER 1

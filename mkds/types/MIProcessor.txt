@@ -1,0 +1,4 @@
+[enum] MIProcessor 0x4
+values 2
+MI_PROCESSOR_ARM9 0
+MI_PROCESSOR_ARM7 1

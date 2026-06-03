@@ -1,0 +1,9 @@
+triangle_collision_data 0x10
+fields 7
+s32 size
+u16 vertexId
+u16 surfaceNormalId
+u16 outId1
+u16 outId2
+u16 inId
+triangle_collision_data/anon_35 

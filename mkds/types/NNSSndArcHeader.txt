@@ -1,0 +1,11 @@
+NNSSndArcHeader 0x30
+fields 9
+SNDBinaryFileHeader fileHeader
+u32 symbolDataOffset
+u32 symbolDataSize
+u32 infoOffset
+u32 infoSize
+u32 fatOffset
+u32 fatSize
+u32 fileImageOffset
+u32 fileImageSize

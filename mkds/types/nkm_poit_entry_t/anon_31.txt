@@ -1,0 +1,4 @@
+[union] nkm_poit_entry_t/anon_31 0x4
+fields 2
+u32 unknown2
+nkm_poit_entry_t/anon_32 

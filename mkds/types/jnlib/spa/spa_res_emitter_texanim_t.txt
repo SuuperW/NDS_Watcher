@@ -1,8 +1,0 @@
-spa_res_emitter_texanim_t 0xc
-fields 6
-u8[8] frames
-u32:8 frameCount
-u32:8 frameDuration
-u32:1 isRandom
-u32:1 loop
-u32:14 _

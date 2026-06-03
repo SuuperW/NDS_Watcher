@@ -1,0 +1,5 @@
+[union] spa_res_emitter_t/anon_17 0x4
+fields 3
+u32 userDataU32
+u16[2] userDataU16
+u8[4] userDataU8

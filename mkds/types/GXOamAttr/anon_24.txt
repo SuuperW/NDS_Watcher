@@ -1,0 +1,6 @@
+GXOamAttr/anon_24 0x4
+fields 4
+u32:28 _0
+u32:1 flipH
+u32:1 flipV
+u32:2 _1

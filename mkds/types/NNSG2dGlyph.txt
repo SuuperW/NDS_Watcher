@@ -1,0 +1,4 @@
+NNSG2dGlyph 0x8
+fields 2
+NNSG2dCharWidths* pWidths
+u8* image

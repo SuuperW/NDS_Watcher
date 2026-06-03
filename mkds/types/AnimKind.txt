@@ -1,4 +1,4 @@
-enum AnimKind 0x4
+[enum] AnimKind 0x4
 values 5
 ANIM_KIND_JNT 0
 ANIM_KIND_SRT 1

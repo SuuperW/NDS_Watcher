@@ -1,0 +1,4 @@
+[union] triangle_collision_data/anon_35 0x2
+fields 2
+u16 surfaceProperties
+triangle_collision_data/anon_36 

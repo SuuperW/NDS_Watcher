@@ -1,0 +1,4 @@
+racerData/anon_6 0x30
+fields 2
+Orientation kartOrientation
+VecFx32 renderLocation

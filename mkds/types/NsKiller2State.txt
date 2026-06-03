@@ -1,0 +1,4 @@
+[enum] NsKiller2State 0x4
+values 2
+NSK2_STATE_0 0
+NSK2_STATE_1 1

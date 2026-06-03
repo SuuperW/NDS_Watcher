@@ -1,0 +1,4 @@
+[union] racerData/anon_3 0x4
+fields 2
+u32 flags4C
+racerFlags4C flagsC

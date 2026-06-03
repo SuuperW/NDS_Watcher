@@ -1,0 +1,5 @@
+[union] MtxFx43 0x30
+fields 3
+MtxFx43/anon_30 
+fx32[3][4] m
+fx32[12] a

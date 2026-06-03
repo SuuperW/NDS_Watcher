@@ -1,0 +1,5 @@
+[enum] BalloonState 0x4
+values 3
+BALLOON_STATE_0 0
+BALLOON_STATE_1 1
+BALLOON_STATE_2 2

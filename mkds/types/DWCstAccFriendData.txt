@@ -1,3 +1,6 @@
-DWCstAccFriendData 0xc
-fields 1
-DWCAccFlag flags, DWCAccLoginId login_id, DWCAccFriendKey friend_key, DWCAccGsProfileId gs_profile_id
+[union] DWCstAccFriendData 0xc
+fields 4
+DWCAccFlag flags
+DWCAccLoginId login_id
+DWCAccFriendKey friend_key
+DWCAccGsProfileId gs_profile_id

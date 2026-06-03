@@ -1,0 +1,10 @@
+colliderType/anon_34 0x1
+fields 8
+u8:1 isRacer
+u8:1 isCamera
+u8:1 isItem
+u8:1 isMapObj
+u8:1 isLakitu
+u8:1 bit20
+u8:1 bit40
+u8:1 bit80

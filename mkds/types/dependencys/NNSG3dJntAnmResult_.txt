@@ -1,8 +1,0 @@
-NNSG3dJntAnmResult_ 0x58
-fields 6
-NNSG3dJntAnmResultFlag flag
-VecFx32 scale
-VecFx32 scaleEx0
-VecFx32 scaleEx1
-MtxFx33 rot
-VecFx32 trans

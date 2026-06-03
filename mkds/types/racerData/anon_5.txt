@@ -1,0 +1,4 @@
+[union] racerData/anon_5 0x30
+fields 2
+Orientation4D kartOrientation4D
+racerData/anon_6 

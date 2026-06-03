@@ -1,4 +1,4 @@
-enum AnimLoopMode 0x4
+[enum] AnimLoopMode 0x4
 values 3
 ANIM_LOOP_MODE_STOP 0
 ANIM_LOOP_MODE_INFINITE_LOOP 1

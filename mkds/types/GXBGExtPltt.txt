@@ -1,0 +1,4 @@
+[enum] GXBGExtPltt 0x4
+values 2
+GX_BG_EXTPLTT_01 0
+GX_BG_EXTPLTT_23 1

@@ -1,0 +1,4 @@
+r2d_race_mode_top_hud_state_t/anon_38 0x4
+fields 2
+u16 mgBalloonInflateFrame
+u16 mgInventoryBalloonCount

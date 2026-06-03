@@ -1,4 +1,0 @@
-enum RaceDarkeningFogState 0x4
-values 2
-RACE_DARKENING_FOG_STATE_OFF 0
-RACE_DARKENING_FOG_STATE_ON 1
