@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BizHawk.Client.Common;
+using NDS_Watcher.BuiltinTypes;
 
 namespace NDS_Watcher
 {
@@ -36,7 +37,7 @@ namespace NDS_Watcher
 
 			string typesPath = Path.Combine(directoryPath, "types");
 
-			string tdpath = Path.Combine(typesPath, "typedefs.txt");
+			string tdpath = Path.Combine(directoryPath, "typedefs.txt");
 			if (File.Exists(tdpath))
 				LoadTypedefs(tdpath);
 
@@ -101,44 +102,49 @@ namespace NDS_Watcher
 			FIELDS
 		}
 
-		private List<Field> GetFieldsFromLine(string line, string fileName)
+		private Field GetFieldFromLine(string line, string fileName)
 		{
-			List<Field> fields = new();
-			string[] unionFields = line.Split(',');
-			foreach (string uf in unionFields)
+			line = line.Trim();
+			int? alignAs = null;
+			if (line.StartsWith("[align "))
 			{
-				string tuf = uf.Trim();
-				string[] parts = tuf.Split(' ');
-				if (parts.Length != 2) throw new Exception($"Invalid type definition in {fileName}. Must have a single space per field. Field: {tuf}");
-
-				string typeName = parts[0];
-				string fieldName = parts[1];
-				if (fieldName.Contains('{') || fieldName.Contains('}'))
-					throw new Exception($"Invalid field name {fieldName}. Cannot contain any of {{}} or spaces.");
-
-				// bit types require special handling
-				if (typeName.Contains(":"))
-				{
-					string[] bfParts = typeName.Split(':');
-					FieldType bfBase = GetType(bfParts[0]) ?? throw new Exception($"Invalid bitfield type {typeName} in {fileName}");
-					int bitSize = int.Parse(bfParts[1]);
-
-					Primitive_Bits bitType = Primitive_Bits.Get(bitSize, 0, bfBase.Size);
-					fields.Add(new Field() { name = fieldName, offset = 0, type = bitType });
-				}
-				else
-				{
-					if (typeName.StartsWith("anonymousType"))
-						typeName = $"{fileName}:{typeName}";
-					FieldType? type = GetType(typeName);
-					if (type != null)
-						fields.Add(new Field() { name = fieldName, offset = 0, type = type });
-					else
-						fields.Add(new Field() { name = fieldName, offset = 0, type = new ForwardUserType(typeName) });
-				}
+				string alignStr = line.Substring(7, line.IndexOf(']') - 7);
+				alignAs = int.Parse(alignStr);
+				line = line.Substring(line.IndexOf(']') + 1).TrimStart();
 			}
 
-			return fields;
+			string[] parts = line.Split(' ');
+			if (parts.Length > 2) throw new Exception($"Invalid type definition in {fileName}. Must have 1 or 0 spaces per field. Field: {line}");
+
+			string typeName = parts[0];
+			string fieldName = parts.Length > 1 ? parts[1] : "";
+			if (fieldName.Contains('{') || fieldName.Contains('}'))
+				throw new Exception($"Invalid field name {fieldName}. Cannot contain any of {{}} or spaces.");
+
+			// bit types require special handling
+			if (typeName.Contains(":"))
+			{
+				string[] bfParts = typeName.Split(':');
+				FieldType bfBase = GetType(bfParts[0]) ?? throw new Exception($"Invalid bitfield type {typeName} in {fileName}");
+				int bitSize = int.Parse(bfParts[1]);
+
+				Primitive_Bits bitType = Primitive_Bits.Get(bitSize, 0, bfBase.Size);
+				return new Field() { name = fieldName, offset = 0, type = bitType };
+			}
+			else
+			{
+				if (typeName.StartsWith("anonymousType"))
+					typeName = $"{fileName}:{typeName}";
+				FieldType? type = GetType(typeName);
+				if (type != null)
+				{
+					if (alignAs.HasValue)
+						type = new AlignedType(type, alignAs.Value);
+					return new Field() { name = fieldName, offset = 0, type = type };
+				}
+				else
+					return new Field() { name = fieldName, offset = 0, type = new ForwardUserType(typeName) };
+			}
 		}
 
 		private void LoadTypedefs(string path)
@@ -161,6 +167,7 @@ namespace NDS_Watcher
 
 			ParsingStatus status = ParsingStatus.NO_TYPE;
 			bool parsingEnum = false;
+			bool parsingUnion = false;
 			string valueOrField = "";
 			int fieldLinesToRead = -1;
 			PlaceholderUserType current = null!;
@@ -172,33 +179,30 @@ namespace NDS_Watcher
 					if (trimmed.Length == 0) continue;
 
 					string[] parts = trimmed.Split(' ');
-					string name;
-					int size;
-					if (parts.Length != 2)
+					int index = 0;
+					if (parts[0] == "[enum]")
 					{
-						if (parts.Length == 3 && parts[0] == "enum")
-						{
-							parsingEnum = true;
-							name = parts[1];
-							size = Convert.ToInt32(parts[2].Substring(2), 16);
-						}
-						else throw new Exception($"Invalid type definition in {path}. Type definition must begin with [enum] `name` `size`.");
+						parsingEnum = true;
+						index++;
 					}
-					else
+					else if (parts[0] == "[union]")
 					{
-						parsingEnum = false;
-						name = parts[0];
-						size = Convert.ToInt32(parts[1].Substring(2), 16);
+						parsingUnion = true;
+						index++;
 					}
+					if (parts.Length != index + 2) throw new Exception($"Invalid type definition in {path}. Type definition must begin with [[enum] | [union] ]`name` `size`.");
+					
+					string name = parts[index];
 					if (name.StartsWith("anonymousType"))
 						name = $"{fileName}:{name}";
+					index++;
+					int size = Convert.ToInt32(parts[index].Substring(2), 16);
 
-					// TODO: How should enums be handled?
 					if (parsingEnum)
 						knownTypes.Add(name, new EnumType(name));
 					else
 					{
-						current = new PlaceholderUserType() { Name = name, Size = size };
+						current = new PlaceholderUserType() { Name = name, Size = size, Union = parsingUnion };
 						knownTypes.Add(name, current);
 					}
 
@@ -236,7 +240,7 @@ namespace NDS_Watcher
 					}
 					else
 					{
-						current.FieldsByLine.Add(GetFieldsFromLine(trimmed, fileName));
+						current.FieldsByLine.Add(GetFieldFromLine(trimmed, fileName));
 					}
 
 					fieldLinesToRead--;
@@ -246,25 +250,19 @@ namespace NDS_Watcher
 			if (fieldLinesToRead != 0) throw new Exception($"Expected {fieldLinesToRead} more fields in {path}.");
 		}
 
-		private int GetAlignment(List<Field> lineFields)
+		private int GetAlignment(Field lineField)
 		{
-			int maxAlign = -1;
-			foreach (Field f in lineFields)
+			FieldType type = lineField.type;
+			if (type is ForwardUserType) type = GetType(type.Name) ?? throw new Exception($"Forward type {type.Name} was not found.");
+			if (type.Align < 0)
 			{
-				FieldType type = f.type;
-				if (type is ForwardUserType) type = GetType(type.Name) ?? throw new Exception($"Forward type {type.Name} was not found.");
-				if (type.Align < 0)
-				{
-					DefineType(type.Name);
-					type = GetType(type.Name) ?? throw new Exception("Unreachable");
-				}
-				f.type = type;
-				if (f.type.Align < 0) throw new Exception($"Failed to define type {f.type.Name}");
-				
-				maxAlign = Math.Max(type.Align, maxAlign);
+				DefineType(type.Name);
+				type = GetType(type.Name) ?? throw new Exception("Unreachable");
 			}
-
-			return maxAlign;
+			lineField.type = type;
+			if (lineField.type.Align < 0) throw new Exception($"Failed to define type {lineField.type.Name}");
+				
+			return type.Align;
 		}
 
 		private List<Field> Lift(FieldType type, uint baseOffset)
@@ -273,7 +271,7 @@ namespace NDS_Watcher
 			foreach (var kvp in type.Fields)
 			{
 				Field f = kvp.Value;
-				if (f.name == "[]")
+				if (f.name == "")
 				{
 					ret.AddRange(Lift(f.type, baseOffset + f.offset));
 				}
@@ -308,16 +306,16 @@ namespace NDS_Watcher
 				uint offset = 0;
 				int bitsOffset = 0;
 				bool lastWasBits = false;
-				foreach (List<Field> lineFields in phtype.FieldsByLine)
+				foreach (Field lineField in phtype.FieldsByLine)
 				{
 					// alignment (recursively defines types as needed)
-					bool isBitfield = lineFields.Count == 1 && lineFields[0].type is Primitive_Bits;
+					bool isBitfield = lineField.type is Primitive_Bits;
 					if (!lastWasBits || !isBitfield)
 					{
 						if (bitsOffset > 0) offset++;
 						bitsOffset = 0;
 
-						int alignTo = GetAlignment(lineFields);
+						int alignTo = GetAlignment(lineField);
 						int alignMask = alignTo - 1;
 						while ((offset & alignMask) != 0) offset++;
 					}
@@ -326,50 +324,58 @@ namespace NDS_Watcher
 					lastWasBits = isBitfield;
 
 					// type resolution and field lifting
-					foreach (Field f in lineFields)
+					Field fieldToAdd;
+					if (lineField.type is Primitive_Bits pbField)
 					{
-						Field fieldToAdd;
-						if (f.type is Primitive_Bits pbField)
-						{
-							// For now, lets assume tight packing.
-							fieldToAdd = new() {
-								name = f.name,
-								offset = offset,
-								type = Primitive_Bits.Get(pbField.SizeBits, bitsOffset, pbField.Size)
-							};
-						}
-						else
-							fieldToAdd = new() { name = f.name, offset = offset, type = f.type };
-
-						if (fieldToAdd.name == "[]")
-						{
-							List<Field> lifted = Lift(fieldToAdd.type, fieldToAdd.offset);
-							foreach (Field lf in lifted)
-								definedType._AddField(lf);
-						}
-						else
-						{
-							definedType._AddField(fieldToAdd);
-						}
+						// For now, lets assume tight packing.
+						fieldToAdd = new() {
+							name = lineField.name,
+							offset = offset,
+							type = Primitive_Bits.Get(pbField.SizeBits, bitsOffset, pbField.Size)
+						};
 					}
+					else
+						fieldToAdd = new() { name = lineField.name, offset = offset, type = lineField.type };
 
-					// size of field(s)
-					if (isBitfield)
+					if (fieldToAdd.name == "")
 					{
-						bitsOffset += ((Primitive_Bits)lineFields[0].type).SizeBits;
-						while (bitsOffset >= 8)
-						{
-							bitsOffset -= 8;
-							offset++;
-						}
+						List<Field> lifted = Lift(fieldToAdd.type, fieldToAdd.offset);
+						foreach (Field lf in lifted)
+							definedType._AddField(lf);
 					}
 					else
 					{
-						offset += (uint)lineFields.Select(f => f.type.Size).Max();
+						definedType._AddField(fieldToAdd);
+					}
+
+					// size of field
+					if (!phtype.Union)
+					{
+						if (isBitfield)
+						{
+							bitsOffset += ((Primitive_Bits)lineField.type).SizeBits;
+							while (bitsOffset >= 8)
+							{
+								bitsOffset -= 8;
+								offset++;
+							}
+						}
+						else
+						{
+							offset += (uint)lineField.type.Size;
+						}
 					}
 				}
 
 				definedType.Align = definedType.Fields.Select(t => t.Value.type.Align).Max();
+
+				// size verification
+				if (!phtype.Union)
+				{
+					int alignMask = definedType.Align - 1;
+					while ((offset & alignMask) != 0) offset++;
+					if (offset != definedType.Size) throw new Exception($"Incorrect size for {definedType.Name}. Expected {definedType.Size}, got {offset}.");
+				}
 
 				// read fields
 				foreach (string read in phtype.ReadFields)
@@ -399,12 +405,6 @@ namespace NDS_Watcher
 					else
 						definedType._fields.Add(readName, f);
 				}
-
-				{
-					int alignMask = definedType.Align - 1;
-					while ((offset & alignMask) != 0) offset++;
-				}
-				if (offset != definedType.Size) throw new Exception($"Incorrect size for {definedType.Name}. Expected {definedType.Size}, got {offset}.");
 
 				knownTypes[type.Name] = definedType;
 			}
@@ -480,10 +480,12 @@ namespace NDS_Watcher
 
 			public bool SupportsWrite => false;
 
-			public List<List<Field>> FieldsByLine = new();
+			public List<Field> FieldsByLine = new();
 			public List<string> ReadFields = new();
 
 			public Dictionary<string, Field> Fields => throw new NotImplementedException();
+
+			public required bool Union { get; init; }
 
 			public string Read(IMemoryApi memoryApi, uint address) => throw new NotImplementedException();
 			public void Write(IMemoryApi memoryApi, uint address, string value) => throw new NotImplementedException();
