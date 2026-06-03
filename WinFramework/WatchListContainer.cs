@@ -208,7 +208,7 @@ namespace NDS_Watcher.Layout
 			base.OnKeyDown(e);
 		}
 
-		private void QueryText(int index, RollColumn column, out string text, ref int offsetX, ref int offsetY)
+		private void QueryText(InputRoll sender, int index, RollColumn column, out string text, ref int offsetX, ref int offsetY)
 		{
 			if (index < 0 || index >= _watches.Count)
 			{
