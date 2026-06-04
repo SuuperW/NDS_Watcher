@@ -34,6 +34,7 @@ namespace NDS_Watcher
 			knownTypes = new();
 			foreach (FieldType t in types)
 				knownTypes.Add(t.Name, t);
+			typedefs.Add("bool", "u8");
 
 			string typesPath = Path.Combine(directoryPath, "types");
 
