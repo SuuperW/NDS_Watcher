@@ -41,6 +41,13 @@ namespace NDS_Watcher
 			if (File.Exists(tdpath))
 				LoadTypedefs(tdpath);
 
+			string enumsPath = Path.Combine(directoryPath, "enums");
+			if (Directory.Exists(enumsPath))
+			{
+				foreach (string path in Directory.GetFiles(enumsPath, "*", SearchOption.AllDirectories))
+					LoadEnumType(path);
+			}
+
 			foreach (string path in Directory.GetFiles(typesPath, "*", SearchOption.AllDirectories))
 			{
 				LoadPlaceholderTypes(path);
@@ -159,15 +166,29 @@ namespace NDS_Watcher
 			}
 		}
 
+		private void LoadEnumType(string path)
+		{
+			string[] fileContents = File.ReadAllLines(path);
+
+			string line = fileContents[0];
+			string trimmed = line.Trim();
+			string[] parts = trimmed.Split(' ');
+			string name = parts[0];
+			string baseType = parts[1];
+
+			// baseType should be a primitive, so we should be able to get it
+			knownTypes.Add(name, new EnumType(name, GetType(baseType) ?? throw new Exception($"Unexpected enum base type {baseType} in {path}.")));
+
+			// TODO: Make use of the name/value pairs
+		}
+
 		private void LoadPlaceholderTypes(string path)
 		{
 			string[] fileContents = File.ReadAllLines(path);
 			string fileName = Path.GetFileName(path);
 
 			ParsingStatus status = ParsingStatus.NO_TYPE;
-			bool parsingEnum = false;
 			bool parsingUnion = false;
-			string valueOrField = "";
 			int fieldLinesToRead = -1;
 			PlaceholderUserType current = null!;
 			foreach (string line in fileContents)
@@ -179,12 +200,7 @@ namespace NDS_Watcher
 
 					string[] parts = trimmed.Split(' ');
 					int index = 0;
-					if (parts[0] == "[enum]")
-					{
-						parsingEnum = true;
-						index++;
-					}
-					else if (parts[0] == "[union]")
+					if (parts[0] == "[union]")
 					{
 						parsingUnion = true;
 						index++;
@@ -197,20 +213,14 @@ namespace NDS_Watcher
 					index++;
 					int size = Convert.ToInt32(parts[index].Substring(2), 16);
 
-					if (parsingEnum)
-						knownTypes.Add(name, new EnumType(name));
-					else
-					{
-						current = new PlaceholderUserType() { Name = name, Size = size, Union = parsingUnion };
-						knownTypes.Add(name, current);
-					}
+					current = new PlaceholderUserType() { Name = name, Size = size, Union = parsingUnion };
+					knownTypes.Add(name, current);
 
 					status = ParsingStatus.READS;
-					valueOrField = parsingEnum ? "values " : "fields ";
 				}
 				else if (status == ParsingStatus.READS)
 				{
-					if (trimmed.StartsWith(valueOrField))
+					if (trimmed.StartsWith("fields "))
 					{
 						status = ParsingStatus.FIELDS;
 						string[] parts = trimmed.Split(' ');
@@ -218,7 +228,7 @@ namespace NDS_Watcher
 						fieldLinesToRead = int.Parse(parts[1]);
 						continue;
 					}
-					if (trimmed == "reads" || parsingEnum)
+					if (trimmed == "reads")
 						continue;
 
 					current.ReadFields.Add(trimmed);
@@ -233,14 +243,7 @@ namespace NDS_Watcher
 						continue;
 					}
 
-					if (parsingEnum)
-					{
-						// For now, skip reading the values for enums.
-					}
-					else
-					{
-						current.FieldsByLine.Add(GetFieldFromLine(trimmed, fileName));
-					}
+					current.FieldsByLine.Add(GetFieldFromLine(trimmed, fileName));
 
 					fieldLinesToRead--;
 				}
