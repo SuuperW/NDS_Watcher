@@ -375,6 +375,7 @@ namespace NDS_Watcher
 				// size verification
 				if (!phtype.Union)
 				{
+					if (bitsOffset > 0) offset++;
 					int alignMask = definedType.Align - 1;
 					while ((offset & alignMask) != 0) offset++;
 					if (offset != definedType.Size) throw new Exception($"Incorrect size for {definedType.Name}. Expected {definedType.Size}, got {offset}.");
