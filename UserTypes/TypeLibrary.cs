@@ -43,8 +43,7 @@ namespace NDS_Watcher
 
 			foreach (string path in Directory.GetFiles(typesPath, "*", SearchOption.AllDirectories))
 			{
-				if (!path.EndsWith("typedefs.txt"))
-					LoadPlaceholderTypes(path);
+				LoadPlaceholderTypes(path);
 			}
 			List<string> knownNames = knownTypes.Keys.ToList();
 			foreach (string name in knownNames)
