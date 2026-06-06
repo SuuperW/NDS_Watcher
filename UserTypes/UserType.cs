@@ -25,6 +25,8 @@ namespace NDS_Watcher
 		public string Read(IMemoryApi memoryApi, uint address) => defaultReadField?.type.Read(memoryApi, address) ?? $"{Name} at {address:X8}";
 		public void Write(IMemoryApi memoryApi, uint address, string value) => throw new NotSupportedException();
 
+		public uint endPaddingBytes = 0;
+
 		internal UserType(string name, int size)
 		{
 			Name = name;

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BizHawk.Client.Common;
+using BizHawk.Common.CollectionExtensions;
 using NDS_Watcher.BuiltinTypes;
 
 namespace NDS_Watcher
@@ -105,7 +106,7 @@ namespace NDS_Watcher
 		private enum ParsingStatus
 		{
 			NO_TYPE,
-			READS,
+			INHERIT,
 			FIELDS
 		}
 
@@ -217,9 +218,9 @@ namespace NDS_Watcher
 					current = new PlaceholderUserType() { Name = name, Size = size, Union = parsingUnion };
 					knownTypes.Add(name, current);
 
-					status = ParsingStatus.READS;
+					status = ParsingStatus.INHERIT;
 				}
-				else if (status == ParsingStatus.READS)
+				else if (status == ParsingStatus.INHERIT)
 				{
 					if (trimmed.StartsWith("fields "))
 					{
@@ -227,12 +228,17 @@ namespace NDS_Watcher
 						string[] parts = trimmed.Split(' ');
 						if (parts.Length != 2) throw new Exception($"Invalid type definition in {path}. Must specify number of fields.");
 						fieldLinesToRead = int.Parse(parts[1]);
-						continue;
 					}
-					if (trimmed == "reads")
-						continue;
-
-					current.ReadFields.Add(trimmed);
+					else if (trimmed.StartsWith("inherits "))
+					{
+						string[] parts = trimmed.Split(' ');
+						for (int i = 1; i < parts.Length; i++)
+							current.BaseTypes.Add(parts[i]);
+					}
+					else
+					{
+						throw new Exception($"expected inherits or fields in {path}");
+					}
 				}
 				else if (status == ParsingStatus.FIELDS)
 				{
@@ -253,7 +259,7 @@ namespace NDS_Watcher
 			if (fieldLinesToRead != 0) throw new Exception($"Expected {fieldLinesToRead} more fields in {path}.");
 		}
 
-		private int GetAlignment(Field lineField)
+		private void EnsureTypeIsDefined(Field lineField)
 		{
 			FieldType type = lineField.type;
 			if (type is ForwardUserType) type = GetType(type.Name) ?? throw new Exception($"Forward type {type.Name} was not found.");
@@ -264,8 +270,6 @@ namespace NDS_Watcher
 			}
 			lineField.type = type;
 			if (lineField.type.Align < 0) throw new Exception($"Failed to define type {lineField.type.Name}");
-				
-			return type.Align;
 		}
 
 		private List<Field> Lift(FieldType type, uint baseOffset)
@@ -292,7 +296,7 @@ namespace NDS_Watcher
 			return ret;
 		}
 
-		private void DefineType(string name)
+		private UserType DefineType(string name)
 		{
 			// ensure name refers to a base type
 			while (name.EndsWith("]") || name.EndsWith("*"))
@@ -306,20 +310,25 @@ namespace NDS_Watcher
 			{
 				UserType definedType = new(type.Name, type.Size);
 
+				// vtables and inheritance can be more complicated, but this will do for now
+				bool hasVtable = phtype.FieldsByLine.Count > 0 && phtype.FieldsByLine[0].name == "vtable";
+
 				uint offset = 0;
 				int bitsOffset = 0;
 				bool lastWasBits = false;
-				foreach (Field lineField in phtype.FieldsByLine)
+
+				void addField(Field lineField)
 				{
-					// alignment (recursively defines types as needed)
+					EnsureTypeIsDefined(lineField);
+
+					// alignment
 					bool isBitfield = lineField.type is Primitive_Bits;
 					if (!lastWasBits || !isBitfield)
 					{
 						if (bitsOffset > 0) offset++;
 						bitsOffset = 0;
 
-						int alignTo = GetAlignment(lineField);
-						int alignMask = alignTo - 1;
+						int alignMask = lineField.type.Align - 1;
 						while ((offset & alignMask) != 0) offset++;
 					}
 					if (isBitfield && !lastWasBits)
@@ -342,7 +351,7 @@ namespace NDS_Watcher
 
 					if (fieldToAdd.name == "")
 					{
-						List<Field> lifted = Lift(fieldToAdd.type, fieldToAdd.offset);
+						List<Field> lifted = Lift(fieldToAdd.type, offset);
 						foreach (Field lf in lifted)
 							definedType._AddField(lf);
 					}
@@ -370,16 +379,45 @@ namespace NDS_Watcher
 					}
 				}
 
-				definedType.Align = definedType.Fields.Select(t => t.Value.type.Align).Max();
+				if (hasVtable) addField(phtype.FieldsByLine[0]);
 
-				// size verification
-				if (!phtype.Union)
+				for (int i = 0; i < phtype.BaseTypes.Count; i++)
 				{
-					if (bitsOffset > 0) offset++;
-					int alignMask = definedType.Align - 1;
-					while ((offset & alignMask) != 0) offset++;
-					if (offset != definedType.Size) throw new Exception($"Incorrect size for {definedType.Name}. Expected {definedType.Size}, got {offset}.");
+					string baseTypeName = phtype.BaseTypes[i];
+					UserType baseType = DefineType(baseTypeName);
+					List<Field> lifted = Lift(baseType, offset);
+					foreach (Field lf in lifted)
+						definedType._AddField(lf);
+					offset += (uint)baseType.Size;
+					if (i == phtype.BaseTypes.Count - 1)
+						offset -= baseType.endPaddingBytes;
 				}
+
+				foreach (Field lineField in phtype.FieldsByLine)
+				{
+					if (hasVtable && lineField.name == "vtable")
+						continue;
+					addField(lineField);
+				}
+
+				if (definedType.Fields.Count > 0)
+				{
+					definedType.Align = definedType.Fields.Select(t => t.Value.type.Align).Max();
+					// size verification
+					if (!phtype.Union)
+					{
+						if (bitsOffset > 0) offset++;
+						int alignMask = definedType.Align - 1;
+						while ((offset & alignMask) != 0)
+						{
+							offset++;
+							definedType.endPaddingBytes++;
+						}
+						if (offset != definedType.Size) throw new Exception($"Incorrect size for {definedType.Name}. Expected {definedType.Size}, got {offset}.");
+					}
+				}
+				else
+					definedType.Align = 1;
 
 				// read fields
 				foreach (string read in phtype.ReadFields)
@@ -411,9 +449,10 @@ namespace NDS_Watcher
 				}
 
 				knownTypes[type.Name] = definedType;
+				return definedType;
 			}
 			else if (type is UserType utype)
-				return;
+				return utype;
 			else
 				throw new Exception("Unreachable.");
 		}
@@ -484,6 +523,7 @@ namespace NDS_Watcher
 
 			public bool SupportsWrite => false;
 
+			public List<string> BaseTypes = new();
 			public List<Field> FieldsByLine = new();
 			public List<string> ReadFields = new();
 
