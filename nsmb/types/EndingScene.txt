@@ -1,0 +1,4 @@
+EndingScene 0x68
+inherits Scene
+fields 1
+u32 unused64

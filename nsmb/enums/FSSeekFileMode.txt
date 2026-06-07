@@ -1,0 +1,5 @@
+FSSeekFileMode u32
+values 3
+FS_SEEK_SET 0
+FS_SEEK_CUR 1
+FS_SEEK_END 2

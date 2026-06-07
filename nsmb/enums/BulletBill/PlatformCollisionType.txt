@@ -1,0 +1,6 @@
+BulletBill/PlatformCollisionType u32
+values 4
+None 0
+Player 1
+Entity 2
+Fireball 3

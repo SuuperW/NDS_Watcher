@@ -1,0 +1,3 @@
+VerticalCheckpoint 0x51c
+inherits Checkpoint
+fields 0

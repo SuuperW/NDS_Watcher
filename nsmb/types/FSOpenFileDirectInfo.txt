@@ -1,0 +1,5 @@
+FSOpenFileDirectInfo 0xc
+fields 3
+u32 top
+u32 bottom
+u32 index

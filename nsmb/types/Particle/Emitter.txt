@@ -1,0 +1,9 @@
+Particle/Emitter 0x1c
+fields 7
+u32 emitterID
+u32 particleID
+bool active
+SPLEmitter* pSPLEmitter
+Particle/ControllerBase* pController
+Particle/Emitter* pNextEmitter
+Particle/Emitter* pPrevEmitter

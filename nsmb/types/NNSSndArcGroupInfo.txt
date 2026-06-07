@@ -1,0 +1,4 @@
+NNSSndArcGroupInfo 0x4
+fields 2
+u32 count
+NNSSndArcGroupItem[0] item

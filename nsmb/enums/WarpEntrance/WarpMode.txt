@@ -1,0 +1,6 @@
+WarpEntrance/WarpMode u16
+values 4
+Normal 0
+ClimbingVine 1
+Unused2 2
+Delayed 3

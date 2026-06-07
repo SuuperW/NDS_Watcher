@@ -1,0 +1,6 @@
+ActiveCollider/anon_31 0x10
+fields 4
+fx32 topLeft
+fx32 topRight
+fx32 botLeft
+fx32 botRight

@@ -1,0 +1,7 @@
+__file 0x10
+fields 5
+__ungetc_t unget
+uint8_t flags
+__file/put_func* put
+__file/get_func* get
+__file/flush_func* flush

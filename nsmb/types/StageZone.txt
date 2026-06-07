@@ -1,0 +1,10 @@
+StageZone 0xc
+fields 8
+u16 x
+u16 y
+u16 width
+u16 height
+u8 id
+u8 unk9
+u8 unkA
+u8 unkB

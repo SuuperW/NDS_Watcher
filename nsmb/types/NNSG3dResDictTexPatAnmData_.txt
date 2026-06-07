@@ -1,0 +1,6 @@
+NNSG3dResDictTexPatAnmData_ 0x8
+fields 4
+u16 numFV
+u16 flag
+fx16 ratioDataFrame
+u16 offset

@@ -1,0 +1,11 @@
+StageCamera 0x138
+inherits OrthoView
+fields 8
+StageCamera/StateFunction unk108
+Vec3 unk110
+u32 unk120
+u32 unk124
+u32 unk128
+u32 unk12C
+u32 unk130
+u32 unk134

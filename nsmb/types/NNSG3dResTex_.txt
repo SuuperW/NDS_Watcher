@@ -1,0 +1,7 @@
+NNSG3dResTex_ 0x48
+fields 5
+NNSG3dResDataBlockHeader header
+NNSG3dResTexInfo texInfo
+NNSG3dResTex4x4Info tex4x4Info
+NNSG3dResPlttInfo plttInfo
+NNSG3dResDict dict

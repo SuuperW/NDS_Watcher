@@ -1,0 +1,10 @@
+CoinSpawner 0x410
+inherits StageEntity
+fields 7
+CoinSpawner/StateFunction* updateFunction
+bool32 musicTriggered
+u32 coinsLeft
+u32 coinCount
+u32 coinSpeed
+bool32 triggerSpawn
+s8 updateStep

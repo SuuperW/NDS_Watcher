@@ -1,0 +1,5 @@
+WorldmapScene/WorldPath 0xc
+fields 3
+u32 world0
+u32 world1
+MainSave/CompletionFlags flags

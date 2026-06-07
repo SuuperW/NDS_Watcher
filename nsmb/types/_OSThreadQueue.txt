@@ -1,0 +1,4 @@
+_OSThreadQueue 0x8
+fields 2
+OSThread* head
+OSThread* tail

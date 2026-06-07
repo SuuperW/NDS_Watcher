@@ -1,0 +1,4 @@
+ActorProfile 0xc
+inherits ObjectProfile
+fields 1
+ActorProfile/loadResources_func* loadResources

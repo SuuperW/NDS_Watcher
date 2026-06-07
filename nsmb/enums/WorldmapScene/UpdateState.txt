@@ -1,0 +1,7 @@
+WorldmapScene/UpdateState u32
+values 5
+WorldEnter 0
+Worldmap 1
+PauseMenu 2
+SaveDialog 3
+WorldTransition 4

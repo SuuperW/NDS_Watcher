@@ -1,0 +1,13 @@
+WorldmapScene/WorldStruct 0x28
+fields 11
+WorldmapScene/NodeStruct* unk00
+WorldmapScene/PathStruct* unk04
+WorldmapScene/EntitySpawnSettings* unk08
+WorldmapScene/MapPointStruct* unk0c
+void* unk10
+void* unk14
+void* unk18
+void* unk1c
+u16 unk20
+u16 unk22
+u32 unk24

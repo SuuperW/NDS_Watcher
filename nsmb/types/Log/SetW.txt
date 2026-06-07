@@ -1,0 +1,3 @@
+Log/SetW 0x1
+inherits ValueToken_u8_
+fields 0

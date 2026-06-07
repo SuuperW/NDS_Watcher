@@ -1,0 +1,9 @@
+PlayerConstrainedMovement u8
+values 7
+None 0
+Pushing 1
+Pole 2
+Shocked 4
+Damaged 5
+Tornado 6
+Cannon 7

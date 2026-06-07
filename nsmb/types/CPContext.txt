@@ -1,0 +1,7 @@
+CPContext 0x1c
+fields 5
+u64 div_numer
+u64 div_denom
+u64 sqrt
+u16 div_mode
+u16 sqrt_mode

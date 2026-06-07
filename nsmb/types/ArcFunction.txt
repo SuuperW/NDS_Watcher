@@ -1,0 +1,10 @@
+ArcFunction 0x2c
+fields 8
+Vec3 target
+fx32 factor
+fx32 range
+fx32 value
+fx32 stepX
+fx32 stepY
+s32 duration
+s32 current

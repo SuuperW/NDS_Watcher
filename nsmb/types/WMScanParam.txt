@@ -1,0 +1,7 @@
+WMScanParam 0x20
+fields 5
+WMBssDesc* scanBuf
+u16 channel
+u16 maxChannelTime
+u8[6] bssid
+u16[9] rsv

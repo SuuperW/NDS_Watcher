@@ -1,0 +1,7 @@
+ActiveCollider/Shape u8
+values 5
+Rectangle 0
+Round 1
+TrapezoidH 2
+TrapezoidV 3
+Max 4

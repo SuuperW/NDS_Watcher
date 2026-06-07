@@ -1,0 +1,4 @@
+[union] WMGameInfo/anon_13 0x70
+fields 2
+u16[56] userGameInfo
+WMGameInfo/anon_14 old_type

@@ -1,0 +1,4 @@
+TextBox/Type u8
+values 2
+Standard 0
+Dialog 1

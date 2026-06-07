@@ -1,0 +1,6 @@
+ProjectileHandler 0x169c
+fields 4
+code** vtable
+Projectile[32] projectiles
+ProjectileModel*[5] models
+Heap* modelHeap

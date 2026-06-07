@@ -1,0 +1,5 @@
+VSConnectScene/Button/AnimType u8
+values 3
+Static 0
+Lerp 1
+SlightMove 2

@@ -1,0 +1,11 @@
+StageView 0x10
+fields 9
+StageView/Rect rect
+u8 id
+u8 cameraSettingsID
+u8 bgmID
+u8 backgroundID
+u8 tilesetID
+u8 foregroundID
+u8 lightType
+u8 progressPathID

@@ -1,0 +1,7 @@
+OSThreadInfo 0x10
+fields 5
+u16 isNeedRescheduling
+u16 irqDepth
+OSThread* current
+OSThread* list
+void* switchCallback

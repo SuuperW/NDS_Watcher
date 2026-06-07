@@ -1,0 +1,12 @@
+FadeMask/Shape u8
+values 10
+Circle 0
+FadeCircle 1
+Bowser 2
+Mario 3
+Luigi 4
+Wario 5
+Yoshi 6
+Star 7
+SlideDown 8
+SlideUp 9

@@ -1,0 +1,7 @@
+ChallengeMode u8
+values 5
+None 0
+NoLeftScroll 1
+NoDownScroll 2
+ArrowIconOnly 3
+Disabled -128

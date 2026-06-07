@@ -1,0 +1,7 @@
+ModelAnm 0xa8
+inherits Model
+fields 4
+FrameCtrl frameController
+void* animFile
+NNSG3dAnmObj* animation
+u32 animID

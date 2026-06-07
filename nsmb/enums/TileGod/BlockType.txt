@@ -1,0 +1,11 @@
+TileGod/BlockType u32
+values 9
+RedBlock 0
+BrickBlock 1
+BlueCoin 2
+StoneBlock 3
+WoodBlock 4
+Nothing 5
+RightFacingPipeTop 6
+BrokenPipeTopRight 7
+UsedBlock 15

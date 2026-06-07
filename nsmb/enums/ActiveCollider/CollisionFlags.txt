@@ -1,0 +1,4 @@
+ActiveCollider/CollisionFlags u8
+values 2
+Active 1
+Passive 2

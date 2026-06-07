@@ -1,0 +1,5 @@
+NNSG3dResTexPatAnmFV_ 0x4
+fields 3
+u16 idxFrame
+u8 idTex
+u8 idPltt

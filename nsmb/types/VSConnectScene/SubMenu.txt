@@ -1,0 +1,6 @@
+VSConnectScene/SubMenu 0x1c
+fields 4
+VSConnectScene/VSConnectScene_mfunc create
+VSConnectScene/VSConnectScene_mfunc update
+VSConnectScene/VSConnectScene_mfunc render
+u32 unused

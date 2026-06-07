@@ -1,0 +1,8 @@
+WorldmapPlayerModel/WMPowerupState s8
+values 6
+Small 0
+Super 1
+Fire 2
+Unused0 3
+Shell 4
+Unused1 5

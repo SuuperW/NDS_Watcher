@@ -1,0 +1,13 @@
+RedCoinRing 0x4ec
+inherits StageEntity
+fields 10
+Model model
+Animation animation
+RedCoinRing/StateFunction updateFunction
+RedCoinRing/StateFunction prevUpdateFunction
+Vec2[2] playerDistance
+Vec2[2] prevPlayerDistance
+u32 unused
+s16 rotationStep
+u8 rotationTimer
+s8 updateStep

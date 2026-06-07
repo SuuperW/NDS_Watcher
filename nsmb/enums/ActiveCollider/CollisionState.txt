@@ -1,0 +1,4 @@
+ActiveCollider/CollisionState u8
+values 2
+IgnoreCollision 1
+Collided 2

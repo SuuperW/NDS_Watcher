@@ -1,0 +1,5 @@
+Lakitu/Target u16
+values 3
+Player1 0
+Player2 1
+Closest 2

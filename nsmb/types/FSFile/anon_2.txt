@@ -1,0 +1,4 @@
+[union] FSFile/anon_2 0x10
+fields 2
+FSFile/anon_3 file
+FSFile/anon_4 dir

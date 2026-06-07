@@ -1,0 +1,4 @@
+ChainChompLog/DamageType u8
+values 2
+Normal 0
+Mega 1

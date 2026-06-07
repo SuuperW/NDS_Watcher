@@ -1,0 +1,5 @@
+ObjectType u8
+values 3
+Other 0
+Scene 1
+Actor 2

@@ -1,0 +1,15 @@
+TiltMetalDish 0x5a4
+inherits StageEntity
+fields 12
+TiltMetalDish/StateFunction updateFunction
+Model[2] models
+RotatingPlatform platform
+fx32 originalY
+fx32 wobbleOffset
+fx32 wobbleVelocity
+fx32 wobbleAccel
+s16 tiltAngle
+u16 tiltAngleLimit
+s8 updateStep
+s8 tiltAccel
+s8 tiltVelocity

@@ -1,0 +1,6 @@
+FontBounds/CountMode u32
+values 4
+NextLineWidth 0
+IndexedLineWidth 1
+LineCount 2
+Done 3

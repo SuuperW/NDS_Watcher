@@ -1,0 +1,5 @@
+Net/PacketFastTransfer u8
+values 3
+Done 0
+FastOrdered 1
+FastUnordered 2

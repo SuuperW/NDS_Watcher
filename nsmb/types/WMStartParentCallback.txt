@@ -1,0 +1,13 @@
+WMStartParentCallback 0x30
+fields 11
+u16 apiid
+u16 errcode
+u16 wlCmdID
+u16 wlResult
+u16 state
+u8[6] macAddress
+u16 aid
+u16 reason
+u8[24] ssid
+u16 parentSize
+u16 childSize

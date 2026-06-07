@@ -1,0 +1,6 @@
+Particle/EmitterSystem 0x748
+fields 4
+u32 numActiveEmitters
+u8 curEmitterID
+Particle/Emitter[64] emitters
+Particle/Emitter*[16] activeEmitters

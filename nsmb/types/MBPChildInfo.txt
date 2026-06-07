@@ -1,0 +1,5 @@
+MBPChildInfo 0x1e
+fields 3
+MBUserInfo userInfo
+u8[6] macAddress
+MBPChildInfo/anon_18 

@@ -1,0 +1,8 @@
+PipeEnemySpawner 0x404
+inherits StageEntity
+fields 5
+PipeEnemySpawner/StateFunction* updateFunction
+PipeEnemySpawner/EnemyType enemyType
+u16 spawnCooldown
+u16 spawnCounter
+s8 updateStep

@@ -1,0 +1,4 @@
+MainSave/WorldmapActor 0x2
+fields 2
+u8 node
+MainSave/WorldmapActor/Type type

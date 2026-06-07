@@ -1,0 +1,7 @@
+CorruptedSaveScene/SpecificSave u32
+values 5
+File1 256
+File2 512
+File3 1024
+Minigames 2048
+Options 4096

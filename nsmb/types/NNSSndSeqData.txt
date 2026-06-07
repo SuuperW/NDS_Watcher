@@ -1,0 +1,6 @@
+NNSSndSeqData 0x1c
+fields 4
+SNDBinaryFileHeader fileHeader
+SNDBinaryBlockHeader blockHeader
+u32 baseOffset
+u32[0] data

@@ -1,0 +1,4 @@
+FireballHandler 0x8c4
+fields 2
+code** vtable
+Fireball[16] fireballs

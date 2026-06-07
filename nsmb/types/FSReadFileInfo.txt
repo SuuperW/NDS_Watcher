@@ -1,0 +1,5 @@
+FSReadFileInfo 0xc
+fields 3
+void* dst
+u32 len_org
+u32 len

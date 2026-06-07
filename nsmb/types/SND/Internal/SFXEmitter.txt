@@ -1,0 +1,7 @@
+SND/Internal/SFXEmitter 0x14
+fields 5
+NNSSndHandle handle
+u32 seqArcIndex
+u32 seqArcNo
+BOOL continuous
+BOOL starting

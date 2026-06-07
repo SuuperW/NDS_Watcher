@@ -1,0 +1,4 @@
+SNDWaveArcLink 0x8
+fields 2
+SNDWaveArc* waveArc
+SNDWaveArcLink* next

@@ -1,0 +1,17 @@
+WMMPParam 0x1c
+fields 15
+u32 mask
+u16 minFrequency
+u16 frequency
+u16 maxFrequency
+u16 parentSize
+u16 childSize
+u16 parentInterval
+u16 childInterval
+u16 parentVCount
+u16 childVCount
+u16 defaultRetryCount
+u8 minPollBmpMode
+u8 singlePacketMode
+u8 ignoreFatalErrorMode
+u8 ignoreSizePrecheckMode

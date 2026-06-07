@@ -1,0 +1,9 @@
+App/SleepControl u8
+values 7
+UsingWifi 2
+WritingSave 16
+LoadingStage 32
+SwitchingScene 64
+UnloadingStage -128
+PartialSleepMask 31
+DisableSleepMask -32

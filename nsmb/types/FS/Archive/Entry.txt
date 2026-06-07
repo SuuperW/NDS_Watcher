@@ -1,0 +1,9 @@
+FS/Archive/Entry 0x18
+fields 7
+NNSFndArchive* archive
+Heap* heap
+u16 startFileID
+u16 endFileID
+s8* arcName
+s8* fileName
+void* binary

@@ -1,0 +1,5 @@
+BNCL/Object/AlignedCoordinate/anon_85 0x2
+fields 3
+u16:12 coordinate
+u16:2 alignment
+u16:2 unused

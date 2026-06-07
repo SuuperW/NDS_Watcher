@@ -1,0 +1,6 @@
+UTF16Character 0x10
+fields 4
+u16* charPtr
+u32 utf16Char
+u32 size
+bool invalidChar

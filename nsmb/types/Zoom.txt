@@ -1,0 +1,11 @@
+Zoom 0x418
+inherits StageEntity
+fields 8
+fx32 zoomLeft
+fx32 zoomRight
+fx32 triggerLeft
+fx32 triggerRight
+fx32 triggerHeight
+fx32 triggerWidth
+fx32 zoomTime
+u32[2] playerZoomState

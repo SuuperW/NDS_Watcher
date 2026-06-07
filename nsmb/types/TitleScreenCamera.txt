@@ -1,0 +1,3 @@
+TitleScreenCamera 0x108
+inherits FixedOrthoView
+fields 0

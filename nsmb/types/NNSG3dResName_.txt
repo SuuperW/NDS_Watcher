@@ -1,0 +1,4 @@
+[union] NNSG3dResName_ 0x10
+fields 2
+s8[16] name
+u32[4] val

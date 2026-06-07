@@ -1,0 +1,6 @@
+Net/SessionState u8
+values 4
+Waiting 0
+Synchronize 1
+Complete 2
+Invalid 3

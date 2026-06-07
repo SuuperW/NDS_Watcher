@@ -1,0 +1,7 @@
+ChainChompChainLink 0x38
+fields 5
+ChainChompChainLink/StateFunction updateFunction
+Vec3 origin
+Vec3 position
+Vec2 velocity
+fx32 offsetY

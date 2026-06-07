@@ -1,0 +1,9 @@
+End/SubScreen/String 0xc
+fields 7
+u8 tailCharID
+u8 headCharID
+u8 positionY
+u8 palette
+u8 pagesLeft
+u8[3] unused5
+s32 fadeInTimer

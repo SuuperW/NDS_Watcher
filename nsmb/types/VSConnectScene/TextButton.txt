@@ -1,0 +1,4 @@
+VSConnectScene/TextButton 0x2c
+inherits VSConnectScene/Button
+fields 1
+VSConnectScene* owner

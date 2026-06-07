@@ -1,0 +1,12 @@
+LakituSpawner 0x414
+inherits StageEntity
+fields 9
+LakituSpawner/StateFunction* updateFunction
+Lakitu*[2] lakitus
+u32[2] lakituGUIDs
+u16[2] spawnCooldowns
+bool multiTarget
+u8 zoneID
+u8 spinyType
+u8 unused40F
+s8 updateStep

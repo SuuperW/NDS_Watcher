@@ -1,0 +1,5 @@
+Net/PacketTransferType u8
+values 3
+Sync 0
+FastOrdered 1
+FastUnordered 2

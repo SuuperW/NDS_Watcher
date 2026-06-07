@@ -1,0 +1,5 @@
+FSOverlayInfo 0x2c
+fields 3
+FSOverlayInfoHeader header
+MIProcessor target
+CARDRomRegion file_pos

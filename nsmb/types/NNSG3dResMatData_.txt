@@ -1,0 +1,16 @@
+NNSG3dResMatData_ 0x2c
+fields 14
+NNSG3dItemTag itemTag
+u16 size
+u32 diffAmb
+u32 specEmi
+u32 polyAttr
+u32 polyAttrMask
+u32 texImageParam
+u32 texImageParamMask
+u16 texPlttBase
+u16 flag
+u16 origWidth
+u16 origHeight
+fx32 magW
+fx32 magH

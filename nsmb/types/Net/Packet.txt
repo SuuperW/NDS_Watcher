@@ -1,0 +1,4 @@
+Net/Packet 0x3e
+inherits Net/PacketHeader
+fields 1
+u8[54] data

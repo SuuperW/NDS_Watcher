@@ -1,0 +1,10 @@
+Net/PacketAction u8
+values 8
+None 0
+Pair 1
+Synchronize 2
+Transfer 3
+SyncTransfer 3
+FastTransferOrdered 19
+FastTransferUnordered 35
+TransferDone 51

@@ -1,0 +1,9 @@
+NNSG3dResTexPatAnm_ 0x18
+fields 7
+NNSG3dResAnmHeader anmHeader
+u16 numFrame
+u8 numTex
+u8 numPltt
+u16 ofsTexName
+u16 ofsPlttName
+NNSG3dResDict dict

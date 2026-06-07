@@ -1,0 +1,7 @@
+SimplePlayerCollisionFlags u16
+values 5
+None 0
+Player0 1
+Player1 2
+SpecialPlayer0 16
+SpecialPlayer1 32

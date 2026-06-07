@@ -1,0 +1,5 @@
+BNCL/Object/Alignment s32
+values 3
+Begin 0
+Center 1
+End 2

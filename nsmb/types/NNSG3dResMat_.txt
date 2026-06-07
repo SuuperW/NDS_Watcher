@@ -1,0 +1,5 @@
+NNSG3dResMat_ 0x10
+fields 3
+u16 ofsDictTexToMatList
+u16 ofsDictPlttToMatList
+NNSG3dResDict dict

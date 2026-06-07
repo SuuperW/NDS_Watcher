@@ -1,0 +1,4 @@
+PXIProc u32
+values 2
+PXI_PROC_ARM9 0
+PXI_PROC_ARM7 1

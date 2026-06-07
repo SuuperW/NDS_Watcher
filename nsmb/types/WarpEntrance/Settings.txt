@@ -1,0 +1,11 @@
+WarpEntrance/Settings 0x4
+fields 9
+u32:4 entranceID
+u32:4 height
+u32:4 width
+u32:4 unused0b12
+u32:3 warpMode
+u32:1 wavyTransition
+u32:4 stageArea
+u32:4 silent
+u32:4 allowMega

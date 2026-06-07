@@ -1,0 +1,11 @@
+StageActor 0x2c4
+inherits Actor
+fields 8
+ActiveCollider activeCollider
+CollisionMgr collisionMgr
+PlatformMgr platformMgr
+StageActor/CarryWeight carryWeight
+u8 direction
+u8 viewID
+StageActor/PushSide sidesPushed
+BOOL preUpdatePassed

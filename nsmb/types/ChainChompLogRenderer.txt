@@ -1,0 +1,4 @@
+ChainChompLogRenderer 0x10
+fields 2
+Texture texture
+TextureInfo texInfo

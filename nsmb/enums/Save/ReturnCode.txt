@@ -1,0 +1,6 @@
+Save/ReturnCode s32
+values 4
+Success 0
+Failure 1
+BackupBroken 2
+BothBroken 3

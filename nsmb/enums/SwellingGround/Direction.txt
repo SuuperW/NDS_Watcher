@@ -1,0 +1,4 @@
+SwellingGround/Direction u8
+values 2
+Up 0
+Down 1

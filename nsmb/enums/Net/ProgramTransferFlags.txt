@@ -1,0 +1,8 @@
+Net/ProgramTransferFlags u32
+values 6
+None 0
+ParentSynchronizing 1
+FastTransferOrdered 2
+FastTransferUnordered 4
+TransferDone 8
+MultiBootStarving 16

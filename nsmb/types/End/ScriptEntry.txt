@@ -1,0 +1,7 @@
+End/ScriptEntry 0x8
+fields 5
+End/CharT* string
+u8 page
+u8 posY
+u8 palette
+bool multipage

@@ -1,0 +1,5 @@
+SegmentPlatform 0x70
+inherits Platform
+fields 2
+Vec2 start
+Vec2 end

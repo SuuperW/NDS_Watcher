@@ -1,0 +1,7 @@
+Net/PacketBuffer 0x18
+fields 5
+code** vtable
+u8*[4] buffers
+u8 sequencerID
+u8 bufferSize
+bool configured

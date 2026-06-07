@@ -1,0 +1,5 @@
+OSLockWord 0x8
+fields 3
+u32 lockFlag
+u16 ownerID
+u16 extension

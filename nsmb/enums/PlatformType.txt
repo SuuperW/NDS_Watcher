@@ -1,0 +1,7 @@
+PlatformType u8
+values 5
+Rotating 0
+Segment 2
+Deforming 4
+RoundExternal 5
+RoundInternal 6

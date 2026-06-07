@@ -1,0 +1,5 @@
+View 0xcc
+inherits Object
+fields 2
+MtxFx44 unk5C
+MtxFx43 viewMatrix

@@ -1,0 +1,8 @@
+SpikeBassSpawner 0x404
+inherits StageEntity
+fields 5
+SpikeBassSpawner/StateFunction updateFunction
+u32 spikeBassGID
+s16 spawnCooldown
+u8 zoneID
+s8 updateStep

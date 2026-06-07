@@ -1,0 +1,5 @@
+WorldmapScene/TextBoxType u8
+values 3
+PauseMenu 0
+SaveDialog 1
+QuitDialog 2

@@ -1,0 +1,3 @@
+BanzaiBillBlaster 0xa44
+inherits BulletBillBlaster
+fields 0

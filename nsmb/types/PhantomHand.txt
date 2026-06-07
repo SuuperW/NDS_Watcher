@@ -1,0 +1,8 @@
+PhantomHand 0x4d4
+inherits StageEntity
+fields 5
+BlendModelAnm model
+PhantomHand/StateFunction updateFunction
+PhantomHand/StateFunction lastUpdateFunction
+u32[2] unused4C8
+s8 updateStep

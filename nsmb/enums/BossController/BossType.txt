@@ -1,0 +1,11 @@
+BossController/BossType u32
+values 9
+Mummipokey 0
+Lakithunder 1
+PeteyPiranha 2
+MegaGoomba 3
+CheepSkipper 4
+MontyTank 5
+Bowser 6
+DryBowser 7
+Unk8 8

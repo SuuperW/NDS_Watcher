@@ -1,0 +1,9 @@
+Collider/OptionFlag u8
+values 7
+NoDestruction 1
+CalculateDelta 2
+CarryPlayerOff 4
+IgnoreGround 8
+DisableBlockParticles 16
+PushableLeft 32
+PushableRight 64

@@ -1,0 +1,5 @@
+Particle/Handler/STDParticleID s32
+values 3
+Course 0
+WorldMap 1
+Cutscene 2

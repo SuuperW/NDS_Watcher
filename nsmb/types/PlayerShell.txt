@@ -1,0 +1,4 @@
+PlayerShell 0x94
+fields 2
+code** vtable
+Model model

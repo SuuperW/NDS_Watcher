@@ -1,0 +1,4 @@
+[union] MBPChildInfo/anon_18 0x2
+fields 2
+u16 playerNo
+MBPChildInfo/anon_19 

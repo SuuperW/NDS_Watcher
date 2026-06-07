@@ -1,0 +1,6 @@
+EntranceTransitionFlags u8
+values 4
+SubScreen 1
+FromMainScreen 2
+FromSubScreen 4
+CircleFade 8

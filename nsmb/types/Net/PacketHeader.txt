@@ -1,0 +1,8 @@
+Net/PacketHeader 0x8
+fields 6
+u16 tick
+u16 keys
+Net/PacketAction action
+bool padTouch
+u8 padX
+u8 padY

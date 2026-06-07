@@ -1,0 +1,6 @@
+EffectHandler 0x3aa8
+fields 4
+code** vtable
+Effect[32] effects
+s8[32] slots
+s8 effectCount

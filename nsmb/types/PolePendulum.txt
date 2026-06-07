@@ -1,0 +1,11 @@
+PolePendulum 0x5c
+inherits Pendulum
+fields 8
+Vec2 unk28
+Vec2 unk34
+Vec2 origin
+fx32 top
+fx32 bottom
+u32 unk58
+s16 rotation
+u16 unk5A

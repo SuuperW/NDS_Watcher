@@ -1,0 +1,4 @@
+BoomerangModel 0x94
+inherits ProjectileModel
+fields 1
+Model model

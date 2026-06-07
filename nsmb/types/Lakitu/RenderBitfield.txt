@@ -1,0 +1,4 @@
+Lakitu/RenderBitfield 0x1
+fields 2
+bool:1 cloud
+bool:1 lakitu

@@ -1,0 +1,3 @@
+SeqArc/SAR_ENEMY_02/anon_53 u32
+values 1
+SE_EMY_WAKABA_APP 127

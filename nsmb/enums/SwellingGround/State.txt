@@ -1,0 +1,7 @@
+SwellingGround/State u32
+values 5
+Idle 0
+Swell 1
+SwollenIdle 2
+Unswell 3
+Count 4

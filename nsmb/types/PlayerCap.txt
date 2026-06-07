@@ -1,0 +1,8 @@
+PlayerCap 0xc4
+fields 6
+code** vtable
+Model model
+Animation animation
+FrameCtrl frameController
+u8 playerID
+s8 animType

@@ -1,0 +1,12 @@
+PendulumController 0x1c
+fields 10
+StageActor* owner
+PendulumController* nextController
+Pendulum* grabbedPendulum
+Pendulum* attachedPendulum
+fx32 grabHeight
+fx32 segmentRestore
+u8 unk18
+u8 filterID
+u8 grabbedSegment
+u8 detachedTimer

@@ -1,0 +1,5 @@
+SwellingGround/Point 0xc
+fields 3
+fx32 offsetX
+fx32 offsetY
+fx32 swollenOffsetY

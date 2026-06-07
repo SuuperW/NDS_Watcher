@@ -1,0 +1,8 @@
+ViewShaker/Config 0x18
+fields 6
+fx32 end
+fx32 start
+fx32 speed
+fx32 max
+fx32 min
+u32 flags

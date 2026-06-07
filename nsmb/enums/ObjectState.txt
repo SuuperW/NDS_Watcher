@@ -1,0 +1,5 @@
+ObjectState u8
+values 3
+NotCreated 0
+Active 1
+Dead 2

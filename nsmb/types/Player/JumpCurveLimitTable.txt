@@ -1,0 +1,7 @@
+Player/JumpCurveLimitTable 0x14
+fields 5
+fx32 standard
+fx32 unused4
+fx32 wallSlide
+fx32 groundPound
+fx32 megaJump

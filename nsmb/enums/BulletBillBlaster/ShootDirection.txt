@@ -1,0 +1,5 @@
+BulletBillBlaster/ShootDirection u32
+values 3
+Auto 0
+Left 1
+Right 2

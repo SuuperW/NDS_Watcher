@@ -1,0 +1,7 @@
+SceneNode 0x14
+fields 5
+SceneNode* parent
+SceneNode* firstChild
+SceneNode* previous
+SceneNode* next
+Base* object

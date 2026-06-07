@@ -1,0 +1,5 @@
+NNSG3dResAnmHeader_ 0x4
+fields 3
+u8 category0
+u8 revision
+u16 category1

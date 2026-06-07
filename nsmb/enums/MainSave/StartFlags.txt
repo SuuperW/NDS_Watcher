@@ -1,0 +1,6 @@
+MainSave/StartFlags u8
+values 4
+Item 0
+OneUp 1
+Mega 2
+Trunk 3

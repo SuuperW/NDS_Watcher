@@ -1,0 +1,4 @@
+SNDBinaryBlockHeader 0x8
+fields 2
+u32 kind
+u32 size

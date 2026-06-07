@@ -1,0 +1,7 @@
+Net/PacketSequenceBuilder/Packet 0x8
+fields 5
+u8* data
+u8 size
+u8 sequencerID
+u8 tail_padding_1
+u8 tail_padding_2

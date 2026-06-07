@@ -1,0 +1,7 @@
+SNDBankData 0x3c
+fields 5
+SNDBinaryFileHeader fileHeader
+SNDBinaryBlockHeader blockHeader
+SNDWaveArcLink[4] waveArcLink
+u32 instCount
+u32[0] instOffset

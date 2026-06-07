@@ -1,0 +1,5 @@
+NNSSndArcFat 0xc
+fields 3
+SNDBinaryBlockHeader blockHeader
+u32 count
+NNSSndArcFileInfo[0] files

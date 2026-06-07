@@ -1,0 +1,6 @@
+Player/SensorConfig 0x100
+fields 4
+Player/SensorCollection tallSensors
+Player/SensorCollection shortSensors
+Player/SensorCollection ledgeSensors
+Player/SensorCollection waterSensors

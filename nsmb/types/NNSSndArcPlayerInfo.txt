@@ -1,0 +1,6 @@
+NNSSndArcPlayerInfo 0x8
+fields 4
+u8 seqMax
+u8 padding
+u16 allocChBitFlag
+u32 heapSize

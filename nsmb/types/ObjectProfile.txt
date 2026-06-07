@@ -1,0 +1,5 @@
+ObjectProfile 0x8
+fields 3
+ObjectProfile/constructor_func* constructor
+u16 updatePriority
+u16 renderPriority

@@ -1,0 +1,6 @@
+SND/Internal/SeqPlayer 0x10
+fields 4
+NNSSndHandle handle
+BOOL paused
+BOOL secondary
+u32 unusedC

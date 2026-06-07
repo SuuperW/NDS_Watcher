@@ -1,0 +1,5 @@
+Boo/BalloonAnimation u8
+values 3
+Deflate 0
+Inflate 1
+Wait 2

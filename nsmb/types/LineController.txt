@@ -1,0 +1,16 @@
+LineController 0x74
+fields 14
+Vec2[3] offsets
+LineController/StateFunction updateFunction
+Vec2 velocity
+Vec2 position
+Vec2 lastPosition
+Vec2 curveSource
+Vec2 curveOrigin
+fx32 speed
+u16 curveAngle
+LineController/State stateID
+bool reachedEnd
+bool stopped
+bool direction
+bool stopOnEnd

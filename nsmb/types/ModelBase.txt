@@ -1,0 +1,4 @@
+ModelBase 0x58
+fields 2
+code** vtable
+NNSG3dRenderObj renderObj

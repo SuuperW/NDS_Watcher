@@ -1,0 +1,5 @@
+OAM/Anim/Frame 0xc
+fields 3
+GXOamAttr* oamAttrs
+fx32 duration
+u32 reserved

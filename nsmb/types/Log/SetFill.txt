@@ -1,0 +1,3 @@
+Log/SetFill 0x1
+inherits ValueToken_char_
+fields 0

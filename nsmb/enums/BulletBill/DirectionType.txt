@@ -1,0 +1,12 @@
+BulletBill/DirectionType u32
+values 10
+Auto 0
+Fixed 1
+RotatedRight 2
+RotatedLeft 3
+RotatedDown 4
+RotatedUp 5
+RotatedDownLeft 6
+RotatedDownRight 7
+RotatedUpLeft 8
+RotatedUpRight 9

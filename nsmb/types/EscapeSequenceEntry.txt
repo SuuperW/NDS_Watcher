@@ -1,0 +1,6 @@
+EscapeSequenceEntry 0x10
+fields 4
+u32 psid
+u32 ssid
+u32 functionTarget
+u32 callParams

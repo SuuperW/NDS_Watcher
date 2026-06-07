@@ -1,0 +1,7 @@
+StageActor/PushSide u8
+values 5
+None 0
+Left 1
+Right 2
+Down 4
+Up 8

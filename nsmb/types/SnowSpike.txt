@@ -1,0 +1,17 @@
+SnowSpike 0x5a0
+inherits StageEntity
+fields 14
+ModelAnm spikeModel
+Model snowballModel
+SnowSpike/StateFunction updateFunction
+SnowSpike/StateFunction lastUpdateFunction
+Vec3 mouthBonePos
+Vec3 armBonePos
+Vec3 snowballPos
+Vec3 unk56C
+Vec3 snowballScale
+Vec2 snowballVelocity
+s16 spikeTurnRot
+bool spikeHidden
+bool snowballVisible
+s8 updateStep

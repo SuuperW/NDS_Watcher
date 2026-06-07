@@ -1,0 +1,12 @@
+MBGameInfo 0x4c0
+fields 10
+MBGameInfoFixed fixed
+MBGameInfoVolatile volat
+u16 broadcastedPlayerFlag
+u8 dataAttr
+u8 seqNoFixed
+u8 seqNoVolat
+u8 fileNo
+u8[2] pad
+u32 ggid
+MBGameInfo* nextp

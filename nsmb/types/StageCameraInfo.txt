@@ -1,0 +1,9 @@
+StageCameraInfo 0x18
+fields 7
+s32 topOffset
+s32 bottomOffset
+s32 topOffsetSpecial
+s32 bottomOffsetSpecial
+u16 id
+u16 scrollHeight
+u32 unk14

@@ -1,0 +1,6 @@
+WarpEntrance/WarpState u16
+values 4
+None 0
+Unused1 1
+PlayerShot 2
+Normal 3

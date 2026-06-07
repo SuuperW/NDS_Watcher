@@ -1,0 +1,13 @@
+Amp 0x5a4
+inherits StageEntity
+fields 10
+ModelAnm bodyModel
+Model effectModel
+AnimationCtrl effectPattern
+Animation effectAnimation
+Amp/StateFunction updateFunction
+AcConfig currentAcConfig
+s16 bobPosition
+u8 bobTimer
+u8 freezeTimer
+s8 updateStep

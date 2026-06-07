@@ -1,0 +1,4 @@
+Player/Animation 0x8
+fields 2
+u32 id
+fx32 speed

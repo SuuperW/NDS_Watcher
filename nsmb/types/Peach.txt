@@ -1,0 +1,11 @@
+Peach 0x56c
+inherits StageEntity
+fields 8
+ModelAnm peachModel
+Model signModel
+Vec3 unk52C
+Vec3s unk53C
+u8[16] unk548
+Peach/StateFunction updateFunction
+s16 updateStep
+u8[10] unk562

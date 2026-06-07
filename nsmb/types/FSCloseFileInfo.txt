@@ -1,0 +1,3 @@
+FSCloseFileInfo 0x4
+fields 1
+u32 reserved

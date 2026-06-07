@@ -1,0 +1,4 @@
+Net/PacketInt 0x8
+fields 2
+code** vtable
+u32 byteOffset

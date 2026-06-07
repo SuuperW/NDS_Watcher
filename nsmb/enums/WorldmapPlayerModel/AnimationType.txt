@@ -1,0 +1,8 @@
+WorldmapPlayerModel/AnimationType u32
+values 6
+Idle 0
+Walk 1
+Run 2
+Pipe 3
+CourseEnter 4
+CoinCompleted 5

@@ -1,0 +1,3 @@
+FSSeekDirInfo 0xc
+fields 1
+FSDirPos pos

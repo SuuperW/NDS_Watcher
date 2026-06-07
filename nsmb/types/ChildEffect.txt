@@ -1,0 +1,7 @@
+ChildEffect 0x24
+fields 5
+u8 palette
+u8 frame
+u8[2] pad
+Vec3 position
+Vec3 velocity

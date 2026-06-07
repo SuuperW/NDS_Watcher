@@ -1,0 +1,5 @@
+StageEntity/ReleaseMode u16
+values 3
+Release 0
+DropLight 1
+DropHeavy 2

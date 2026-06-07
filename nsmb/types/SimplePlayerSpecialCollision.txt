@@ -1,0 +1,8 @@
+SimplePlayerSpecialCollision 0x10
+fields 6
+Player* player
+fx32 dx
+fx32 dy
+u16 flags
+u8 tail_padding_1
+u8 tail_padding_2

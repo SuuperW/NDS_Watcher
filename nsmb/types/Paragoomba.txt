@@ -1,0 +1,3 @@
+Paragoomba 0x45c
+inherits Goomba
+fields 0

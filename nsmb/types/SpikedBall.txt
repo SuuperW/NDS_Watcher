@@ -1,0 +1,13 @@
+SpikedBall 0x4ac
+inherits StageEntity
+fields 10
+Model model
+SpikedBall/StateFunction updateFunction
+FxRect hitboxRect
+CollisionMgrResult groundCollision
+EmitterT smokeEmitterID
+bool bouncingFlag
+s8 updateStep
+u16 renderY
+u8 spikedBallID
+bool activeFlag

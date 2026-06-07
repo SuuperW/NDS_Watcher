@@ -1,0 +1,14 @@
+Coin/CoinType s32
+values 12
+Normal 0
+Bubble 1
+ThreeBubbles 2
+Jumping 3
+Falling 4
+JumpingStationary 5
+FloatingHorizontal 6
+BlockFloating 7
+CheepCheepTrail 8
+Collected 9
+BlockJumping 10
+JumpingHigh 11

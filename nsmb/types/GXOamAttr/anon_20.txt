@@ -1,0 +1,6 @@
+[union] GXOamAttr/anon_20 0x4
+fields 4
+u32 attr01
+GXOamAttr/anon_21 
+GXOamAttr/anon_22 
+GXOamAttr/anon_23 

@@ -1,0 +1,5 @@
+ActiveCollider/Layer u8
+values 3
+Ignored -1
+Front 0
+Back 1

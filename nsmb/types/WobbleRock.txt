@@ -1,0 +1,11 @@
+WobbleRock 0x508
+inherits StageEntity
+fields 8
+WobbleRock/StateFunction updateFunction
+Model model
+RotatingPlatform platform
+fx32 unused4FC
+s16 tiltAngle
+s16 lastAngle
+s8 updateStep
+s8 tiltVelocity

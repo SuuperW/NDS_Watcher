@@ -1,0 +1,10 @@
+FS/Cache/CacheEntry 0x18
+fields 8
+code** vtable
+s16 entryID
+u16 refCount
+u16 fileID
+bool compressed
+u32 size
+Heap* heap
+void* data

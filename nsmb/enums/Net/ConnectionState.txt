@@ -1,0 +1,12 @@
+Net/ConnectionState u8
+values 10
+Stopped 0
+ParentMultiBoot 1
+FakeChildScan 2
+ParentBroadcast 3
+ChildScan 4
+Synchronizing 5
+SyncTransfer 6
+FastTransfer 7
+Unused 8
+Error 9

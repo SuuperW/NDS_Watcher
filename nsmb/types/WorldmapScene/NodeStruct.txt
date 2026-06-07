@@ -1,0 +1,8 @@
+WorldmapScene/NodeStruct 0xc
+fields 6
+WorldmapScene/LmaoStruct* unk00
+u16 unk04
+u8 unk06
+WorldmapNodeType unk07
+u16 unk08
+u16 unk0a

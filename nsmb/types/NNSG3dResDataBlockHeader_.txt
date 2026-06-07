@@ -1,0 +1,4 @@
+NNSG3dResDataBlockHeader_ 0x8
+fields 2
+NNSG3dResDataBlockHeader_/anon_15 
+u32 size

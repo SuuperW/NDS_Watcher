@@ -1,0 +1,12 @@
+StageScreen 0x14
+fields 10
+u16 id
+u16 screenID
+u16 paletteID
+u16 parallaxInfoX
+u16 parallaxInfoY
+u16 scrollSpeedX
+u16 scrollSpeedY
+u16 verticalOffset
+u16 unused10
+u16 unused12

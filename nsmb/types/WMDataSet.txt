@@ -1,0 +1,5 @@
+WMDataSet 0x200
+fields 3
+u16 aidBitmap
+u16 receivedBitmap
+u16[254] data

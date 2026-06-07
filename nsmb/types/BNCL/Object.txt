@@ -1,0 +1,5 @@
+BNCL/Object 0x8
+fields 3
+BNCL/Object/AlignedCoordinate x
+BNCL/Object/AlignedCoordinate y
+u32 bncdObjectID

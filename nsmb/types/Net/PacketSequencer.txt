@@ -1,0 +1,9 @@
+Net/PacketSequencer 0x1c
+fields 7
+Net/OnPacketTransferComplete* completeCallback
+void* completeArgument
+u8*[4] buffers
+u8 bufferSize
+u8 tail_padding_1
+u8 tail_padding_2
+u8 tail_padding_3

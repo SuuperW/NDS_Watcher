@@ -1,0 +1,4 @@
+WorldmapPlayerModel/ModelConfig 0x2
+fields 2
+s8 sizeIndex
+s8 texPalette

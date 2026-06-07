@@ -1,0 +1,3 @@
+NNSG3dVisAnmResult_ 0x4
+fields 1
+BOOL isVisible

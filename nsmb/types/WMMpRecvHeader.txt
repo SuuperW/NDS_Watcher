@@ -1,0 +1,8 @@
+WMMpRecvHeader 0x16
+fields 6
+u16 bitmap
+u16 errBitmap
+u16 count
+u16 length
+u16 txCount
+WMMpRecvData[1] data

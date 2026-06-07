@@ -1,0 +1,3 @@
+SeqArc/SAR_ENEMY_DOSSY/anon_66 u32
+values 1
+SE_OBJ_DOSSY_SWIM 241

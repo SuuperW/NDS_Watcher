@@ -1,0 +1,6 @@
+CollisionMgr/LineSensorH 0x10
+inherits CollisionMgr/Sensor
+fields 3
+fx32 left
+fx32 right
+fx32 y

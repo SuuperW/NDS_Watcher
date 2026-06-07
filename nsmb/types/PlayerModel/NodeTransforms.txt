@@ -1,0 +1,12 @@
+PlayerModel/NodeTransforms 0x1e0
+fields 10
+MtxFx43 rightWrist
+MtxFx43 leftWrist
+MtxFx43 rightAnkle
+MtxFx43 leftAnkle
+MtxFx43 face
+MtxFx43 body
+MtxFx43 leftArm
+MtxFx43 rightArm
+MtxFx43 leftLeg
+MtxFx43 rightLeg

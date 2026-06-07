@@ -1,0 +1,12 @@
+BlendModelAnm 0xc4
+inherits Model
+fields 9
+FrameCtrl frameController
+void* animFile
+BlendModelAnm/BlendAnimation[2] blendAnims
+u32 currentAnimID
+u32 lastAnimID
+fx32 blendRatio
+fx32 blendStep
+s8 selector1
+s8 selector2

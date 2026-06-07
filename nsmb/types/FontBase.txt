@@ -1,0 +1,5 @@
+FontBase 0x18
+fields 3
+code** vtable
+u16* charPtr
+FontLinkStack linkStack

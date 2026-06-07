@@ -1,0 +1,5 @@
+SpikedBallTrigger 0x3f8
+inherits StageEntity
+fields 2
+u8 spikedBallID
+u32 unused3F4

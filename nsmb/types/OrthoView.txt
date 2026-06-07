@@ -1,0 +1,7 @@
+OrthoView 0x108
+inherits View
+fields 4
+Vec3 target
+Vec3 position
+Vec3 up
+Vec3s rotation

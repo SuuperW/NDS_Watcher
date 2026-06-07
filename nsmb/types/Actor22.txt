@@ -1,0 +1,3 @@
+Actor22 0x3f4
+inherits StageEntity
+fields 0

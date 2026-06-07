@@ -1,0 +1,11 @@
+WMGameInfo 0x80
+fields 9
+u16 version
+u16 padd0
+u32 ggid
+u16 tgid
+u8 userGameInfoLength
+u8 gameNameCount_attribute
+u16 parentMaxSize
+u16 childMaxSize
+WMGameInfo/anon_13 

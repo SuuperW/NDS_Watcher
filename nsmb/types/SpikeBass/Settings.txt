@@ -1,0 +1,5 @@
+SpikeBass/Settings 0x4
+fields 3
+u8:4 unused0
+bool:4 spawnedBySpawner
+u32:24 unused8

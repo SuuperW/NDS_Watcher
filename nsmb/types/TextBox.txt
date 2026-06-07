@@ -1,0 +1,11 @@
+TextBox 0x78
+fields 9
+GXOamAttr[12] tileOAMAttributes
+u32 lineCount
+u8[6] leftSelectArrow
+u8[6] rightSelectArrow
+u8[2] leftDialogArrow
+u8[2] rightDialogArrow
+u8 yOffset
+TextBox/Type type
+TextBox/TextVisibility visibility

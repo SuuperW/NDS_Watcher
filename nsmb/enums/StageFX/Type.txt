@@ -1,0 +1,9 @@
+StageFX/Type u32
+values 7
+Start 0
+Clear 1
+Lose 2
+TimesUp 3
+VsTimesUp 4
+VsClear 5
+VsLose 6

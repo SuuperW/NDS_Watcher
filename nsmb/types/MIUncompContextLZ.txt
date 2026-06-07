@@ -1,0 +1,11 @@
+MIUncompContextLZ 0x10
+fields 9
+u8* destp
+s32 destCount
+u16 destTmp
+u8 destTmpCnt
+u8 flags
+u8 flagIndex
+u8 length
+u8 lengthFlg
+u8[1] _padding

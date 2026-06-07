@@ -1,0 +1,12 @@
+End/MainScreen/State u8
+values 10
+Null 0
+Init 1
+Null2 2
+Null3 3
+FadeOut 4
+SaveRequest 5
+ExitRequest 6
+Save 7
+Exit 8
+End 9

@@ -1,0 +1,17 @@
+WMBssDesc 0xc0
+fields 15
+u16 length
+u16 rssi
+u8[6] bssid
+u16 ssidLength
+u8[32] ssid
+u16 capaInfo
+WMBssDesc/anon_12 rateSet
+u16 beaconPeriod
+u16 dtimPeriod
+u16 channel
+u16 cfpPeriod
+u16 cfpMaxDuration
+u16 gameInfoLength
+u16 otherElementCount
+WMGameInfo gameInfo

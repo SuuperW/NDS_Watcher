@@ -1,0 +1,4 @@
+CollisionMgr/SideSolverFunction 0x8
+fields 2
+code* func
+s32 offset

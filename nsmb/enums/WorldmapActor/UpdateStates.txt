@@ -1,0 +1,12 @@
+WorldmapActor/UpdateStates u32
+values 10
+Idle 0
+a 1
+Walking 2
+LevelEnter 6
+EntityMoving 7
+LevelUnlocking 9
+CameraScroll 12
+CameraRevert 13
+StarcoinSignRemoved 16
+StarcoinSignWaiting 17

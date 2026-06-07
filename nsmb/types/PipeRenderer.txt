@@ -1,0 +1,11 @@
+PipeRenderer 0x1ec
+fields 9
+TextureInfo[56] loadedTextures
+TextureInfo*[6] activeTextures
+TextureInfo** lastActiveTexture
+PipeRenderer/RenderFunction renderFunction
+fx32 length
+u8 flags
+u8 topLeftEnd
+u8 bottomRightEnd
+u8 unused1EB

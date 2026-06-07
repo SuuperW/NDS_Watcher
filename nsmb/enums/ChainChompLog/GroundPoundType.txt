@@ -1,0 +1,5 @@
+ChainChompLog/GroundPoundType u32
+values 3
+None 0
+Normal 1
+Mega 2

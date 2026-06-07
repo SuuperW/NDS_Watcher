@@ -1,0 +1,11 @@
+BMGReader 0x58
+fields 9
+code** vtable
+u32 infIndex
+u32 currentDatOffset
+u32 datOffset
+u32 stringLength
+u8[32] bmgHeader
+u8[20] infHeader
+u8[12] datHeader
+void* bmgFile

@@ -1,0 +1,9 @@
+End/Graphics/CacheEntry 0x10
+fields 7
+u32 address
+void* data
+u32 size
+bool palette
+u8 tail_padding_1
+u8 tail_padding_2
+u8 tail_padding_3

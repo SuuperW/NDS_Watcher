@@ -1,0 +1,17 @@
+Pendulum 0x28
+fields 15
+code** vtable
+StageActor* owner
+Pendulum* prev
+Pendulum* next
+PendulumController* activeController
+fx32 length
+fx32 velocityX
+s16 angleDiff
+u16 unk1E
+u8 type
+bool linked
+u8 groupID
+u8 flags
+u8 dirFlags
+u8 unk25

@@ -1,0 +1,7 @@
+NNSSndSeqArc 0x20
+fields 5
+SNDBinaryFileHeader fileHeader
+SNDBinaryBlockHeader blockHeader
+u32 baseOffset
+u32 count
+NNSSndSeqArcSeqInfo[0] info

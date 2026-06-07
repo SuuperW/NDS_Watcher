@@ -1,0 +1,7 @@
+KoopaTroopa/State u8
+values 5
+Walk 0
+InShell 1
+JumpFly 2
+HorizontalFly 3
+VerticalFly 4

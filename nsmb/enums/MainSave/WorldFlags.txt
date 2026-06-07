@@ -1,0 +1,14 @@
+MainSave/WorldFlags u16
+values 12
+Started 1
+BowserJRStart 2
+BowserJRTower 4
+BowserJRFortress 8
+BowserJRTower2 16
+MarioExit 32
+Unlocked 64
+WorldFinished 128
+TowerFinished 256
+FortressFinished 512
+Tower2Finished 1024
+ToadHouse 4096

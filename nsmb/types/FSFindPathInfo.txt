@@ -1,0 +1,6 @@
+FSFindPathInfo 0x18
+fields 4
+FSDirPos pos
+s8* path
+BOOL find_directory
+FSFindPathInfo/anon_7 result

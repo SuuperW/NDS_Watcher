@@ -1,0 +1,12 @@
+StageEntity/UpdateStateID u32
+values 10
+Main 0
+State1 1
+Defeated 2
+DefeatedMega 3
+FenceTurning 4
+Carried 5
+Released 6
+Dropped 7
+DroppedHeavy 8
+Rolling 9

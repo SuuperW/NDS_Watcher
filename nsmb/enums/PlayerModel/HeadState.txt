@@ -1,0 +1,6 @@
+PlayerModel/HeadState u8
+values 4
+Cap 0
+NoCap 1
+Dead 2
+DeadNoCap 3

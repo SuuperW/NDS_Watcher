@@ -1,0 +1,7 @@
+MinigameSave 0xf4
+fields 5
+s8[4] magic
+u32 flags
+MinigameHighscore[18] minigameHighscores
+u8 tail_padding_1
+u8 tail_padding_2

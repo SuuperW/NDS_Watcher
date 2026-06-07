@@ -1,0 +1,4 @@
+NNSG3dResMdlSet_ 0x14
+fields 2
+NNSG3dResDataBlockHeader header
+NNSG3dResDict dict

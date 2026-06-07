@@ -1,0 +1,5 @@
+Net/ModuleState u8
+values 3
+ModuleInit 2
+HandlerSet 4
+FullyInit 6

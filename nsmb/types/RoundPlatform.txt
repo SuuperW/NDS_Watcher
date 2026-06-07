@@ -1,0 +1,12 @@
+RoundPlatform 0x8c
+inherits Platform
+fields 9
+Vec2 center
+Vec2 offset
+Vec2 unk70
+fx32 radius
+fx32 unk80
+fx32 unk84
+s16 calcAngle
+bool external
+u8 unk8b

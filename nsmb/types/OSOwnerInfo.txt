@@ -1,0 +1,9 @@
+OSOwnerInfo 0x50
+fields 7
+u8 language
+u8 favoriteColor
+OSBirthday birthday
+u16[10] nickName
+u16 nickNameLength
+u16[26] comment
+u16 commentLength

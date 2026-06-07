@@ -1,0 +1,5 @@
+OAM/CounterFlags u32
+values 3
+None 0
+UpdateShadow 1
+NoLeadingZeroes 2

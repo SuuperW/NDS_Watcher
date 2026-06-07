@@ -1,0 +1,5 @@
+FrameCtrl 0xc
+fields 3
+u32 settings
+fx32 currentFrame
+fx32 speed

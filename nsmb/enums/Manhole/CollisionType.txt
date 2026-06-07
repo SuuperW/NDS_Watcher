@@ -1,0 +1,5 @@
+Manhole/CollisionType s32
+values 3
+None 0
+Player 1
+GroundPound 2

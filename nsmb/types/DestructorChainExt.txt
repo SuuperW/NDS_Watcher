@@ -1,0 +1,5 @@
+DestructorChainExt 0x10
+inherits DestructorChain
+fields 2
+u16 overlayID
+u8[2] reserved

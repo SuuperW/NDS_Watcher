@@ -1,0 +1,6 @@
+Player/PipeType s32
+values 4
+Down 0
+Right 1
+Up 2
+Left 3

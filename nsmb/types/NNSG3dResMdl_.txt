@@ -1,0 +1,9 @@
+NNSG3dResMdl_ 0x4c
+fields 7
+u32 size
+u32 ofsSbc
+u32 ofsMat
+u32 ofsShp
+u32 ofsEvpMtx
+NNSG3dResMdlInfo info
+NNSG3dResNodeInfo nodeInfo

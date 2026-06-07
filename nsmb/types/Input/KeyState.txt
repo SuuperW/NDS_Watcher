@@ -1,0 +1,4 @@
+Input/KeyState 0x4
+fields 2
+u16 held
+u16 pressed

@@ -1,0 +1,8 @@
+DamageTileFlags u8
+values 6
+None 0
+Bottom 1
+Top 2
+Right 4
+Left 8
+Immune -128

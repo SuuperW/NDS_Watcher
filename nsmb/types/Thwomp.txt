@@ -1,0 +1,13 @@
+Thwomp 0x4f4
+inherits StageEntity3D
+fields 10
+AnimationCtrl faceAnimation
+Thwomp/StateFunction* updateFunction
+LineSensorH giantBottomSensor
+u32 unused4E0
+u32 giantFlag
+bool32 unusedFlag
+u16 shakeTimer
+u16 shakePhase
+s8 updateStep
+u8 waitTimer

@@ -1,0 +1,8 @@
+End/Slide 0x1c
+fields 6
+u32 fileID
+s8[20] str
+bool sequenceLast
+u8 world
+u8 stage
+u8 tail_padding_1

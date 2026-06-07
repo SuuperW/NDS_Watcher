@@ -1,0 +1,8 @@
+Log/Flags 0x4
+fields 6
+s8 fill
+u8 width
+u8 precision
+Log/Base:2 base
+bool:1 uppercase
+bool:1 fixedVec

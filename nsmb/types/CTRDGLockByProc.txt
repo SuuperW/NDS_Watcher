@@ -1,0 +1,4 @@
+CTRDGLockByProc 0x8
+fields 2
+BOOL locked
+OSIntrMode irq

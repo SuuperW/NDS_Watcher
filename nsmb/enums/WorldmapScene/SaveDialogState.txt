@@ -1,0 +1,7 @@
+WorldmapScene/SaveDialogState u8
+values 5
+Opening 0
+Open 1
+Saving 2
+Saved 3
+Closing 4

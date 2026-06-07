@@ -1,0 +1,13 @@
+AcGroup u8
+values 11
+Player 0
+PlayerSpecial 1
+Group2 2
+Group3 3
+Entity 4
+Chasing 5
+Item 6
+Fireball 7
+Bullet 8
+Debris 9
+Max 10

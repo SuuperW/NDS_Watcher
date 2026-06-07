@@ -1,0 +1,7 @@
+EntranceUseResult u32
+values 5
+InvalidEntrance 0
+RegularEntrance 1
+ConnectedPipe 2
+TypeMask 15
+MiniPipe 16

@@ -1,0 +1,4 @@
+[union] ActiveCollider/anon_30 0x10
+fields 2
+ActiveCollider/anon_31 trapV
+ActiveCollider/anon_32 trapH

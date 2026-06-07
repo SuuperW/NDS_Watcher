@@ -1,0 +1,13 @@
+Splunkin 0x4d8
+inherits StageEntity
+fields 10
+ModelAnm bodyModel
+Animation crackPattern
+u32 unused4BC
+Splunkin/StateFunction updateFunction
+s8 updateStep
+u8 health
+u8 crackingTimer
+fx32 crackingScale
+fx32 crackingFactor
+fx32 walkSpeed

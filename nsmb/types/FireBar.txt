@@ -1,0 +1,15 @@
+FireBar 0x1cc4
+inherits StageEntity
+fields 12
+Model model
+AnimationCtrl textureAnimation
+FireBar/StateFunction* updateFunction
+ActiveCollider[32] fireballColliders
+Vec3[32] fireballPositions
+u32 unused1CB4
+s16 spinRotation
+u16 length
+bool16 doubleSided
+bool16 faster
+bool16 clockwise
+s8 updateStep

@@ -1,0 +1,4 @@
+AnimationCtrl 0x2c
+inherits Animation
+fields 1
+FrameCtrl frameController

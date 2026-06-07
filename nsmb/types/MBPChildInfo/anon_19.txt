@@ -1,0 +1,4 @@
+MBPChildInfo/anon_19 0x2
+fields 2
+u8 multiboot
+u8 paired

@@ -1,0 +1,9 @@
+Player/PowerupParam 0x10
+fields 7
+PlayerBase/Constants* constants
+Player/SensorConfig* sensors
+FxRect* hitbox
+u8 modelID
+u8 textureID
+u8 tail_padding_1
+u8 tail_padding_2

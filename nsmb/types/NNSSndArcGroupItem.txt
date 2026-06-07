@@ -1,0 +1,6 @@
+NNSSndArcGroupItem 0x8
+fields 4
+u8 type
+u8 loadFlag
+u16 padding
+u32 index

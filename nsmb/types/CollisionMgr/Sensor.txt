@@ -1,0 +1,3 @@
+CollisionMgr/Sensor 0x4
+fields 1
+CollisionMgr/SensorFlags flags

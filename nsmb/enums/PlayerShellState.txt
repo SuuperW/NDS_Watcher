@@ -1,0 +1,5 @@
+PlayerShellState s32
+values 3
+None 0
+Idle 1
+Sliding 2

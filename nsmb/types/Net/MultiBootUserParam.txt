@@ -1,0 +1,4 @@
+Net/MultiBootUserParam 0x2
+fields 2
+u8 language
+u8 character

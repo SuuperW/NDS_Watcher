@@ -1,0 +1,4 @@
+StringCache 0x124
+inherits FontCache
+fields 1
+[align 4] u16[128] stringCache

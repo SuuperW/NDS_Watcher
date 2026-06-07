@@ -1,0 +1,3 @@
+StageView/Rect 0x8
+inherits Rectangle_u16_
+fields 0

@@ -1,0 +1,12 @@
+OAM/Anim 0x18
+fields 10
+OAM/Anim/Frame* frames
+u32 frameTableID
+fx32 curFrameDur
+fx32 updateSpeed
+u16 curFrameID
+u16 frameCount
+u8 flags
+u8 tail_padding_1
+u8 tail_padding_2
+u8 tail_padding_3

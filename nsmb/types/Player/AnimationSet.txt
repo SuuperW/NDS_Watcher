@@ -1,0 +1,7 @@
+Player/AnimationSet 0x14
+fields 5
+u32 fileID
+u32 resAnimID
+FrameCtrl/Type flags
+u32 blendSteps
+u32 headAnimID

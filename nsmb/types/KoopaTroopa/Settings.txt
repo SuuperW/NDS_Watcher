@@ -1,0 +1,6 @@
+KoopaTroopa/Settings 0x4
+fields 4
+KoopaTroopa/Type:4 type
+bool:4 emptyShell
+u32:20 unused
+bool:4 shellDespawns

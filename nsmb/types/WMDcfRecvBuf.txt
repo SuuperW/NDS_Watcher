@@ -1,0 +1,12 @@
+WMDcfRecvBuf 0x30
+fields 10
+u16 frameID
+u16[2] rsv1
+u16 length
+u16[3] rsv2
+u16 rate_rssi
+u16[4] rsv3
+u8[6] destAdrs
+u8[6] srcAdrs
+u16[4] rsv4
+u16[2] data

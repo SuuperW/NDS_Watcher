@@ -1,0 +1,3 @@
+SpinBlock255 0x55c
+inherits SpinBlock
+fields 0

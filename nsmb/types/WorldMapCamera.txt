@@ -1,0 +1,17 @@
+WorldMapCamera 0x168
+inherits PerspView
+fields 14
+WorldMapCamera/StateFunction unk108
+u32 unk110
+u32 unk114
+Vec3 unk118
+Vec3 unk128
+Vec3 unk138
+u32 unk148
+fx32 unk14c
+fx32 unk150
+fx32 unk154
+u32 unk158
+u32 unk15c
+u32 unk160
+u32 unk164

@@ -1,0 +1,5 @@
+WMGameInfo/anon_14 0x70
+fields 3
+u16[4] userName
+u16[8] gameName
+u16[44] padd1

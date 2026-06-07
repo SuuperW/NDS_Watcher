@@ -1,0 +1,5 @@
+SND/Internal/SFXMode s32
+values 3
+Retrigger 0
+Continuous 1
+Unique 2

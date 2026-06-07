@@ -1,0 +1,11 @@
+CorruptedSaveScene 0xf8
+inherits Scene
+fields 8
+TextBox textBox
+void* textFile
+u32 messageID
+u32 updateStep
+s32 delayTimer
+u32 specificSave
+u32 lineCount
+s32 dialogSelection

@@ -1,0 +1,5 @@
+Net/PacketTransferIntegrity u8
+values 3
+None 0
+PacketStreamIntegrity 1
+PacketOrderIntegrity 2

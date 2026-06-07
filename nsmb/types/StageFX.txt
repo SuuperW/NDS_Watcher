@@ -1,0 +1,15 @@
+StageFX 0x16c
+inherits StageController
+fields 12
+StageFX/Type stageFxType
+StageFX/Type initialType
+u32 step
+u32 scalePaletteCounter
+u32 waitTimer
+u32 unused138
+u32 character
+fx32 targetYPos
+GXOamAttr* oamData
+SpringFunction loseSpring
+u8 palette
+bool renderLives

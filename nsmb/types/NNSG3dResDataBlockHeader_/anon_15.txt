@@ -1,0 +1,4 @@
+[union] NNSG3dResDataBlockHeader_/anon_15 0x4
+fields 2
+u32 kind
+s8[4] chr

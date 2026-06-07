@@ -1,0 +1,16 @@
+StageBlocks 0x38
+fields 14
+StageHeader* header
+StageCameraInfo* camera
+StageScreen* background
+StageScreen* tileset
+StageScreen* foreground
+StageEntrance* entrances
+StageObject* stageObjs
+StageView* views
+StageZone* zones
+StagePath* progressPaths
+StagePath* paths
+StagePathNode* pathNodes
+StagePathNode* progressPathNodes
+void* objectBanks

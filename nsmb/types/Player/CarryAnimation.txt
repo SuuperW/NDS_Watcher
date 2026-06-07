@@ -1,0 +1,5 @@
+Player/CarryAnimation 0xc
+fields 3
+u32 fileID
+u32 id
+FrameCtrl/Type flags

@@ -1,0 +1,4 @@
+GenericCache 0x64
+inherits FontCache
+fields 1
+[align 4] u16[32] genericCache

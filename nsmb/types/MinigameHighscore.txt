@@ -1,0 +1,3 @@
+MinigameHighscore 0xd
+fields 1
+u8[13] records

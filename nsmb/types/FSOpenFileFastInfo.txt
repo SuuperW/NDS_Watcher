@@ -1,0 +1,3 @@
+FSOpenFileFastInfo 0x8
+fields 1
+FSFileID id

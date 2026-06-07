@@ -1,0 +1,6 @@
+FSDirPos 0xc
+fields 4
+FSArchive* arc
+u16 own_id
+u16 index
+u32 pos

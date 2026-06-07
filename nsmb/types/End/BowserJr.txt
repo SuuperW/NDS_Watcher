@@ -1,0 +1,7 @@
+End/BowserJr 0xfc
+fields 5
+BlendModelAnm model
+Animation animation
+Vec3 position
+u32 unusedF4
+s32 stateID

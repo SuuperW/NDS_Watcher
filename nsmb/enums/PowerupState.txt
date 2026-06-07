@@ -1,0 +1,10 @@
+PowerupState s8
+values 8
+Small 0
+Super 1
+Fire 2
+Mega 3
+Mini 4
+Shell 5
+Unk6 6
+Unk7 7

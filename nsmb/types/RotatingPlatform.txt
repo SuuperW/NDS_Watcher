@@ -1,0 +1,7 @@
+RotatingPlatform 0x70
+inherits Platform
+fields 4
+Vec2 center
+fx32 height
+fx32 right
+fx32 left

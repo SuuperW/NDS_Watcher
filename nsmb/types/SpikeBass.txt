@@ -1,0 +1,12 @@
+SpikeBass 0x4b8
+inherits StageEntity
+fields 9
+ModelAnm model
+SpikeBass/StateFunction updateFunction
+SpikeBass/StateFunction prevUpdateFunction
+u32 spawnerGID
+fx32 jumpStartVelX
+u8 jumpCooldown
+bool diving
+u8 turnCount
+s8 updateStep

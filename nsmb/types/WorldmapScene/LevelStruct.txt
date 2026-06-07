@@ -1,0 +1,2 @@
+WorldmapScene/LevelStruct 0x1
+fields 0

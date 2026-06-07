@@ -1,0 +1,9 @@
+ItemSpawnBehaviour u32
+values 7
+ItemOut 0
+SmallBounce 1
+Triggerable 2
+EnemyDrop 3
+BigBounce 4
+UpDownDash 5
+FallingStairs 6

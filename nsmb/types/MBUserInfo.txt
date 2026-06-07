@@ -1,0 +1,6 @@
+MBUserInfo 0x16
+fields 4
+u8:4 favoriteColor
+u8:4 playerNo
+u8 nameLength
+u16[10] name

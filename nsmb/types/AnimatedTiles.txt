@@ -1,0 +1,3 @@
+AnimatedTiles 0x4
+fields 1
+code** vtable

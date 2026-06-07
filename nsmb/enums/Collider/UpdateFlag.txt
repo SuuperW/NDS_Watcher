@@ -1,0 +1,7 @@
+Collider/UpdateFlag u8
+values 5
+Collected 4
+DirectionLeft 8
+SkipTop 32
+SkipBottom 64
+SkipSides -128

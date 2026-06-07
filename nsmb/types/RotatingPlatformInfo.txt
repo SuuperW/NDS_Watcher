@@ -1,0 +1,10 @@
+RotatingPlatformInfo 0x18
+fields 8
+fx32 x
+fx32 y
+fx32 height
+fx32 right
+fx32 left
+s16 angle
+u8 unused
+u8 tail_padding_1

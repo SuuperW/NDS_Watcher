@@ -1,0 +1,4 @@
+OSBirthday 0x2
+fields 2
+u8 month
+u8 day

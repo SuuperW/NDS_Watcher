@@ -1,0 +1,5 @@
+WorldmapScene/LmaoStruct 0x4
+fields 3
+u8 unk00
+u8 unk01
+u16 unk02

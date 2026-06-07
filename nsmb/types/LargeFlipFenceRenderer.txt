@@ -1,0 +1,6 @@
+LargeFlipFenceRenderer 0x38
+fields 4
+Texture texture
+LargeFlipFenceRenderer/VertexPair[3] vertices
+TextureInfo textureInfo
+s16 rotation

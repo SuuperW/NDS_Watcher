@@ -1,0 +1,6 @@
+BlendColor 0x18
+fields 4
+code** vtable
+BlendColor/rgb_t color
+BlendColor/rgb_t target
+BlendColor/rgb_t difference

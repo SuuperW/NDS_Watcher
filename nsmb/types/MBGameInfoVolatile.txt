@@ -1,0 +1,8 @@
+MBGameInfoVolatile 0x158
+fields 6
+u8 nowPlayerNum
+u8[1] pad
+u16 nowPlayerFlag
+u16 changePlayerFlag
+MBUserInfo[15] member
+u8[8] userVolatData

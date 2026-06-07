@@ -1,0 +1,5 @@
+FontString/Alignment u32
+values 3
+Left 0
+Centered 1
+Right 2

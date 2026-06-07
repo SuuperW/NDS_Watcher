@@ -1,0 +1,3 @@
+GiantThwomp 0x4f4
+inherits Thwomp
+fields 0

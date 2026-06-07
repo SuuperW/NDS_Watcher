@@ -1,0 +1,5 @@
+PriorityNode 0x10
+inherits ProcessNode
+fields 2
+u16 currentPriority
+u16 sortPriority

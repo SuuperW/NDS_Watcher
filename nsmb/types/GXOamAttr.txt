@@ -1,0 +1,4 @@
+GXOamAttr 0x8
+fields 2
+GXOamAttr/anon_20 
+GXOamAttr/anon_24 

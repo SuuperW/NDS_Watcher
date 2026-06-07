@@ -1,0 +1,16 @@
+DonutLift 0x484
+inherits StageEntity
+fields 13
+DonutLift/StateFunction* updateFunction
+Collider collider
+Vec3 colliderScale
+fx32 offsetX
+u16 fallCountdown
+u16 destroyCountdown
+s8[2] topTouchPlayerID
+u8 align47E
+u8 align47F
+s8 updateStep
+u8 align481
+u8 align482
+u8 align483

@@ -1,0 +1,13 @@
+TileGod 0x41c
+inherits StageEntity
+fields 10
+TileGod/StateFunction* updateFunction
+u32[2] prevEventMask
+u32 tilesWidth
+u32 tilesHeight
+bool32 createFirst
+TileGod/BlockType blockType
+bool32 singleUse
+TileGod/PatternType patternType
+bool16 keepActive
+s8 updateStep

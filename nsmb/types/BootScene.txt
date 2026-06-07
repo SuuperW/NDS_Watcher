@@ -1,0 +1,14 @@
+BootScene 0x80
+inherits Scene
+fields 11
+u32 unk64
+u32 unk68
+u32 unk6c
+u32 unk70
+u32 unk74
+u16 unk78
+u8 unk7a
+u8 unk7b
+u8 unk7c
+u8 unk7d
+u8 unk7e

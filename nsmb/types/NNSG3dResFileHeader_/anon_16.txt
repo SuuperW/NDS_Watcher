@@ -1,0 +1,4 @@
+[union] NNSG3dResFileHeader_/anon_16 0x4
+fields 2
+s8[4] signature
+u32 sigVal

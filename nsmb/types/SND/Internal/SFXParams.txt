@@ -1,0 +1,5 @@
+SND/Internal/SFXParams 0xc
+fields 3
+s32 x
+s32 y
+s32 parameter

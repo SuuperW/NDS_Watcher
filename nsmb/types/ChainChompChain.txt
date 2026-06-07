@@ -1,0 +1,13 @@
+ChainChompChain 0x3d0
+fields 11
+ChainChompChain/StateFunction updateFunction
+Vec3 origin
+ChainChompChainLink[7] links
+Vec2[32] linkPositions
+Model linkModel
+u32 visible
+Vec3 linkScale
+fx32 looseDistanceY
+fx32 reboundStrength
+u16 reboundTimer
+u8 positionIndex

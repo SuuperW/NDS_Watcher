@@ -1,0 +1,4 @@
+TextureInfo 0x8
+fields 2
+u32 textureParams
+u32 paletteParams

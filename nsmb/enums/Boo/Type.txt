@@ -1,0 +1,6 @@
+Boo/Type u32
+values 4
+Boo 0
+BalloonBoo 1
+BalloonBooEvent 2
+BalloonBooChase 3

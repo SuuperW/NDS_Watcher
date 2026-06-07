@@ -1,0 +1,4 @@
+[union] Player/anon_33 0x2
+fields 2
+s16 initialAngle
+s16 animDuration

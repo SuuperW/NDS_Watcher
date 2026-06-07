@@ -1,0 +1,4 @@
+Door/AnimIDs 0x8
+fields 2
+u32 open
+u32 close

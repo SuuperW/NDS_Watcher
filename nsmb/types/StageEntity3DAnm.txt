@@ -1,0 +1,10 @@
+StageEntity3DAnm 0x4bc
+inherits StageEntity
+fields 7
+ModelAnm model
+u8 unk498
+u16 initRotation
+Vec2 rotationTranslation
+Vec2 renderOffset
+bool fogFlag
+u8 alpha

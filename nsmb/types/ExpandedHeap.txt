@@ -1,0 +1,5 @@
+ExpandedHeap 0x30
+inherits Heap
+fields 2
+NNSFndHeapHandle allocator
+OSMutex mutex

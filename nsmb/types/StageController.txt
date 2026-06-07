@@ -1,0 +1,4 @@
+StageController 0x124
+inherits Actor
+fields 1
+u8 unk120

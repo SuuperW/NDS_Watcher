@@ -1,0 +1,5 @@
+TextBox/TextVisibility u8
+values 3
+Visible 0
+Created 1
+Hidden 2

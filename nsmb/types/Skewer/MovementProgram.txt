@@ -1,0 +1,4 @@
+Skewer/MovementProgram 0xc
+fields 2
+u32 duration
+Skewer/FormulaFunction formula

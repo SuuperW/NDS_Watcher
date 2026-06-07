@@ -1,0 +1,7 @@
+KoopaParatroopa/StartPosition u8
+values 5
+Middle 0
+Bottom 1
+Left 1
+Top 2
+Right 2

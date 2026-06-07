@@ -1,0 +1,9 @@
+SNDSharedWork 0x280
+fields 7
+vu32 finishCommandTag
+vu32 playerStatus
+vu16 channelStatus
+vu16 captureStatus
+vu32[5] padding
+SNDSharedWork/anon_0[16] player
+vs16[16] globalVariable

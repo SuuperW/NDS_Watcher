@@ -1,0 +1,4 @@
+Player/BumpOffender s32
+values 2
+Mario 2
+Luigi 3

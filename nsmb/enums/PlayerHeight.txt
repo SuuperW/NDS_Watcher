@@ -1,0 +1,6 @@
+PlayerHeight s32
+values 4
+Mini 0
+Small 1
+Super 2
+Mega 3

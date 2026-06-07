@@ -1,0 +1,4 @@
+StageLayout 0xa928
+inherits Object
+fields 1
+u8[43212] unk5C

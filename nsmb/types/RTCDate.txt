@@ -1,0 +1,6 @@
+RTCDate 0x10
+fields 4
+u32 year
+u32 month
+u32 day
+RTCWeek week

@@ -1,0 +1,7 @@
+KoopaParatroopa/Settings 0x4
+fields 5
+KoopaTroopa/Type:4 type
+KoopaParatroopa/MoveMode:4 moveMode
+KoopaParatroopa/StartPosition:4 startPos
+KoopaParatroopa/StartDirection:4 startDir
+u16:16 unused

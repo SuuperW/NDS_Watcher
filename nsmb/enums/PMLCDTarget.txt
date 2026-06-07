@@ -1,0 +1,5 @@
+PMLCDTarget u32
+values 3
+PM_LCD_TOP 0
+PM_LCD_BOTTOM 1
+PM_LCD_ALL 2

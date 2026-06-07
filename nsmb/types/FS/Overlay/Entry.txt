@@ -1,0 +1,6 @@
+FS/Overlay/Entry 0x10
+fields 4
+u32 id
+u32 start
+u32 size
+u32 refCount

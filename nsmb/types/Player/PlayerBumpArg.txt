@@ -1,0 +1,4 @@
+Player/PlayerBumpArg 0x8
+fields 2
+Vec2* velocity
+bool32 groundPounded

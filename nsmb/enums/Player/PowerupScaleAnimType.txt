@@ -1,0 +1,9 @@
+Player/PowerupScaleAnimType s8
+values 7
+SmallToSuper 0
+SuperToSmall 1
+MiniToSmall 2
+SmallToMini 3
+MiniToSuper 4
+SuperToMini 5
+SuperToSuper 6

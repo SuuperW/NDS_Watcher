@@ -1,0 +1,6 @@
+BNCD/Object 0x6
+fields 4
+u8 width
+u8 height
+u16 attrStartIndex
+u16 attrCount

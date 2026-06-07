@@ -1,0 +1,4 @@
+App/BootTarget u32
+values 2
+Game 0
+Minigames 1

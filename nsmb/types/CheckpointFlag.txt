@@ -1,0 +1,11 @@
+CheckpointFlag 0x5c
+fields 9
+ModelAnm* linkedModel
+ArcFunction jumpArc
+Vec3 position
+Vec3 scale
+s32 waitTimer
+s16 rotation
+bool visible
+u8 unused57
+bool shrinkFlag

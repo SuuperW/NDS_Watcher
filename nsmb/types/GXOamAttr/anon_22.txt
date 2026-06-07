@@ -1,0 +1,11 @@
+GXOamAttr/anon_22 0x4
+fields 9
+u32:8 y
+u32:2 rsMode
+u32:2 objMode
+u32:1 mosaic
+u32:1 colorMode
+u32:2 shape
+u32:9 x
+u32:5 rsParam
+u32:2 size

@@ -1,0 +1,5 @@
+Net/TaskManager 0x68
+fields 3
+Net/Task[4] tasks
+u32 scheduledTaskID
+u32 consumedTaskID

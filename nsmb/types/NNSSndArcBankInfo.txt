@@ -1,0 +1,4 @@
+NNSSndArcBankInfo 0xc
+fields 2
+u32 fileId
+u16[4] waveArcNo

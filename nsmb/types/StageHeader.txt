@@ -1,0 +1,12 @@
+StageHeader 0x20
+fields 10
+u8[2] entrances
+StageSettings settings
+u16 timer
+u16[3] backgroundTheme
+u16[3] tilesetTheme
+u16[3] foregroundTheme
+u16 events
+u16 soundGroup
+u16 spritePriority
+StageMegaDropChance megaDropChance

@@ -1,0 +1,4 @@
+Particle/Controller 0x8
+inherits Particle/ControllerBase
+fields 1
+fx16 spawnRateDec

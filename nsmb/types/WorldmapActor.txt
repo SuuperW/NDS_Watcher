@@ -1,0 +1,3 @@
+WorldmapActor 0x120
+inherits Actor
+fields 0

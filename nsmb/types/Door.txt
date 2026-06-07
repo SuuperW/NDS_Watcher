@@ -1,0 +1,13 @@
+Door 0xe8
+fields 11
+code** vtable
+ModelAnm model
+Door/AnimIDs* animIDs
+Vec3 position
+Vec3 scale
+u32 modelFileID
+u32 animFileID
+u32 isBossDoor
+u32 doorType
+u32 isClosed
+u32 animID

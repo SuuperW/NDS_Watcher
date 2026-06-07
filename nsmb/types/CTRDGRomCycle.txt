@@ -1,0 +1,4 @@
+CTRDGRomCycle 0x8
+fields 2
+MICartridgeRomCycle1st c1
+MICartridgeRomCycle2nd c2

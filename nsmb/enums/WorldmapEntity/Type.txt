@@ -1,0 +1,4 @@
+WorldmapEntity/Type u8
+values 2
+HammerBro 0
+FlyingBlock 1

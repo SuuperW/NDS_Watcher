@@ -1,0 +1,4 @@
+PlayerModel/ModelCollection 0x14
+fields 2
+Model* body
+Model*[4] heads

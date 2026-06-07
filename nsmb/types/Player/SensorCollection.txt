@@ -1,0 +1,6 @@
+Player/SensorCollection 0x40
+fields 4
+LineSensorH top
+LineSensorH bottom
+LineSensorV side
+LineSensorV climb

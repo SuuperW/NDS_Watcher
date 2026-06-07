@@ -1,0 +1,5 @@
+PMiSleepCallbackInfo 0xc
+fields 3
+PMSleepCallback callback
+void* arg
+PMSleepCallbackInfo* next

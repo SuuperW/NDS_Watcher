@@ -1,0 +1,5 @@
+CollisionMgr/PointSensor 0xc
+inherits CollisionMgr/Sensor
+fields 2
+fx32 x
+fx32 y

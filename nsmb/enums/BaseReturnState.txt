@@ -1,0 +1,6 @@
+BaseReturnState u32
+values 4
+PreFailed 0
+Failed 1
+Success 2
+Minus1 3

@@ -1,0 +1,5 @@
+SNDCommand 0x18
+fields 3
+SNDCommand* next
+SNDCommandID id
+u32[4] arg

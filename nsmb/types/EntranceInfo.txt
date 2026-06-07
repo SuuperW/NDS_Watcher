@@ -1,0 +1,6 @@
+EntranceInfo 0x10
+fields 4
+fx32 x
+fx32 y
+fx32 shiftX
+BOOL markUsedFlag

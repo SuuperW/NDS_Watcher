@@ -1,0 +1,7 @@
+StageEntity/CollisionResponse s32
+values 5
+None 0
+Bottom 1
+Top 2
+Sides 4
+Any 7

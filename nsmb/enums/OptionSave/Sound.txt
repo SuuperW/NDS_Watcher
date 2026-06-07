@@ -1,0 +1,5 @@
+OptionSave/Sound u32
+values 3
+Surround 0
+Headphones 1
+Stereo 2

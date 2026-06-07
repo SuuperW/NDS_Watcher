@@ -1,0 +1,11 @@
+SpinState 0x24
+fields 9
+code** vtable
+Vec3 position
+s32 offset
+s32 sideVelocity
+u16 rotationTimer
+u16 unk1E
+bool spinning
+bool enable
+u8 direction

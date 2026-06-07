@@ -1,0 +1,4 @@
+FadeMask 0x5a4
+fields 2
+code** vtable
+Model[10] models

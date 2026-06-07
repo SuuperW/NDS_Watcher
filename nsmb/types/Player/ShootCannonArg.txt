@@ -1,0 +1,6 @@
+Player/ShootCannonArg 0xc
+fields 4
+fx32 curveForce
+fx32 unused4
+s16 curveAngle
+s16 direction

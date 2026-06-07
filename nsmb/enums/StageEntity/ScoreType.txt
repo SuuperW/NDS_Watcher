@@ -1,0 +1,5 @@
+StageEntity/ScoreType u8
+values 3
+Regular 0
+Enhanced 1
+None 2

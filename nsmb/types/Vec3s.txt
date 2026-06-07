@@ -1,0 +1,4 @@
+Vec3s 0xc
+inherits VecFx16
+fields 1
+code** vtable

@@ -1,0 +1,10 @@
+App/SleepPhase u8
+values 8
+Awake 0
+LidClosing 1
+LidClosed 2
+Sleeping 3
+LidOpening 4
+LidOpened 5
+WakeUp 6
+Stop 7

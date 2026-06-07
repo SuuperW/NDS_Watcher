@@ -1,0 +1,4 @@
+NNSSndSeqArcSeqInfo 0xc
+fields 2
+u32 offset
+NNSSndSeqParam param

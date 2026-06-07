@@ -1,0 +1,8 @@
+SNDBinaryFileHeader 0x10
+fields 6
+s8[4] signature
+u16 byteOrder
+u16 version
+u32 fileSize
+u16 headerSize
+u16 dataBlocks

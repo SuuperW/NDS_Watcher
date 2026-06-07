@@ -1,0 +1,5 @@
+MICompressionHeader 0x4
+fields 3
+u32:4 compParam
+u32:4 compType
+u32:24 destSize

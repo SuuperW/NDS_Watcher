@@ -1,0 +1,17 @@
+SpinBlock 0x55c
+inherits StageEntity3D
+fields 14
+Collider collider
+ColliderInfo colliderInfo
+SpinBlock/StateFunction* updateFunction
+Vec3 colliderScale
+fx32 boardTransX
+fx32 boardTransY
+fx32 boardTransZ
+s32 spinAccel
+fx32 boardY
+s32 spinStep
+bool spinningFast
+s8[2] activePlayerIDs
+s8[2] activePlayerCooldowns
+s8 updateStep

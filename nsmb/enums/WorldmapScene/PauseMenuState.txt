@@ -1,0 +1,6 @@
+WorldmapScene/PauseMenuState u8
+values 4
+Opening 0
+Open 1
+OnClosing 2
+Closing 3

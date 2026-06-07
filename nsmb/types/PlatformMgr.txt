@@ -1,0 +1,17 @@
+PlatformMgr 0x34
+fields 15
+code** vtable
+StageActor* owner
+Vec3* linkedPosition
+PlatformMgr* next
+Platform* head
+Platform* platform
+CollisionMgr* linkedCollisionMgr
+Vec2 collisionPositionMaybe
+fx32 distance
+s16 angle
+u16 unk1
+u8 groupID
+u8 unk31
+u8 unk32
+u8 unk33

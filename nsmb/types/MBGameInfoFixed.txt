@@ -1,0 +1,8 @@
+MBGameInfoFixed 0x358
+fields 6
+MBIconInfo icon
+MBUserInfo parent
+u8 maxPlayerNum
+u8[1] pad
+u16[48] gameName
+u16[96] gameIntroduction

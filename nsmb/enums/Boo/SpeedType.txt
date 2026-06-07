@@ -1,0 +1,7 @@
+Boo/SpeedType u32
+values 5
+Boo 0
+BooFaster 1
+BalloonBoo 2
+BalloonBooFaster 3
+BalloonBooChase 4

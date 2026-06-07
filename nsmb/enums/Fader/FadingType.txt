@@ -1,0 +1,5 @@
+Fader/FadingType u8
+values 3
+FadeOnly 0
+StaticMask 1
+FadeMask 2

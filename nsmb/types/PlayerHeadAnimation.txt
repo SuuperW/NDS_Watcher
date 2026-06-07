@@ -1,0 +1,8 @@
+PlayerHeadAnimation 0x10
+fields 6
+u32 animID
+FrameCtrl/Type type
+fx32 speed
+u16 startFrame
+u8 tail_padding_1
+u8 tail_padding_2

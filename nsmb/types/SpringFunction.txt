@@ -1,0 +1,12 @@
+SpringFunction 0x20
+fields 10
+fx32 value
+fx32 pivot
+fx32 forceStep
+fx32 forceMax
+fx32 attenuationStep
+fx32 force
+fx32 attenuation
+u16 springTimer
+bool apexReached
+bool stopped

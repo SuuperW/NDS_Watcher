@@ -1,0 +1,7 @@
+Heap 0x14
+fields 5
+code** vtable
+void* heapStart
+u32 heapSize
+Heap* parentHeap
+u32 flags

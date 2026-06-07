@@ -1,0 +1,4 @@
+MBIconInfo 0x220
+fields 2
+u16[16] palette
+u16[256] data

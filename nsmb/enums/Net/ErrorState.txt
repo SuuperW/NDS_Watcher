@@ -1,0 +1,16 @@
+Net/ErrorState u16
+values 14
+ParentEntryError 1
+MultiBootParentLost 2
+SilentError 4
+ChildDisconnect 8
+ParentError 16
+LocalError 32
+ChildDesync 128
+Console0Desync 256
+Console1Desync 512
+Console2Desync 1024
+Console3Desync 2048
+MultiBootFailed 4096
+FatalDataStreamInterruption 16384
+Timeout -32768

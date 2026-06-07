@@ -1,0 +1,6 @@
+Game/VSPipeState u32
+values 4
+None 0
+PipeRising 1
+PipeRisen 2
+PlayerOut 3

@@ -1,0 +1,5 @@
+VecFx16 0x6
+fields 3
+fx16 x
+fx16 y
+fx16 z

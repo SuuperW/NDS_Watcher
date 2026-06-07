@@ -1,0 +1,4 @@
+ObjectBank 0x2
+fields 2
+u8 slot
+u8 bank

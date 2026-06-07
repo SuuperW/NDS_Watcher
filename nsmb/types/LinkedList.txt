@@ -1,0 +1,4 @@
+LinkedList 0x8
+fields 2
+ProcessNode* first
+ProcessNode* last

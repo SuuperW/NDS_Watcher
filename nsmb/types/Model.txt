@@ -1,0 +1,6 @@
+Model 0x90
+inherits ModelBase
+fields 3
+NNSG3dResMdl* data
+NNSG3dResTex* texture
+MtxFx43 matrix

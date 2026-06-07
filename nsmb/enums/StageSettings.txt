@@ -1,0 +1,6 @@
+StageSettings u16
+values 4
+StartAsMini 1
+MiniPhysics 2
+PipeCannonExistDistMod 8
+WrapAround 32

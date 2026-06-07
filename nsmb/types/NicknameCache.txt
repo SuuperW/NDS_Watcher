@@ -1,0 +1,4 @@
+NicknameCache 0x3c
+inherits FontCache
+fields 1
+[align 4] u16[11] nicknameCache

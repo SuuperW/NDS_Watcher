@@ -1,0 +1,9 @@
+DeformingPlatform 0xa0
+inherits Platform
+fields 6
+Vec2 start
+Vec2 end
+Vec2 bendPoint1Abs
+Vec2 bendPoint2Abs
+Vec2 bendPoint1
+Vec2 bendPoint2

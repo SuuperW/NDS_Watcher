@@ -1,0 +1,3 @@
+VSConnectScene 0x64
+inherits Scene
+fields 0

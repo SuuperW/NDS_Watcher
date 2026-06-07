@@ -1,0 +1,5 @@
+NicknameInfo 0x16
+fields 3
+u8 pad
+u8 length
+u16[10] chars

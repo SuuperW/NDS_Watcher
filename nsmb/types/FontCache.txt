@@ -1,0 +1,6 @@
+FontCache 0x24
+inherits FontBase
+fields 3
+u32 copy
+u16* srcPtr
+bool success

@@ -1,0 +1,10 @@
+OSiAlarm 0x2c
+fields 8
+OSAlarmHandler handler
+void* arg
+u32 tag
+OSTick fire
+OSAlarm* prev
+OSAlarm* next
+OSTick period
+OSTick start

@@ -1,0 +1,5 @@
+Boo/BalloonAction u8
+values 3
+ChaseDeflated 0
+Chase 1
+Wait 2

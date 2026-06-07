@@ -1,0 +1,8 @@
+JumpState 0xc
+fields 6
+code** vtable
+fx32 force
+bool triggerSFX
+bool noConsecutive
+bool allowZeroForce
+s8 variation

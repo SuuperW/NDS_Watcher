@@ -1,0 +1,15 @@
+FontRenderer 0x1828
+inherits FontBase
+fields 12
+FontString[16] fontStrings
+FontString* currentString
+u32 currentX
+u32 currentY
+u8 startX
+u8 startY
+u8 shadowIndexOffset
+u32 colorSelector
+NicknameCache nicknameCache
+NumberCache numberCache
+GenericCache[4] genericCache
+FontBounds bounds

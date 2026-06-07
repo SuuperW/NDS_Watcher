@@ -1,0 +1,5 @@
+SimplePlayerCollision 0xc
+fields 3
+Player* player
+fx32 dx
+fx32 dy

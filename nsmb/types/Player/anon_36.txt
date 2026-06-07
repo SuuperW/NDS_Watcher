@@ -1,0 +1,4 @@
+[union] Player/anon_36 0x2
+fields 2
+s16 fireworksToSpawn
+s16 cannonSmokeTimer

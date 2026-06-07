@@ -1,0 +1,5 @@
+Player/FireworkParam 0xc
+fields 3
+fx32 x
+fx32 y
+fx32 radius

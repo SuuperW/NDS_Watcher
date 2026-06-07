@@ -1,0 +1,14 @@
+Input/Mapping 0x18
+fields 12
+u16 unk0
+u16 jumpKeys
+u16 selectKey
+u16 startKey
+u16 rightKey
+u16 leftKey
+u16 upKey
+u16 downKey
+u16 rKey
+u16 lKey
+u16 unk14
+u16 runKeys

@@ -1,0 +1,8 @@
+WorldmapPlayerModel/WMAnimation 0x18
+fields 6
+u32 animFileID
+u32 animIndex
+fx32 speed
+FrameCtrl/Type type
+u32 unknown
+u32 headAnimID

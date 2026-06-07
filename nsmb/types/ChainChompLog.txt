@@ -1,0 +1,14 @@
+ChainChompLog 0x48c
+inherits StageEntity
+fields 11
+Collider collider
+ChainChompLogRenderer log
+u32[1] chainChompGUIDs
+u32 chainChompCount
+ChainChompLog/StateFunction updateFunction
+fx32 currentHeight
+fx32 targetHeight
+s8 updateStep
+u8 damageLevel
+ChainChompLog/State activeState
+ChainChompLog/DamageType damageType

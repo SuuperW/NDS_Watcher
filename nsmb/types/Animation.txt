@@ -1,0 +1,10 @@
+Animation 0x20
+fields 8
+code** vtable
+NNSG3dRenderObj* renderObj
+NNSG3dResMdl* modelInfo
+NNSG3dResTex* texture
+void* animFile
+NNSG3dAnmObj* animation
+u32 animID
+u16 frameCount

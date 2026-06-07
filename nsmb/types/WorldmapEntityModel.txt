@@ -1,0 +1,8 @@
+WorldmapEntityModel 0x198
+fields 6
+code** vtable
+ModelAnm entityModel
+AnimationCtrl patternAnimation
+Model linkModel
+AnimationCtrl shadowAnimation
+WorldmapEntityModel/Type type

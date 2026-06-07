@@ -1,0 +1,7 @@
+Net/PacketSequenceBuilder 0x28
+fields 5
+code** vtable
+Net/PacketSequenceBuilder/Packet[4] queue
+u8 writePacketID
+u8 buildPacketID
+u8 sequenceStep

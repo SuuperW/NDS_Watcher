@@ -1,0 +1,6 @@
+FSGetPathInfo 0xc
+fields 4
+u8* buf
+u32 buf_len
+u16 total_len
+u16 dir_id

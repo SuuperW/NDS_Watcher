@@ -1,0 +1,7 @@
+ColliderInfo 0x1c
+fields 5
+fx32 left
+fx32 top
+fx32 right
+fx32 bottom
+ColliderInfo/anon_29 callbacks

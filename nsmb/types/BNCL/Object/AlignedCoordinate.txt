@@ -1,0 +1,4 @@
+[union] BNCL/Object/AlignedCoordinate 0x2
+fields 2
+BNCL/Object/AlignedCoordinate/anon_85 
+u16 raw

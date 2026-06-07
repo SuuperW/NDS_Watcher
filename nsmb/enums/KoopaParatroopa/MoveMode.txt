@@ -1,0 +1,5 @@
+KoopaParatroopa/MoveMode u8
+values 3
+Jump 0
+HorizontalFly 1
+VerticalFly 2

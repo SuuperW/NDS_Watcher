@@ -1,0 +1,4 @@
+Vec3 0x10
+inherits VecFx32
+fields 1
+code** vtable

@@ -1,0 +1,4 @@
+_OSMutexLink 0x8
+fields 2
+OSMutex* next
+OSMutex* prev

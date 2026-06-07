@@ -1,0 +1,4 @@
+FSFile/anon_4 0x10
+fields 2
+FSDirPos pos
+u32 parent

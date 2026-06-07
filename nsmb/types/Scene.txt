@@ -1,0 +1,5 @@
+Scene 0x64
+inherits Object
+fields 2
+u32 wifiIconOBJIndex
+u32 wifiIconOBJPalette

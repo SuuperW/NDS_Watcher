@@ -1,0 +1,9 @@
+NNSSndPlayer 0x24
+fields 7
+NNSFndList playerList
+NNSFndList heapList
+u32 playableSeqCount
+u32 allocChBitFlag
+u8 volume
+u8 pad_
+u16 pad2_

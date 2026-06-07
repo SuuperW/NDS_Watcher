@@ -1,0 +1,5 @@
+BNCD/OamAttr 0xc
+fields 3
+GXOamAttr oamAttr
+u16 tileNumber
+u16 tileCount

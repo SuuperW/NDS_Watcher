@@ -1,0 +1,9 @@
+AcConfig 0x1c
+fields 7
+FxRect rect
+AcGroup group
+AcAttack attack
+u16 detectGroups
+u16 detectAttacks
+u16 options
+AcCallback callback

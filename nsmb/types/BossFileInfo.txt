@@ -1,0 +1,4 @@
+BossFileInfo 0x8
+fields 2
+u32 file
+u32 area

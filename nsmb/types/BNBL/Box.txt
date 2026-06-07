@@ -1,0 +1,6 @@
+BNBL/Box 0x6
+fields 4
+BNBL/Box/AlignedCoordinate x
+BNBL/Box/AlignedCoordinate y
+u8 width
+u8 height

@@ -1,0 +1,13 @@
+WorldmapScene/SubscreenState u8
+values 11
+Main 0
+SwipeMainOut 1
+LoadOptions 2
+SwipeOptionsIn 3
+Open 4
+OkPressed 5
+OkReleased 6
+OkUnfocused 7
+SwipeOptionsOut 8
+LoadWorldmapIcons 9
+SwipeMainIn 10

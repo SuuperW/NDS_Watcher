@@ -1,0 +1,4 @@
+WorldmapScene/ChallengeModeState 0x8
+fields 2
+WorldmapScene/ChallengeModeStateFunction function
+s8* buttonName

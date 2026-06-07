@@ -1,0 +1,14 @@
+Snowball 0x4dc
+inherits StageEntity
+fields 11
+Model model
+Snowball/StateFunction updateFunction
+LineSensorH sensorTop
+LineSensorH sensorBottom
+LineSensorV sensorSide
+FxRect hitboxRect
+fx32 accelScale
+fx32 accelCounter
+EmitterT smokeEmitter
+u8 unused4D8
+s8 updateStep

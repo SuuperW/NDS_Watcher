@@ -1,0 +1,5 @@
+NNSG2dCharWidths 0x3
+fields 3
+s8 left
+u8 glyphWidth
+s8 charWidth

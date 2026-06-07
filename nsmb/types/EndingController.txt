@@ -1,0 +1,6 @@
+EndingController 0xa5c
+inherits Actor
+fields 3
+End/Bowser bowser
+End/BowserJr bowserJr
+End/Slideshow slideshow

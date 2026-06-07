@@ -1,0 +1,5 @@
+SpikeBassSpawner/Settings 0x4
+fields 3
+u8 unused
+u8 zoneID
+u16:16 free

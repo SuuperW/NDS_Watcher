@@ -1,0 +1,5 @@
+Net/Task/State u32
+values 3
+Invalid 0
+Scheduled 1
+Consumed 2

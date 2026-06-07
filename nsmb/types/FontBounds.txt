@@ -1,0 +1,10 @@
+FontBounds 0x34
+inherits FontBase
+fields 7
+FontRenderer* renderer
+u32 count
+NNSG2dFont* font
+u8 xMargin
+u32 lineIndex
+u32 newlineCount
+FontBounds/CountMode mode

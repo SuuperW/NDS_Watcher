@@ -1,0 +1,8 @@
+WorldmapScene/MapPointStruct 0x18
+fields 6
+u32 unk00
+u32 unk04
+u32 unk08
+s32 x
+s32 y
+s32 z

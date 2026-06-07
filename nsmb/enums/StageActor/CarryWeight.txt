@@ -1,0 +1,5 @@
+StageActor/CarryWeight u8
+values 3
+Default 0
+Light 1
+Heavy 2

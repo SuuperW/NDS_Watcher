@@ -1,0 +1,7 @@
+DryBones/CollisionFlags u32
+values 5
+None 0
+Bottom 1
+Top 2
+Side 4
+All 7

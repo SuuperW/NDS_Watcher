@@ -1,0 +1,5 @@
+[union] Player/anon_34 0x2
+fields 3
+s16 transitStepTimer
+s16 transitRotation
+s16 connectedPipeNodeID

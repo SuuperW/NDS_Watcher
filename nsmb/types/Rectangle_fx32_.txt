@@ -1,0 +1,6 @@
+Rectangle_fx32_ 0x10
+fields 4
+s32 x
+s32 y
+s32 width
+s32 height

@@ -1,0 +1,8 @@
+PlayerModel/Flags u8
+values 6
+None 0
+Unused 1
+RenderSeparateCap 2
+RenderNoCapHead 4
+RenderDeadHead 8
+RenderShell 16

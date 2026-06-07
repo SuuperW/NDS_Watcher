@@ -1,0 +1,5 @@
+BNBL/Box/AlignedCoordinate/anon_84 0x2
+fields 3
+u16:12 coordinate
+u16:2 alignment
+u16:2 unused

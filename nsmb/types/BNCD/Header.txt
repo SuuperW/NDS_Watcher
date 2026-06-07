@@ -1,0 +1,10 @@
+BNCD/Header 0x1c
+fields 8
+s8[4] magic
+u16 unk4
+u16 objectCount
+u32 objectDataOffset
+u32 oamAttrDataOffset
+u32 bitmapDataOffset
+u32 bitmapDataSize
+u32 unk18

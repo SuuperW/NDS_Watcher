@@ -1,0 +1,13 @@
+ProgressBarObject 0x20
+fields 11
+StageActor* owner
+void* progressPath
+s32 unk8
+u32 unkC
+u32 unk10
+u32 unk14
+u8 unk18
+u8 unk19
+u8 viewID
+u8 unk1B
+u32 unk1C

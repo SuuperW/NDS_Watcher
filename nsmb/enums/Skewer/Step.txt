@@ -1,0 +1,8 @@
+Skewer/Step s32
+values 6
+Step_Idle 0
+Step_Expanding 1
+Step_Expanded 2
+Step_Retracting 3
+Step_Retracted 4
+Step_Invalid -1

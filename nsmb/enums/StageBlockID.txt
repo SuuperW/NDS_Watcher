@@ -1,0 +1,17 @@
+StageBlockID u32
+values 15
+Header 0
+Camera 1
+Background 2
+Tileset 3
+Foreground 4
+Entrances 5
+StageObjs 6
+Views 7
+Zones 8
+ProgressPaths 9
+Paths 10
+PathNodes 11
+ProgressPathNodes 12
+ObjectBanks 13
+Max 14

@@ -1,0 +1,5 @@
+WindowCtrl 0x3
+fields 3
+bool dirty
+u8 mode
+u8 lastMode

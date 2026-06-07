@@ -1,0 +1,8 @@
+Checkpoint 0x51c
+inherits StageEntity
+fields 5
+ModelAnm model
+ProgressBarObject progBarObj
+CheckpointFlag flag
+u8 triggerDirection
+bool collected

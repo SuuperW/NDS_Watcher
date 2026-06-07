@@ -1,0 +1,8 @@
+SNDWaveArc 0x3c
+fields 6
+SNDBinaryFileHeader fileHeader
+SNDBinaryBlockHeader blockHeader
+SNDWaveArcLink* topLink
+u32[7] reserved
+u32 waveCount
+u32[0] waveOffset

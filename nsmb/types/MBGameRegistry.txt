@@ -1,0 +1,11 @@
+MBGameRegistry 0x3c
+fields 9
+s8* romFilePathp
+u16* gameNamep
+u16* gameIntroductionp
+s8* iconCharPathp
+s8* iconPalettePathp
+u32 ggid
+u8 maxPlayerNum
+u8[3] pad
+u8[32] userParam

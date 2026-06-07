@@ -1,0 +1,9 @@
+EntranceFlags u8
+values 7
+SubScreen 1
+LockedPlayer1 2
+LockedPlayer0 4
+ConnectedPipe 8
+WipeFade 16
+AlignedX 64
+ExitOnly -128

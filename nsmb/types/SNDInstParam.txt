@@ -1,0 +1,9 @@
+SNDInstParam 0xa
+fields 7
+u16[2] wave
+u8 original_key
+u8 attack
+u8 decay
+u8 sustain
+u8 release
+u8 pan

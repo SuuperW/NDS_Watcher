@@ -1,0 +1,9 @@
+PlayerDamageType s32
+values 7
+Hit 0
+Bumped 1
+Lava 2
+Electrocute 3
+Poison 4
+Death 5
+Pit 6

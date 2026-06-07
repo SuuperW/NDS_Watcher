@@ -1,0 +1,11 @@
+[union] FSFile/anon_5 0x18
+fields 9
+FSReadFileInfo readfile
+FSWriteFileInfo writefile
+FSSeekDirInfo seekdir
+FSReadDirInfo readdir
+FSFindPathInfo findpath
+FSGetPathInfo getpath
+FSOpenFileFastInfo openfilefast
+FSOpenFileDirectInfo openfiledirect
+FSCloseFileInfo closefile

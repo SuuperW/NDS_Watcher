@@ -1,0 +1,5 @@
+CollisionMgr/SlopeDirection u32
+values 3
+Descending 0
+Ascending 1
+Invalid 2

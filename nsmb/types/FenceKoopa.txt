@@ -1,0 +1,10 @@
+FenceKoopa 0x4b8
+inherits StageEntity
+fields 7
+ModelAnm model
+FenceKoopa/StateFunction updateFunction
+FenceKoopa/StateFunction prevUpdateFunction
+fx32 climbDistance
+fx32 climbOverPosY
+u8 verticalFlag
+s8 updateStep

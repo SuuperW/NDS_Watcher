@@ -1,0 +1,4 @@
+Player/BumpedArg 0x10
+fields 2
+Vec2 velocity
+s16 angle

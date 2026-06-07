@@ -1,0 +1,4 @@
+StageEntity/CarriedAction u32
+values 2
+Released 1
+Thrown 2

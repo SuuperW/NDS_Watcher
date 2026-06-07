@@ -1,0 +1,3 @@
+WorldmapScene/EntitySpawnSettings 0x4
+fields 1
+WorldmapEntity[2] entitySpawns

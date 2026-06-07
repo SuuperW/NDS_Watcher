@@ -1,0 +1,4 @@
+SNDSharedWork/anon_0 0x24
+fields 2
+vs16[16] variable
+vu32 tickCounter

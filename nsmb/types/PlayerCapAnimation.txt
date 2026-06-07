@@ -1,0 +1,11 @@
+PlayerCapAnimation 0x1c
+fields 9
+u32 marioAnimID
+u32 marioSmallAnimID
+u32 luigiAnimID
+u32 luigiSmallAnimID
+FrameCtrl/Type type
+fx32 speed
+u16 startFrame
+u8 tail_padding_1
+u8 tail_padding_2

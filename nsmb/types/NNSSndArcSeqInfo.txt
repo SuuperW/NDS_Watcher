@@ -1,0 +1,4 @@
+NNSSndArcSeqInfo 0xc
+fields 2
+u32 fileId
+NNSSndSeqParam param

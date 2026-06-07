@@ -1,0 +1,7 @@
+OAM/FileEntry 0x8
+fields 5
+OAM/File* files
+bool loaded
+u8 tail_padding_1
+u8 tail_padding_2
+u8 tail_padding_3

@@ -1,0 +1,6 @@
+NvTpData 0x8
+fields 4
+s16 x0
+s16 y0
+s16 xDotSize
+s16 yDotSize

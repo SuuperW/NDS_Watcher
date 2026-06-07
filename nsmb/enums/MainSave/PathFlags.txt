@@ -1,0 +1,6 @@
+MainSave/PathFlags u8
+values 4
+Start 16
+Unlocking 32
+Unlocked 64
+Activated -128

@@ -1,0 +1,4 @@
+Player/CharacterAnimation 0x8
+fields 2
+u32 id
+u32 fileID

@@ -1,0 +1,26 @@
+ActiveCollider 0xb0
+fields 24
+code** vtable
+StageActor* owner
+u16 userData
+u16 unusedA
+ActiveCollider* prev
+ActiveCollider* next
+AcConfig config
+Vec2 intersectionCenter
+fx32[10] intersectionDistX
+fx32[10] intersectionDistY
+ActiveCollider/anon_30 
+u32 sharedData
+u16 collidedGroups
+u16 collidedAttacks
+u8 layerID
+u8 collisionFlags
+u8 collisionState
+u8 collidedPlayerID
+bool linked
+u8 unkA9
+ActiveCollider/Shape shape
+u8 unkAB
+u16 collidedGroupsPrev
+u16 unkAE

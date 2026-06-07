@@ -1,0 +1,15 @@
+Base 0x5c
+fields 13
+code** vtable
+u32 guid
+u32 settings
+ObjectClassID id
+ObjectState state
+bool destroyFlag
+bool pendingUpdateFlag
+bool pendingCreateFlag
+ObjectType type
+u8 skipFlags
+ProcessLink link
+u32 unk54
+FrameHeap* resourcesHeap

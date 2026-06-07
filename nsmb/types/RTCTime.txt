@@ -1,0 +1,5 @@
+RTCTime 0xc
+fields 3
+u32 hour
+u32 minute
+u32 second

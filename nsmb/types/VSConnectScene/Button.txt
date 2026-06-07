@@ -1,0 +1,11 @@
+VSConnectScene/Button 0x28
+fields 9
+code** vtable
+Vec2 position
+Vec2 endPosition
+s32 bnclRectID
+s32 oamAttrID
+u8 animFrame
+u8 palette
+VSConnectScene/Button/AnimType animType
+u8 unused

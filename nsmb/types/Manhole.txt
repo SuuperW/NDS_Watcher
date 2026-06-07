@@ -1,0 +1,15 @@
+Manhole 0x50c
+inherits StageEntity
+fields 12
+Manhole/StateFunction updateFunction
+Model model
+RotatingPlatform platform
+fx32 roll
+u16 rollAngle
+u16 rollAmplitude
+s16 lastRotationX
+s8 updateStep
+bool playerJumping
+bool playerGroundPounding
+u8 rollTimer
+bool playerStanding

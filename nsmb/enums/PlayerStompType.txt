@@ -1,0 +1,5 @@
+PlayerStompType u32
+values 3
+None 0
+Stomp 1
+MiniStomp 2

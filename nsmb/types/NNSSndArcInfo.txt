@@ -1,0 +1,11 @@
+NNSSndArcInfo 0x28
+fields 9
+SNDBinaryBlockHeader blockHeader
+u32 seqOffset
+u32 seqArcOffset
+u32 bankOffset
+u32 waveArcOffset
+u32 playerInfoOffset
+u32 groupInfoOffset
+u32 strmPlayerInfoOffset
+u32 strmOffset

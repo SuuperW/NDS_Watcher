@@ -1,0 +1,4 @@
+[union] BNBL/Box/AlignedCoordinate 0x2
+fields 2
+BNBL/Box/AlignedCoordinate/anon_84 
+u16 raw

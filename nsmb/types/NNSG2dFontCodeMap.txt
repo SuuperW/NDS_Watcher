@@ -1,0 +1,8 @@
+NNSG2dFontCodeMap 0xc
+fields 6
+u16 ccodeBegin
+u16 ccodeEnd
+u16 mappingMethod
+u16 reserved
+NNSG2dFontCodeMap* pNext
+u16[] mapInfo

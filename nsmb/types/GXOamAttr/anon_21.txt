@@ -1,0 +1,4 @@
+GXOamAttr/anon_21 0x4
+fields 2
+u16 attr0
+u16 attr1

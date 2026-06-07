@@ -1,0 +1,8 @@
+EndingCamera 0x138
+inherits PerspView
+fields 5
+EndingCamera/StateFunction updateFunction
+Vec3 unused110
+u32 stateID
+u32 updateStep
+u32[4] unused128

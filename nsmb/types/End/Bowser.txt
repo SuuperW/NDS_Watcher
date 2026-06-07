@@ -1,0 +1,10 @@
+End/Bowser 0x6a4
+fields 8
+BlendModelAnm model
+Vec3 position
+bool startedFading
+u8 endTimer
+bool cutsceneEnd
+u8 unusedD7
+s32 stateID
+Fader fader

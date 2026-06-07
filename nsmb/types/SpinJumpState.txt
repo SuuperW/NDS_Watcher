@@ -1,0 +1,6 @@
+SpinJumpState 0xc
+fields 4
+code** vtable
+fx32 force
+s16 spinForce
+bool triggerSFX

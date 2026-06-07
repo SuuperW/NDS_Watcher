@@ -1,0 +1,14 @@
+SwellingGround 0xa30
+inherits StageEntity
+fields 11
+SegmentPlatform[11] segments
+Vec2[12] pointPositions
+Vec2[12] swollenPointOffsets
+SpringFunction swellFunction
+Texture texture
+u32[3] textureInfo
+SwellingGround/StateFunction updateFunction
+SwellingGround/State currentState
+BOOL enteringState
+u32 texParams
+bool enableTriggerID

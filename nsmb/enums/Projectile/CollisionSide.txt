@@ -1,0 +1,6 @@
+Projectile/CollisionSide u8
+values 4
+None 0
+Ground 1
+Ceiling 2
+Wall 3

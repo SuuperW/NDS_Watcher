@@ -1,0 +1,9 @@
+MainSave/NodeFlags u8
+values 7
+StarCoin1 1
+StarCoin2 2
+StarCoin3 4
+StandardExit 16
+ToadHouseDone 32
+LevelDone 64
+Completed -128

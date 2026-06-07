@@ -1,0 +1,10 @@
+WorldmapPlayerModel 0x3d8
+fields 8
+code** vtable
+PlayerModel model
+WorldmapPlayerModel/ModelConfig* config
+WorldmapPlayerModel/AnimationType animID
+u32 headAnimID
+u8 playerID
+s8 sizeState
+WorldmapPlayerModel/WMPowerupState powerupState

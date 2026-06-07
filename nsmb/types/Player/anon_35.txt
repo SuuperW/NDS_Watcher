@@ -1,0 +1,4 @@
+[union] Player/anon_35 0x2
+fields 2
+s16 transitionTimer
+s16 transitDoorType

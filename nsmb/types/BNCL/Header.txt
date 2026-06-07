@@ -1,0 +1,5 @@
+BNCL/Header 0x8
+fields 3
+s8[4] magic
+u16 unused4
+u16 positionCount

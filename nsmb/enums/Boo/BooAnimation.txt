@@ -1,0 +1,5 @@
+Boo/BooAnimation u16
+values 3
+Chase 0
+Turn 1
+Shy 2

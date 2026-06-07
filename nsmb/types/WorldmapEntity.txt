@@ -1,0 +1,4 @@
+WorldmapEntity 0x2
+fields 2
+u8 node
+WorldmapEntity/Type type

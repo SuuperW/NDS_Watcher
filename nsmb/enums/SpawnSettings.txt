@@ -1,0 +1,7 @@
+SpawnSettings u16
+values 5
+None 0
+SinglePlayerOnly 1
+MvsLOnly 2
+AlwaysLoad 4
+IgnoreView 8

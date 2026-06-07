@@ -1,0 +1,5 @@
+Collider/anon_28 0xc
+fields 3
+ColliderCallback top
+ColliderCallback bottom
+ColliderCallback side

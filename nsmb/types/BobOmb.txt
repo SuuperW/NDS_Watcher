@@ -1,0 +1,16 @@
+BobOmb 0x4bc
+inherits StageEntity
+fields 13
+ModelAnm model
+BobOmb/StateFunction updateFunction
+BobOmb/StateFunction lastUpdateFunction
+u32 montyTankGUID
+u16 explodeFrame
+u16 fuseTimer
+u8 playerID
+u8 explodeDelay
+s8 updateStep
+bool attachToMontyTank
+bool primedLanded
+bool primedSpawn
+u8 primedSpawnCooldown

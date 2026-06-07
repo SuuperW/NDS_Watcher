@@ -1,0 +1,5 @@
+Vec2 0xc
+fields 3
+code** vtable
+fx32 x
+fx32 y

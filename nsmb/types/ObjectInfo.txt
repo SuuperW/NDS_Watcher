@@ -1,0 +1,8 @@
+ObjectInfo 0x14
+fields 6
+ObjectInfo/anon_83 position
+ObjectInfo/anon_83 size
+ObjectInfo/anon_83 spawnOffset
+ObjectInfo/anon_83 viewOffset
+EntityProperties properties
+SpawnSettings spawnSettings

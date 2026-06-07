@@ -1,0 +1,4 @@
+NNSiFndArchiveFatEntry 0x8
+fields 2
+u32 fileTop
+u32 fileBottom

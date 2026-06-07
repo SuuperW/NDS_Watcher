@@ -1,0 +1,8 @@
+WorldCamera 0x120
+inherits PerspView
+fields 5
+WorldCamera/StateFunction updateStateFunction
+u32 updateStateID
+u32 enteringState
+fx32 distance
+s16 pitch

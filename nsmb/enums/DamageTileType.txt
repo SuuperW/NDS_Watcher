@@ -1,0 +1,11 @@
+DamageTileType s8
+values 9
+None -1
+SpikesLeft 0
+SpikesRight 1
+SpikesUp 2
+SpikesDown 3
+Lava 4
+Poison 5
+Crushed 6
+Hit 7

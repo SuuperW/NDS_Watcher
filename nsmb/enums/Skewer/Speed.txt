@@ -1,0 +1,6 @@
+Skewer/Speed u8
+values 4
+Regular 0
+Fast 1
+Slow 2
+SpeedMax 3

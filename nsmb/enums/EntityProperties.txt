@@ -1,0 +1,16 @@
+EntityProperties u16
+values 14
+None 0
+Immune 1
+InactiveFocus 2
+LiquidParticles 4
+NoLevelBeaten 16
+NoGroundPound 32
+NoMegaKick 64
+NoMega 128
+NoStarman 256
+NoSliding 512
+NoBlueShell 1024
+FenceSlam 2048
+SpinDrill 4096
+NoFireball 16384

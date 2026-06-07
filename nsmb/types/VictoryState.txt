@@ -1,0 +1,4 @@
+VictoryState 0x14
+fields 2
+code** vtable
+Vec3 target

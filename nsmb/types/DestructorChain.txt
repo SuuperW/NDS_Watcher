@@ -1,0 +1,5 @@
+DestructorChain 0xc
+fields 3
+DestructorChain* next
+void* destructor
+void* object

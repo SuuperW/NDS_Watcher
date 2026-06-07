@@ -1,0 +1,5 @@
+WorldmapScene/IconAnimator/Mode u32
+values 3
+WorldExit 0
+SameWorld 1
+WorldEnter 2

@@ -1,0 +1,6 @@
+OAM/File 0x10
+fields 4
+u32 fileID
+GXOamAttr** pOamAttrs
+u32 oamAttrCount
+u32 ncgOffsetShifted

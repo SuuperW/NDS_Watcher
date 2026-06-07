@@ -1,0 +1,9 @@
+ActorCategory u8
+values 7
+None 1
+Player 2
+Actor 4
+Overlay 8
+StageForeground 32
+StageOverlay 64
+StageEntity -128

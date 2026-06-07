@@ -1,0 +1,4 @@
+SNDWaveData 0xc
+fields 2
+SNDWaveParam param
+u8[0] samples

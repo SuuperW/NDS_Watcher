@@ -1,0 +1,6 @@
+SkewerMgr 0x38
+fields 4
+bool active
+u8 count
+u32 startTimer
+Skewer*[12] list

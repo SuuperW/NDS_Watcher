@@ -1,0 +1,4 @@
+ObjectInfo/anon_83 0x4
+fields 2
+s16 x
+s16 y

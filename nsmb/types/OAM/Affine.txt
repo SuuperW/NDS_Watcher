@@ -1,0 +1,6 @@
+OAM/Affine 0x8
+fields 4
+s16 PA
+s16 PB
+s16 PC
+s16 PD

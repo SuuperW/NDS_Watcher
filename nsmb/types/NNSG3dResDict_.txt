@@ -1,0 +1,8 @@
+NNSG3dResDict_ 0xc
+fields 6
+u8 revision
+u8 numEntry
+u16 sizeDictBlk
+u16 dummy_
+u16 ofsEntry
+NNSG3dResDictTreeNode[1] node

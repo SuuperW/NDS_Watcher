@@ -1,0 +1,7 @@
+OptionSave 0x14
+fields 5
+s8[4] magic
+u32 flags
+OptionSave/Sound soundMode
+OptionSave/Controls controls
+u32 activeSlot

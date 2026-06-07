@@ -1,0 +1,4 @@
+[union] FSArchive/anon_1 0x4
+fields 2
+s8[4] ptr
+u32 pack

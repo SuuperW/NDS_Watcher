@@ -1,0 +1,11 @@
+End/SubScreen/State s32
+values 9
+Start 0
+Init 1
+FadeOutChars 2
+Idle 3
+FadeInChars 4
+SwitchPage 5
+WaitFadeTrigger 6
+FadeOut 7
+End 8

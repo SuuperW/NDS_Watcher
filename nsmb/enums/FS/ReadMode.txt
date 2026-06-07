@@ -1,0 +1,4 @@
+FS/ReadMode u8
+values 2
+Safe 0
+Fast 1

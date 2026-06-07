@@ -1,0 +1,8 @@
+SNDWaveParam 0xc
+fields 6
+u8 format
+u8 loopflag
+u16 rate
+u16 timer
+u16 loopstart
+u32 looplen

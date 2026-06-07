@@ -1,0 +1,14 @@
+Fader 0x5c8
+fields 12
+FadeMask mask
+s32 targetBrightness
+FadeMask/Mode fadingMode
+fx32[2] brightnessFactor
+fx32[2] brightnessIncrement
+u8[2] fadingTarget
+u8[2] fadingState
+u8[2] fadeMaskShape
+Fader/FadingType fadingType
+u8 enableDelay
+u8 unk5c4
+bool fadingStopped

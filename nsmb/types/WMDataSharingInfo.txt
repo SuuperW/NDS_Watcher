@@ -1,0 +1,16 @@
+WMDataSharingInfo 0x820
+fields 14
+WMDataSet[4] ds
+u16[4] seqNum
+u16 writeIndex
+u16 sendIndex
+u16 readIndex
+u16 aidBitmap
+u16 dataLength
+u16 stationNumber
+u16 dataSetLength
+u16 port
+u16 doubleMode
+u16 currentSeqNum
+u16 state
+u16[1] reserved

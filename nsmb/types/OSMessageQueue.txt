@@ -1,0 +1,8 @@
+OSMessageQueue 0x20
+fields 6
+OSThreadQueue queueSend
+OSThreadQueue queueReceive
+OSMessage* msgArray
+s32 msgCount
+s32 firstIndex
+s32 usedCount

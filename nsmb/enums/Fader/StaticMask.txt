@@ -1,0 +1,5 @@
+Fader/StaticMask u8
+values 3
+Rectangle 0
+Rhombus 1
+Circle 2

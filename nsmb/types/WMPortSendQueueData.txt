@@ -1,0 +1,15 @@
+WMPortSendQueueData 0x20
+fields 13
+u16 next
+u16 port
+u16 destBitmap
+u16 restBitmap
+u16 sentBitmap
+u16 sendingBitmap
+u16 padding
+u16 size
+u16 seqNo
+u16 retryCount
+u16* data
+WMCallbackFunc callback
+void* arg

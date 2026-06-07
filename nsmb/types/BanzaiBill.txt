@@ -1,0 +1,3 @@
+BanzaiBill 0x5e4
+inherits BulletBill
+fields 0

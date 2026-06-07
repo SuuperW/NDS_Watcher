@@ -1,0 +1,4 @@
+LargeFlipFenceRenderer/VertexPair 0xc
+fields 2
+VecFx16 top
+VecFx16 bottom

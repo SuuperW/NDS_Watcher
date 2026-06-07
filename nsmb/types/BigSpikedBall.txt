@@ -1,0 +1,10 @@
+BigSpikedBall 0x4a8
+inherits StageEntity
+fields 7
+Model model
+BigSpikedBall/StateFunction updateFunction
+FxRect hitboxRect
+EmitterT smokeEmitterID
+CollisionMgrResult groundCollision
+bool bouncingFlag
+s8 updateStep

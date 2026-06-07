@@ -1,0 +1,7 @@
+Net/Task 0x18
+fields 5
+OSTick start
+void* callback
+void* callbackArg
+u32 timeout
+Net/Task/State state

@@ -1,0 +1,4 @@
+OAM/Anim/FrameEntry 0x8
+fields 2
+OAM/Anim/Frame* frames
+u32 frameCount
