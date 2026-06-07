@@ -5,9 +5,14 @@
 		<TargetFramework>net48</TargetFramework>
 	</PropertyGroup>
 	<PropertyGroup Condition=" '$(BIZHAWK_HOME)' == '' ">
-		<BIZHAWK_HOME_210>C:/Users/W/apps/BizHawk-2.10-win-x64/</BIZHAWK_HOME_210><!-- if building EmuHawk from source, point to e.g. `$(ProjectDir)../BizHawk/output/` -->
+		<BIZHAWK_HOME_211>C:/Users/W/apps/BizHawk-2.11.1-win-x64/</BIZHAWK_HOME_211><!-- if building EmuHawk from source, point to e.g. `$(ProjectDir)../BizHawk/output/` -->
 		<BIZHAWK_HOME_DEV>C:/Users/W/Documents/dev/bizhawk/VS_Dumb/output/</BIZHAWK_HOME_DEV>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(CONFIGURATION)' == 'Debug' ">
 		<BIZHAWK_HOME>$(BIZHAWK_HOME_DEV)</BIZHAWK_HOME>
+	</PropertyGroup>
+	<PropertyGroup Condition=" '$(CONFIGURATION)' == 'Release' ">
+		<BIZHAWK_HOME>$(BIZHAWK_HOME_211)</BIZHAWK_HOME>
 	</PropertyGroup>
 	<PropertyGroup Condition=" '$(BIZHAWK_DATA_HOME)' == '' ">
 		<BIZHAWK_DATA_HOME>$(BIZHAWK_HOME)</BIZHAWK_DATA_HOME><!-- ignore this; on NixOS these are different dirs -->
