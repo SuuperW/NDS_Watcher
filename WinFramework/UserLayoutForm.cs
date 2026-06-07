@@ -37,7 +37,7 @@ namespace NDS_Watcher.Layout
 			_deps = new(_primaryWindow)
 			{
 				symbols = new(),
-				typeLibrary = _typeLibrary
+				typeLibrary = new MultiTypeLibrary(),
 			};
 
 			SuspendLayout();

@@ -82,7 +82,11 @@ namespace NDS_Watcher.Layout
 		private NW_ToolSettings Settings => _primaryWindow._settings;
 
 
-		private MultiTypeLibrary _typeLibrary = new();
+		private MultiTypeLibrary _typeLibrary
+		{
+			get => (MultiTypeLibrary)_deps.typeLibrary;
+			set => _deps.typeLibrary = value;
+		}
 		private List<UserLayoutForm> _ulfs = new();
 		private UserLayoutForm _primaryWindow;
 
@@ -103,7 +107,7 @@ namespace NDS_Watcher.Layout
 			_deps = new(_primaryWindow)
 			{
 				symbols = new(),
-				typeLibrary = _typeLibrary,
+				typeLibrary = new MultiTypeLibrary(),
 			};
 
 			_ulfs.Add(this);
