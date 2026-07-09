@@ -1,0 +1,4 @@
+GXBufferMode u32
+values 2
+GX_BUFFERMODE_Z 0
+GX_BUFFERMODE_W 1

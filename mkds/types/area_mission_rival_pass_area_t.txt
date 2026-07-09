@@ -1,6 +1,8 @@
 area_mission_rival_pass_area_t 0xc
-fields 4
+fields 6
 u16 index
 fx32 size
 u8 prevNrObjsInside
 u8 passCount
+u8 tail_padding_1
+u8 tail_padding_2

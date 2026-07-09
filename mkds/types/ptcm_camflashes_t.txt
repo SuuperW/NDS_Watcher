@@ -1,5 +1,7 @@
 ptcm_camflashes_t 0x64
-fields 3
+fields 5
 VecFx32[6] directions
 spa_emitter_t*[6] emitters
 s16 waitCounter
+u8 tail_padding_1
+u8 tail_padding_2

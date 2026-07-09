@@ -1,0 +1,5 @@
+MKDSFont s32
+values 3
+FONT_LC_S 0
+FONT_LC_M 1
+FONT_MARIO 2

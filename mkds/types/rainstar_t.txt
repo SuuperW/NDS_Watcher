@@ -1,4 +1,6 @@
 rainstar_t 0xa4
-fields 2
+fields 4
 mobj_inst_t mobj
 u16 nsbtaFrame
+u8 tail_padding_1
+u8 tail_padding_2

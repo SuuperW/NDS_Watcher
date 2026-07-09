@@ -1,0 +1,4 @@
+DColShape s32
+values 2
+DCOL_SHAPE_BOX 0
+DCOL_SHAPE_CYLINDER 1

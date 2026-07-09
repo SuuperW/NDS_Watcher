@@ -1,4 +1,0 @@
-[enum] GXSortMode 0x4
-values 2
-GX_SORTMODE_AUTO 0
-GX_SORTMODE_MANUAL 1

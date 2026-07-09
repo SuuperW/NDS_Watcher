@@ -1,6 +1,9 @@
 sound_var_t 0xc
-fields 4
+fields 7
 s16 value
 s16 field2
 s32 field4
 s8 id
+u8 tail_padding_1
+u8 tail_padding_2
+u8 tail_padding_3

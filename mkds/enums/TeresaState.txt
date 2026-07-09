@@ -1,0 +1,4 @@
+TeresaState s32
+values 2
+TERESA_STATE_0 0
+TERESA_STATE_1 1

@@ -1,4 +1,6 @@
 obpiranha_plantsf_t 0xbc
-fields 2
+fields 4
 rotdiemobj_t rotDieMObj
 u16 counter
+u8 tail_padding_1
+u8 tail_padding_2

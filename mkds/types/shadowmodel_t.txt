@@ -1,6 +1,8 @@
 shadowmodel_t 0x74
-fields 4
+fields 6
 model_t model
 u16 polygonId
 u16 alpha
 u16 flags
+u8 tail_padding_1
+u8 tail_padding_2

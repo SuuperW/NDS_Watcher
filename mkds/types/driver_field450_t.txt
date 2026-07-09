@@ -15,6 +15,6 @@ u8 kaidanSfxAlternateCounter
 s32 field30
 s32 field34
 s32 sfxId
-code* computePitchOffsetFunc
+driver_field450_t/computePitchOffsetFunc_func* computePitchOffsetFunc
 struc_334 field40
 s32 field68

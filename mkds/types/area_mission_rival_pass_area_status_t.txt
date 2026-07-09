@@ -1,4 +1,6 @@
 area_mission_rival_pass_area_status_t 0x8
-fields 2
+fields 4
 area_mission_rival_pass_area_t* entries
 u16 count
+u8 tail_padding_1
+u8 tail_padding_2

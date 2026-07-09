@@ -1,5 +1,5 @@
 race_state_t 0x48
-fields 18
+fields 20
 s16 state
 s16 padding02
 u32 frameCounter
@@ -18,3 +18,5 @@ u32 field34
 bool32 isAwardStaffRoll
 u32 field3C
 VecFx16 light0Dir
+u8 tail_padding_1
+u8 tail_padding_2

@@ -1,0 +1,4 @@
+Piranha_plantFireState s32
+values 2
+PIRANHA_PLANT_FIRE_STATE_0 0
+PIRANHA_PLANT_FIRE_STATE_1 1

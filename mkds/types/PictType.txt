@@ -1,4 +1,0 @@
-[enum] PictType 0x4
-values 2
-PICT_TYPE_1 0
-PICT_TYPE_2 1

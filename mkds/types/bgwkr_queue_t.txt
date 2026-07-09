@@ -1,4 +1,7 @@
 bgwkr_queue_t 0x2c
-fields 2
+fields 5
 bgwkr_task_t[10] buffer
 u8 writePtr
+u8 tail_padding_1
+u8 tail_padding_2
+u8 tail_padding_3

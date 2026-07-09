@@ -1,6 +1,8 @@
 expl_state_t 0x60
-fields 4
+fields 6
 NNSFndList activeInstanceList
 NNSFndList[5] freeInstanceLists
 expl_inst_t**[5] instances
 u16 curPolygonId
+u8 tail_padding_1
+u8 tail_padding_2

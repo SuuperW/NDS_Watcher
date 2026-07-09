@@ -1,5 +1,0 @@
-[enum] RaceRules 0x4
-values 3
-RACE_RULES_FREE 0
-RACE_RULES_NR_WINS 1
-RACE_RULES_NR_RACES 2

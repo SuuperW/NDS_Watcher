@@ -29,4 +29,4 @@ dptc_func_t killContRedSparksFunc
 dptc_func_t field78
 dptc_func_t hideAllFunc
 dptc_func_t showAllFunc
-code* updateContRedSparksFunc
+dptc_t/updateContRedSparksFunc_func* updateContRedSparksFunc

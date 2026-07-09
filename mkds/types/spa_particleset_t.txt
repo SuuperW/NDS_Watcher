@@ -1,5 +1,5 @@
 spa_particleset_t 0x4c
-fields 20
+fields 22
 spa_alloc_func_t allocFunc
 spa_list_t activeEmitterList
 spa_list_t freeEmitterList
@@ -20,3 +20,5 @@ u32 polygonAttr
 spa_emitter_t* curEmitter
 Orientation4D* cameraMtx
 u16 frameIndex
+u8 tail_padding_1
+u8 tail_padding_2

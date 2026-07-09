@@ -1,0 +1,7 @@
+heap_info_t 0x14
+fields 5
+u32 unknown
+void* memoryRegionStart
+void* heapStart
+NNSFndHeapHandle heapHandle
+s8* processName

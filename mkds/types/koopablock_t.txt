@@ -1,6 +1,8 @@
 koopablock_t 0x170
-fields 4
+fields 6
 dynamicCollisionObject dcolMObj
 pw_pathwalker_t pathWalker
 fx32 speed
 u16 waitCounter
+u8 tail_padding_1
+u8 tail_padding_2

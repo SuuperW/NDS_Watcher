@@ -1,5 +1,0 @@
-[enum] EfbubState 0x4
-values 3
-EFBUB_STATE_JUMP 0
-EFBUB_STATE_WAIT 1
-EFBUB_STATE_COUNT 2

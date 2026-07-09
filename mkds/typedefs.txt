@@ -32,7 +32,6 @@ int16_t vint16
 int32_t vint32
 int64_t vint64
 u32 bool32
-s32 fx32
 s32 fx10_22
 NNSG3dResDataBlockHeader_ NNSG3dResDataBlockHeader
 NNSG3dResTexInfo_ NNSG3dResTexInfo
@@ -166,9 +165,9 @@ code* ssm_vblank_func_t
 NNSSndHeap* NNSSndHeapHandle
 code* vram_wvr_load_unload_callback_func_t
 u32 vu32
+void NNSG3dVisAnmResult_
+void NNSSndHeap
 void NNSG3dMatAnmResult_
-void NNSSndPlayerHeap
 void NNSG3dJntAnmResult_
 void NNSG3dRS_
-void NNSSndHeap
-void NNSG3dVisAnmResult_
+void NNSSndPlayerHeap

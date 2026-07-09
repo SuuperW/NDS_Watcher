@@ -1,6 +1,0 @@
-[enum] CrabState 0x4
-values 4
-CRAB_STATE_0 0
-CRAB_STATE_1 1
-CRAB_STATE_2 2
-CRAB_STATE_3 3

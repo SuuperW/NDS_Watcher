@@ -1,5 +1,8 @@
 nkm_ipoi_entry_t 0x14
-fields 3
+fields 6
 VecFx32 position
 fx32 radius
 u8 recalcIdx
+u8 tail_padding_1
+u8 tail_padding_2
+u8 tail_padding_3

@@ -1,4 +1,0 @@
-[enum] SysdatBacklightState 0x4
-values 2
-SYSDAT_BACKLIGHT_STATE_ON 0
-SYSDAT_BACKLIGHT_STATE_OFF 1

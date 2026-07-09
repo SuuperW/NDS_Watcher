@@ -1,4 +1,6 @@
 objshadow_t 0x34
-fields 2
+fields 4
 Orientation4D mtx
 u16 alpha
+u8 tail_padding_1
+u8 tail_padding_2

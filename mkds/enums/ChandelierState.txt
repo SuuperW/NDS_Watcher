@@ -1,0 +1,4 @@
+ChandelierState s32
+values 2
+CHND_STATE_WAIT 0
+CHND_STATE_MOVE 1

@@ -1,4 +1,0 @@
-[enum] CSfxWallSfxType 0x4
-values 2
-CSFX_WALL_SFX_TYPE_CRUSH 0
-CSFX_WALL_SFX_TYPE_COUNT 1

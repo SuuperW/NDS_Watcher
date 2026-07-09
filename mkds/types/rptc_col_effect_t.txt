@@ -1,5 +1,5 @@
 rptc_col_effect_t 0x20
 fields 3
 rptc_col_effect_variant_t[2] variants
-code* func
+rptc_col_effect_t/func_func* func
 u32 field1C

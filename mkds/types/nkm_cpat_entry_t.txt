@@ -1,7 +1,8 @@
 nkm_cpat_entry_t 0xc
-fields 5
+fields 6
 u16 start
 u16 length
 u8[3] next
 u8[3] previous
 u8 sectionOrder
+u8 tail_padding_1

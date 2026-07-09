@@ -1,6 +1,7 @@
 input_tpmic_t 0x14
-fields 4
+fields 5
 input_tpmic_tp_t curTp
 input_tpmic_tp_t prevTp
 u16 tpReleaseFrameCounter
 u8 mic
+u8 tail_padding_1
