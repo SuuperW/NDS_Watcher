@@ -1,0 +1,9 @@
+SnowBank 0x1ce8
+inherits StageEntity
+fields 6
+s32[8] unknown_3f4
+SegmentPlatform[33] segments
+Vec2[34] unknown_points_1284
+Vec2[34] unknown_points_141c
+Vec2[129] unknown_points_15b4
+s32[74] unknown_141c

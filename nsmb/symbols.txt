@@ -730,6 +730,7 @@
 0x0208af3c Stage::events u64
 0x020cae1c Stage::cameraX fx32[2]
 0x020cad94 Stage::cameraY fx32[2]
+0x020cadb4 Stage::cameraScale fx32
 0x020cada4 Stage::cameraWidth fx32[2]
 0x020cad8c Stage::cameraHeight fx32[2]
 0x020ca284 Stage::megaInteractionFlags u8
