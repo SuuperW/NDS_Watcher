@@ -8,6 +8,8 @@ using BizHawk.Client.EmuHawk;
 
 using NDS_Watcher.Layout;
 
+using LibNW;
+
 namespace NDS_Watcher
 {
 	public sealed class NW_WatchEditor : Form

@@ -1,4 +1,6 @@
-﻿namespace NDS_Watcher.Layout
+﻿using LibNW;
+
+namespace NDS_Watcher.Layout
 {
 	public partial class UserLayoutForm
 	{

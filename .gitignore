@@ -3,3 +3,9 @@ obj
 .vs
 test_defs
 **.user
+
+# sym linked
+BizHawkDev
+BizHawkRelease
+# this would probably should be a git submodule...
+libNW

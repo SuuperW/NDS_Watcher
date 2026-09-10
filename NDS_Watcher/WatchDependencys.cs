@@ -2,6 +2,8 @@
 
 using NDS_Watcher.Layout;
 
+using LibNW;
+
 namespace NDS_Watcher
 {
 	public class WatchDependencys

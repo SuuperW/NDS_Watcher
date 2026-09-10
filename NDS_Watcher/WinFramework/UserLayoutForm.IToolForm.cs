@@ -2,11 +2,13 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Text.Json.Nodes;
 using System.Windows.Forms;
+
 using BizHawk.Client.Common;
 using BizHawk.Client.EmuHawk;
+
+using LibNW;
 
 namespace NDS_Watcher.Layout
 {

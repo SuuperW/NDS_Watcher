@@ -8,6 +8,8 @@ using System.Windows.Forms;
 
 using BizHawk.Client.Common;
 
+using LibNW;
+
 namespace NDS_Watcher.Layout
 {
 	public partial class UserLayoutForm

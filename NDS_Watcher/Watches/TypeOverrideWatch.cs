@@ -5,6 +5,8 @@ using BizHawk.Client.Common;
 
 using NDS_Watcher.Layout;
 
+using LibNW;
+
 namespace NDS_Watcher
 {
 	internal class TypeOverrideWatch : IPathedWatch

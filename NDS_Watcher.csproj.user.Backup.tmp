@@ -1,0 +1,465 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup />
+  <ItemGroup>
+    <Compile Update="BizHawkDev\ExternalToolProjects\DATParser\DATConverter.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\ExternalToolProjects\DBMan\CustomMainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\ExternalToolProjects\DBMan\DBMan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\ExternalToolProjects\FakeTemporalAA\FakeTemporalAAToolForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\ExternalToolProjects\HelloWorld\CustomMainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Bizware.Graphics.Controls\Controls\GDIPlusControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Bizware.Graphics.Controls\Controls\OpenGLControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Bizware.Graphics.Controls\GraphicsControl.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.DiscoHawk\ComparisonResults.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\ArchiveChooser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\AVOut\FFmpegWriterForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\AVOut\GifWriterForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\AVOut\JMDForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\AVOut\NumericTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\BizBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\BizBoxInfoControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\A7800\A7800ControllerSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\A7800\A7800FilterSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\AmstradCPC\AmstradCPCNonSyncSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\AnalogRangeConfigControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\AutofireConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\ColecoVision\ColecoControllerSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\ControllerConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\ControllerConfig\AnalogBindPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\ControllerConfig\FeedbacksBindPanel.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\EmuHawkOptions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\FileExtensionPreferences.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\GB\CGBColorChooserForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\GB\ColorChooserForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\GB\GBPrefs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\GB\SameBoyColorChooserForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\GenericCoreConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\InputCompositeWidget.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\INTV\IntvControllerSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\Messages\ColorRow.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\Messages\MessageConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\Messages\MessageEdit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\N64\N64ControllerSettingControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\N64\N64ControllersSetup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\NES\NesControllerSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\NES\NESSoundConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\NES\NESSyncSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\NES\NESVSSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\PathConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\PathInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\ProfileConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\PSX\PSXControllerConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\SoundConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\TI83\TI83PaletteConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\ZXSpectrum\ZXSpectrumCoreEmulationSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\ZXSpectrum\ZXSpectrumJoystickSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\config\ZXSpectrum\ZXSpectrumNonSyncSettings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\CustomControls\ClipboardEventTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\CustomControls\FolderBrowserDialogEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\CustomControls\HexTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\CustomControls\InputRoll\InputRoll.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\CustomControls\InputWidget.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\CustomControls\MenuButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\CustomControls\MiscControls.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\CustomControls\MsgBox.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\CustomControls\RepeatButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\CustomControls\ScreenshotForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\CustomControls\TransparentTrackbar.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\CustomControls\ViewportPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\debug\DebugMenuItems.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\FormBase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\LogWindow.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\MainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\movie\PlayMovie.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\movie\RecordMovie.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\OpenAdvancedChooser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\RetroAchievements\RCheevosAchievementListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\RetroAchievements\RCheevosGameInfoForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\RetroAchievements\RCheevosLeaderboardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\RetroAchievements\RCheevosLoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\RomStatusPicker.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\BasicBot\BasicBot.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\BatchRun.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\Cheats\CheatEdit.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\Cheats\Cheats.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\Debugger\AddBreakpointDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\Debugger\GenericDebugger.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\Debugger\GenericDebugger.Disassembler.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\Debugger\GenericDebugger.IControlMainform.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\GBA\MobileDetailView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\GB\GBGPUView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\GB\GBPrinterView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\HexEditor\HexColor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\HexEditor\HexEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\InputPrompt.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\Lua\LuaButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\Lua\LuaConsole.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\Lua\LuaFunctionsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\Lua\LuaPictureBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\Lua\LuaTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\NES\BarcodeEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\NES\NESPPU.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\NES\PatternViewer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\PCE\PCEBGCanvas.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\PCE\PCESoundDebugger.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\SMS\VDPViewer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\TAStudio\BookmarksBranchesBox.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\TAStudio\FramesPrompt.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\TAStudio\HeaderEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\TAStudio\MarkerControl.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\TAStudio\TAStudio.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\TAStudio\TAStudio.IControlMainForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\TAStudio\TAStudio.IToolForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\TAStudio\TAStudio.ListView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\TAStudio\TAStudio.MenuItems.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\TAStudio\TAStudioSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\TAStudio\UndoHistoryForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\VirtualPads\controls\VirtualPadAnalogButton.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\VirtualPads\controls\VirtualPadAnalogStick.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\VirtualPads\controls\VirtualPadButton.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.Client.EmuHawk\tools\Watch\RamSearch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\ButtonEx\SzButtonEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\FLPs\MarginlessFLPBase.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\FLPs\RowsOrColsFLP\SzRowsToBottomFLP.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\FLPs\SingleRowOrColFLP\LocSingleColumnFLP.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\FLPs\SingleRowOrColFLP\LocSingleRowFLP.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\FLPs\SingleRowOrColFLP\LocSzSingleRowFLP.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\FLPs\SingleRowOrColFLP\SingleColumnFLP.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\FLPs\SingleRowOrColFLP\SingleRowFLP.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\GroupBoxEx\SzGroupBoxEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\LabelEx\LabelEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\LabelEx\LabelExBase.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\LabelEx\LocLabelEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\LabelEx\SzLabelEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\LinkLabelEx\LinkLabelExBase.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\LinkLabelEx\LocLinkLabelEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\MenuEx\MenuItemEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\MenuEx\MenuStripEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\MenuEx\StatusLabelEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\MenuEx\StatusStripEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\MenuEx\ToolStripEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\NUDEx\SzNUDEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\RadioButtonEx\RadioButtonEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\RadioButtonEx\RadioButtonExBase.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\RadioButtonEx\SzRadioButtonEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\TabPageEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="BizHawkDev\src\BizHawk.WinForms.Controls\TextBoxEx\SzTextBoxEx.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="WinFramework\BasicWatchContainer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="WinFramework\PathTextBox.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="WinFramework\NW_WatchEditor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="WinFramework\SelectableLabel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="WinFramework\UserLayoutForm.Controls.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="WinFramework\UserLayoutForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="WinFramework\UserLayoutForm.IContainer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="WinFramework\UserLayoutForm.IToolForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="WinFramework\UserLayoutForm.Lua.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="WinFramework\WatchGroupContainer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Update="WinFramework\WatchListContainer.cs">
+      <SubType>Component</SubType>
+    </Compile>
+  </ItemGroup>
+</Project>

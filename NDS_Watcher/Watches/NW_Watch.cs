@@ -1,6 +1,9 @@
 ﻿using System.IO;
 using System.Text.Json.Nodes;
+
 using BizHawk.Client.Common;
+
+using LibNW;
 
 namespace NDS_Watcher
 {
