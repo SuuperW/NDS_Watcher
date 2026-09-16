@@ -1,5 +1,5 @@
 ObjectClassID u16
-values 88
+values 90
 BootScene 0
 VSConnectScene 6
 WorldmapScene 9
@@ -31,6 +31,7 @@ FireBar 65
 Coin 66
 DonutLift 71
 Whomp 73
+Skeeter 81
 Goomba 83
 Paragoomba 84
 MiniGoomba 85
@@ -60,6 +61,7 @@ VerticalCheckpoint 158
 Checkpoint 159
 TiltMetalDish 169
 WobbleRock 170
+SeeSaw 171
 BigSpikedBall 185
 Manhole 187
 SnowBank 200

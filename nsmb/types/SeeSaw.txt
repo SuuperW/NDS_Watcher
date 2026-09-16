@@ -1,0 +1,4 @@
+SeeSaw 0x50c
+inherits StageEntity
+fields 1
+s32[70] unknown_3f4
