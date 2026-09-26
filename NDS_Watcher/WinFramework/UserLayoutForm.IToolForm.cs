@@ -7,6 +7,7 @@ using System.Windows.Forms;
 
 using BizHawk.Client.Common;
 using BizHawk.Client.EmuHawk;
+using BizHawk.Emulation.Common;
 
 using LibNW;
 
@@ -19,6 +20,9 @@ namespace NDS_Watcher.Layout
 
 		[RequiredApi]
 		public IMemoryApi MemoryApi { get; set; } = null!; // dumb reflection
+
+		[RequiredService]
+		public IDebuggable DebugCore { get; set; } = null!; // dumb reflection
 
 		[ConfigPersist]
 		public string SettingsJson
@@ -91,6 +95,8 @@ namespace NDS_Watcher.Layout
 		}
 		private List<UserLayoutForm> _ulfs = new();
 		private UserLayoutForm _primaryWindow;
+
+		private List<DebugForm> _debugForms = new();
 
 #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor.
 		public UserLayoutForm()
@@ -205,6 +211,9 @@ namespace NDS_Watcher.Layout
 
 			foreach (UserLayoutForm ulf in _ulfs)
 				ulf.UpdateWatches(_deps.Memory);
+
+			foreach (DebugForm df in _debugForms)
+				df.UpdateCaptureList();
 		}
 	}
 }

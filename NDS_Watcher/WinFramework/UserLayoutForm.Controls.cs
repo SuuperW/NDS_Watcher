@@ -19,8 +19,10 @@ namespace NDS_Watcher.Layout
 
 		private ToolStripMenuItem _saveItem;
 		private ToolStripMenuItem _saveAsItem;
+
 		private ToolStripMenuItem _newWindowWithLibrarysItem;
 		private ToolStripMenuItem _newWindowItem;
+		private ToolStripMenuItem _openDebuggerItem;
 
 		private ToolStripMenuItem _rcAddressItem;
 		private ToolStripMenuItem _resizeItem;
@@ -87,14 +89,31 @@ namespace NDS_Watcher.Layout
 			loadLibraryItem.Click += LoadLibraryItem_Click;
 
 			// window
+			ToolStripMenuItem windowsMenu = new("&Window");
+			_mainToolStrip.Items.Add(windowsMenu);
 			_newWindowItem = new("&New Window");
-			fileMenu.DropDownItems.Add(_newWindowItem);
+			windowsMenu.DropDownItems.Add(_newWindowItem);
 			_newWindowItem.Click += NewWindowItem_Click;
 			_newWindowItem.Enabled = false;
 			_newWindowWithLibrarysItem = new("New window &with librarys");
-			fileMenu.DropDownItems.Add(_newWindowWithLibrarysItem);
+			windowsMenu.DropDownItems.Add(_newWindowWithLibrarysItem);
 			_newWindowWithLibrarysItem.Enabled = false;
 			_newWindowWithLibrarysItem.Click += NewWindowWithLibrarysItem_Click;
+			_openDebuggerItem = new("Open &debugger");
+			windowsMenu.DropDownItems.Add(_openDebuggerItem);
+			_openDebuggerItem.Click += _openDebuggerItem_Click;
+		}
+
+		private void _openDebuggerItem_Click(object sender, EventArgs e)
+		{
+			DebugForm form = new()
+			{
+				core = DebugCore,
+				memory = MemoryApi,
+			};
+			form.FormClosed += (_, _) => _debugForms.Remove(form);
+			form.Show();
+			_debugForms.Add(form);
 		}
 
 		private void MakeWatchesMenu()
