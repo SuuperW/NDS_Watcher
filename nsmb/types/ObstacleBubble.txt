@@ -1,0 +1,4 @@
+ObstacleBubble 0x4d8
+inherits StageEntity3D
+fields 1
+s32[14] unknown_4a0

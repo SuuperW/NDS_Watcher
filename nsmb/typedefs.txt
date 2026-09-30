@@ -154,7 +154,7 @@ u32 ViewShaker/Flags
 u16 bool16
 code* WorldmapScene/ChallengeModeStateFunction
 void NNSSndHeap
-void SPLEmitter
-void NNSSndPlayerHeap
-void SPLArcHdr
 void SPLManager
+void SPLEmitter
+void SPLArcHdr
+void NNSSndPlayerHeap

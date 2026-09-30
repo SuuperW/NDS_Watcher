@@ -1,0 +1,3 @@
+MegaUnagi 0xe28
+inherits Unagi
+fields 0

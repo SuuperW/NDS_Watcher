@@ -1,0 +1,4 @@
+Unagi 0xe28
+inherits StageEntity3DAnm
+fields 1
+s32[603] unknown_4bc

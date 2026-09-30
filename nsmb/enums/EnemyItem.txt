@@ -1,0 +1,7 @@
+EnemyItem u8
+values 5
+FIRE 0
+MINI 1
+ONE_UP 2
+SHELL 3
+MEGA 4
