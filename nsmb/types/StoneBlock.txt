@@ -1,0 +1,5 @@
+StoneBlock 0x4bc
+inherits StageEntity
+fields 2
+Texture[5] textures
+s32[40] unknown_41c

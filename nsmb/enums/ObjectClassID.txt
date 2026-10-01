@@ -1,5 +1,5 @@
 ObjectClassID u16
-values 94
+values 98
 BootScene 0
 VSConnectScene 6
 WorldmapScene 9
@@ -63,6 +63,10 @@ Snowball 156
 SpikeBassSpawner 157
 VerticalCheckpoint 158
 Checkpoint 159
+StoneBlockUpDown 165
+StoneBlockLeftRight1 166
+StoneBlockLeftRight2 167
+StoneBlockSpecial 168
 TiltMetalDish 169
 WobbleRock 170
 SeeSaw 171

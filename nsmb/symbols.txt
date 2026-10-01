@@ -760,6 +760,7 @@
 0x0208b324 Stage::initialPowerup PowerupState[2]
 0x0208b32c Stage::storedPowerup PowerupState[2]
 0x02026290 Stage::starToonTable GXRgb[32]
+0x0216c1b0 Stage::redBlockItems EnemyItem[10][2]
 0x020c22b8 Stage::objectIDTable u16[326]
 0x0208B330 Game::playerCharacter u8[2]
 0x0208B334 Game::playerMegaTimer s16[2]

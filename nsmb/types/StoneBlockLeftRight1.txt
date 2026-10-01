@@ -1,0 +1,3 @@
+StoneBlockLeftRight1 0x568
+inherits StoneBlockLeftRight
+fields 0

@@ -1,0 +1,3 @@
+StoneBlockUpDown 0x554
+inherits StoneBlockUpDownBase
+fields 0

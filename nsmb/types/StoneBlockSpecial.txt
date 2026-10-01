@@ -1,0 +1,15 @@
+StoneBlockSpecial 0x8bc
+inherits StoneBlock
+fields 12
+Collider collider
+s32 unknown_528
+s32 unknown_52c
+s32 unknown_530
+s32 unknown_534
+ActiveCollider[3] platformACs
+RotatingPlatform[2] rotatingPlatforms
+Vec2 unknown_828
+s32[6] unknown_834
+Vec2[3] unknown_84c
+Vec2[2] unknown_870
+s32[13] unknown_888

@@ -1,0 +1,6 @@
+StoneBlockLeftRight 0x568
+inherits StoneBlock
+fields 3
+s32[4] unknown_4bc
+Collider collider
+s32[12] unknown_538

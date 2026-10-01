@@ -1,0 +1,5 @@
+StoneBlockUpDownBase 0x554
+inherits StoneBlock
+fields 2
+Collider collider
+s32[11] unknown_528
