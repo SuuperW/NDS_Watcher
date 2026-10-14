@@ -1,5 +1,5 @@
 ObjectClassID u16
-values 98
+values 99
 BootScene 0
 VSConnectScene 6
 WorldmapScene 9
@@ -86,6 +86,7 @@ SwellingGround 231
 Trampoline 237
 BanzaiBill 238
 MegaGoomba 239
+BrokenBrick 241
 BulletBillBlaster 248
 BanzaiBillBlaster 249
 SpinBlock 254
