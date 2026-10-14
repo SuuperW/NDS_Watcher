@@ -1,6 +1,13 @@
 StoneBlockLeftRight 0x568
 inherits StoneBlock
-fields 3
+fields 10
 s32[4] unknown_4bc
 Collider collider
-s32[12] unknown_538
+s32[4] unknown_538
+fx32 width
+fx32 positionOffset
+fx32[2] endpoints
+s32[2] unknown_558
+fx16 maximumSpeed
+s16 unknown_562
+s32 unknown_564
