@@ -1,0 +1,7 @@
+Object303/UnknownA 0x30
+fields 5
+fx32 unknown_00
+u16 unknown_04
+s8[40] unknown_06
+u8 tail_padding_1
+u8 tail_padding_2

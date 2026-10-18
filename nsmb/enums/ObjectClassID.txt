@@ -1,5 +1,5 @@
 ObjectClassID u16
-values 99
+values 100
 BootScene 0
 VSConnectScene 6
 WorldmapScene 9
@@ -92,6 +92,7 @@ BanzaiBillBlaster 249
 SpinBlock 254
 SpinBlock255 255
 SpinBlock256 256
+Object303 303
 EndingController 314
 StageCamera 316
 WorldCamera 318

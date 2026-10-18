@@ -1,0 +1,7 @@
+Stage/ExitFlag u8
+values 5
+None 0
+LevelBeaten 1
+MushroomHouse 2
+ReturnToMap 4
+WarpCannon 8
