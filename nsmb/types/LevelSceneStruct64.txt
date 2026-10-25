@@ -1,0 +1,4 @@
+LevelSceneStruct64 0xec
+fields 2
+code** vtable
+LevelSceneStruct64_B b
