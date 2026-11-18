@@ -1,0 +1,4 @@
+TitleScreenCutscene/OAM 0x7c
+fields 2
+TitleScreenCutscene/OAMSub[3] sub
+u32 logoFadeIn

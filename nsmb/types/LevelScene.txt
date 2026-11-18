@@ -16,7 +16,7 @@ s32 unk06404
 s32 unk06408
 s32 unk0640c
 s32 unk06410
-s32 unk06414
+s32 hudYOffset
 s32 starCoinDisplayCount
 s32 starCoinDecrementTimer
 s32 unk06420

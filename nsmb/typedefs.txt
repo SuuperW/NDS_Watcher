@@ -153,8 +153,11 @@ CollisionMgr/PointSensor PointSensor
 u32 ViewShaker/Flags
 u16 bool16
 code* WorldmapScene/ChallengeModeStateFunction
-void SPLManager
+void TitleScreenPlayer
+void TitleScreenFlower
+void TS_BowserJr
 void NNSSndPlayerHeap
-void NNSSndHeap
-void SPLArcHdr
 void SPLEmitter
+void SPLArcHdr
+void SPLManager
+void NNSSndHeap

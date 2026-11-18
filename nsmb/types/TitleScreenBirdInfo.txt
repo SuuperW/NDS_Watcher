@@ -1,0 +1,5 @@
+TitleScreenBirdInfo 0x4
+fields 3
+u8 spawnX
+u8 spawnY
+fx16 fleeYaw

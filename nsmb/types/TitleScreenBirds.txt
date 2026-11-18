@@ -1,0 +1,6 @@
+TitleScreenBirds 0x214
+inherits Actor
+fields 3
+ModelAnm modelAnm
+TitleScreenCutscene* cutscene
+TitleScreenBird[2] birds

@@ -1,0 +1,6 @@
+TitleScreenToads 0x2e4
+inherits Actor
+fields 3
+ModelAnm model
+TitleScreenCutscene* cutscene
+TitleScreenToad[5] toads

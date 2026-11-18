@@ -1,4 +1,4 @@
-Object303/UnknownA 0x30
+StageLayout/UnknownA 0x30
 fields 5
 fx32 unknown_00
 u16 unknown_04

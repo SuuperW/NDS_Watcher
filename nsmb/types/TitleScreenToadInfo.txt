@@ -1,0 +1,7 @@
+TitleScreenToadInfo 0xa
+fields 5
+u8 spawnX
+s16 spawnY
+u8 landX
+s16 landY
+s16 unk_8
