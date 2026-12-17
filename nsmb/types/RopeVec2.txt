@@ -1,0 +1,4 @@
+RopeVec2 0x10
+fields 2
+Vec2 vec
+fx32 distFromBase

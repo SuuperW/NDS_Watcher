@@ -1,5 +1,5 @@
 ObjectClassID u16
-values 166
+values 168
 BootScene 0
 LevelScene 3
 VSConnectScene 6
@@ -128,6 +128,7 @@ MushroomFlag 236
 Trampoline 237
 BanzaiBill 238
 MegaGoomba 239
+BumpedBlock 240
 BrokenBrick 241
 Switch 242
 RoomRotatingSwitch 243
@@ -166,3 +167,4 @@ WorldMapCamera 322
 TitleScreenCamera 323
 EndingCamera 324
 StageActiveController 325
+NoScene 385

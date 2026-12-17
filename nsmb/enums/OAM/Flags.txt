@@ -1,4 +1,4 @@
-OAM/Flags u32
+OAM/Flags u8
 values 11
 None 0
 FlipX 1
@@ -9,5 +9,5 @@ Prio1 16
 Prio2 32
 Prio3 48
 TranslucentMode 64
-WindowMode 128
-BitmapMode 192
+WindowMode -128
+BitmapMode -64

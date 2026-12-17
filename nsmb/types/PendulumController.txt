@@ -5,7 +5,7 @@ PendulumController* nextController
 Pendulum* grabbedPendulum
 Pendulum* attachedPendulum
 fx32 grabHeight
-fx32 segmentRestore
+fx32 segmentGrabHeight
 u8 unk18
 u8 filterID
 u8 grabbedSegment

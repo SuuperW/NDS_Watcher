@@ -1,0 +1,4 @@
+[union] OAM/Flags16 0x2
+fields 2
+OAM/Flags flags
+u16 x

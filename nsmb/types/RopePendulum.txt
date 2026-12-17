@@ -1,0 +1,6 @@
+RopePendulum 0x6c
+inherits Pendulum
+fields 3
+Vec2[4] segmentPoint
+fx32[3] segmentLength
+s16[3] segmentAngle

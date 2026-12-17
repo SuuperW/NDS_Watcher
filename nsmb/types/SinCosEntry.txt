@@ -1,0 +1,4 @@
+SinCosEntry 0x4
+fields 2
+fx16 sine
+fx16 cosine
